@@ -44,7 +44,7 @@ export default class PayManaEffect extends Effect {
     }
 
     get manaValue() {
-        return this.cost.symbols.reduce((sum, symbol) => sum + symbol.cmcValue(), 0);
+        return this.cost.symbols.reduce((sum, symbol) => sum + symbol.cmcValue, 0);
     }
 
     get paysEnergy() {

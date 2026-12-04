@@ -7,7 +7,9 @@ Color-pie flags cite the applicable policy and include printed examples when ava
 
 ## Quick start
 
-Install with `npm install oracle-of-pie`. The library uses ES modules and requires
+Install with `npm install oracle-of-pie mana-scribe`. mana-scribe is a peer
+dependency, so oracle-of-pie shares your app's copy and sees any symbols you
+register with it. The library uses ES modules and requires
 Node.js 22 or later. It can read printed and custom cards. Use `isFullyRecognized`
 to check whether the parser understood the whole face.
 

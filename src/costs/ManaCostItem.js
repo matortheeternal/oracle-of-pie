@@ -27,7 +27,7 @@ export default class ManaCostItem extends CostItem {
     }
 
     get manaValue() {
-        return this.cost.symbols.reduce((sum, symbol) => sum + symbol.cmcValue(), 0);
+        return this.cost.symbols.reduce((sum, symbol) => sum + symbol.cmcValue, 0);
     }
 
     get hasVariableMana() {
