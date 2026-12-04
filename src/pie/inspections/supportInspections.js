@@ -28,7 +28,7 @@ export const SUPPORT_INSPECTIONS = [
         example: { typeLine: 'Instant', text: 'Untap all creatures you control.' },
         exceptions: [
             allow(EXTRA_ATTACK, ['R'], 'Extra attack'),
-            allow(UNTAPPED_CREATURES, ['W', 'U', 'G'], 'Untapping creatures')
+            allow(UNTAPPED_CREATURES, ['W', 'U'], 'Untapping creatures')
         ]
     }),
     {

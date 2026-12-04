@@ -33,7 +33,7 @@ export const CREATURE_COUNT_SCALED = new PieCondition({
 
 export const REDIRECTED = new PieCondition({
     id: 'redirection',
-    title: 'Redirected prevented damage',
+    title: 'Redirected damage',
     match: { context: { any: PREVENTION_TRIGGERS } },
     groups: DAMAGE
 });

@@ -1,10 +1,6 @@
 import { allow } from '../conditions/index.js';
-import {
-    FLYING_CREATURES, COMBATANT_CREATURES, DEFENDER_CREATURES
-} from '../conditions/targetConditions.js';
-import {
-    RANDOM_REPLACEMENT, TOKEN_REPLACEMENT
-} from '../conditions/replacementConditions.js';
+import { FLYING_CREATURES, COMBATANT_CREATURES } from '../conditions/targetConditions.js';
+import { RANDOM_REPLACEMENT } from '../conditions/replacementConditions.js';
 
 const OPPOSING_CREATURE = {
     isOpposingObject: true,
@@ -17,7 +13,6 @@ const OPPOSING_ABILITY = { ...ABILITY_ONLY, controlledByYou: false };
 const COUNTERS_ABILITY = { kind: 'CounterEffect', phrases: ABILITY_ONLY };
 const DESTROY_OR_EXILE = ['DestroyEffect', 'ExileEffect'];
 const POLYMORPH = allow(RANDOM_REPLACEMENT, ['R'], '"Polymorph"');
-const TOKEN_EXCHANGE = allow(TOKEN_REPLACEMENT, ['U']);
 const FLYER_REMOVAL = allow(
     FLYING_CREATURES, ['G'], 'Destroy target creature with flying'
 );
@@ -55,10 +50,7 @@ export const REMOVAL_INSPECTIONS = [
         group: 'Removal',
         scryfall: 'otag:removal-creature otag:removal-destroy',
         example: { typeLine: 'Instant', text: 'Destroy target creature.' },
-        exceptions: [
-            POLYMORPH, TOKEN_EXCHANGE, allow(DEFENDER_CREATURES, ['R']), FLYER_REMOVAL,
-            COMBATANT_REMOVAL
-        ],
+        exceptions: [POLYMORPH, FLYER_REMOVAL],
         match: {
             kind: 'DestroyEffect',
             phrases: OPPOSING_CREATURE
@@ -71,7 +63,7 @@ export const REMOVAL_INSPECTIONS = [
         group: 'Removal',
         scryfall: 'otag:removal-creature otag:removal-exile',
         example: { typeLine: 'Instant', text: 'Exile target creature.' },
-        exceptions: [POLYMORPH, TOKEN_EXCHANGE, allow(FLYING_CREATURES, ['G'])],
+        exceptions: [POLYMORPH, allow(FLYING_CREATURES, ['G'])],
         match: {
             kind: 'ExileEffect',
             isTemporary: false,

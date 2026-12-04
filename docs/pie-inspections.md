@@ -15,8 +15,8 @@ tier overrides, and project configuration affect a flag.
 | --- | --- | --- |
 | Counters spells | `counterspell` | — |
 | Counters abilities | `counter-ability` | — |
-| Destroys creatures | `destroy-creature` | Replaced by a random card for its controller (R; "Polymorph")<br>Replaced by a token for its controller (U)<br>Creatures with defender (R)<br>Creatures with flying (G; Destroy target creature with flying)<br>Attacking or blocking creatures (W; Destroy target attacking or blocking creature.) |
-| Exiles creatures | `exile-creature` | Replaced by a random card for its controller (R; "Polymorph")<br>Replaced by a token for its controller (U)<br>Creatures with flying (G) |
+| Destroys creatures | `destroy-creature` | Replaced by a random card for its controller (R; "Polymorph")<br>Creatures with flying (G; Destroy target creature with flying) |
+| Exiles creatures | `exile-creature` | Replaced by a random card for its controller (R; "Polymorph")<br>Creatures with flying (G) |
 | Returns creatures to hand | `bounce-creature` | — |
 | Makes opponents sacrifice | `edict` | Creatures with flying (G; Destroy target creature with flying)<br>Attacking or blocking creatures (W; Destroy target attacking or blocking creature.) |
 | Lowers toughness | `shrink-creature` | Creatures with flying (G; Destroy target creature with flying) |
@@ -27,8 +27,8 @@ tier overrides, and project configuration affect a flag.
 
 | Inspection | ID | Exceptions |
 | --- | --- | --- |
-| Deals direct damage to creatures | `damage-creature` | Redirected prevented damage (W; Damage redirection)<br>Creatures with flying (G)<br>Damage scaled by a creature's power or toughness (G)<br>Damage scaled by the number of creatures you control (W)<br>Attacking or blocking creatures (W; Deal N damage to target attacking or blocking creature.)<br>Tapped creatures (W) |
-| Deals direct damage to players | `damage-player` | Redirected prevented damage (W; Damage redirection) |
+| Deals direct damage to creatures | `damage-creature` | Redirected damage (W; Damage redirection)<br>Creatures with flying (G)<br>Damage scaled by a creature's power or toughness (G)<br>Damage scaled by the number of creatures you control (W)<br>Attacking or blocking creatures (W; Deal N damage to target attacking or blocking creature.)<br>Tapped creatures (W) |
+| Deals direct damage to players | `damage-player` | Redirected damage (W; Damage redirection) |
 | Creature deals damage equal to its power | `bite` | — |
 | Fights | `fight` | — |
 
@@ -36,7 +36,7 @@ tier overrides, and project configuration affect a flag.
 
 | Inspection | ID | Exceptions |
 | --- | --- | --- |
-| Makes opponents discard | `discard-opponent` | Discarding paired with drawing (R; "Wheeling") |
+| Makes opponents discard | `discard-opponent` | Wheel effects (R; "Wheeling") |
 | Searches the library for a nonland card | `tutor-nonland` | — |
 | Draws cards | `draw-cards` | — |
 | Draws, then discards | `loot` | — |
@@ -57,7 +57,7 @@ tier overrides, and project configuration affect a flag.
 | --- | --- | --- |
 | Puts lands from the library onto the battlefield | `land-ramp` | — |
 | Creatures that produce mana | `mana-dork` | Mana paid for by sacrificing another permanent (B; Mana production, temporary) |
-| Untaps your permanents en masse | `extra-untap` | Untapping creatures for an additional combat (R; Extra attack)<br>Untapping creatures (W, U, G; Untapping creatures) |
+| Untaps your permanents en masse | `extra-untap` | Untapping creatures for an additional combat (R; Extra attack)<br>Untapping creatures (W, U; Untapping creatures) |
 
 ### Control
 
