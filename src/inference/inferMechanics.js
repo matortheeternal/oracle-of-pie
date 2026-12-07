@@ -6,14 +6,17 @@ import TokenReminderHarvest from './TokenReminderHarvest.js';
 import inferTokens from './inferTokens.js';
 
 function withoutEvidence({
-    name, reminder, reminders, reminderTypes, reminderForms, takesObject
+    name, reminder, reminders, reminderTypes, reminderForms,
+    takesObject, special, linkedCard
 }) {
     return {
         name, reminder,
         ...(reminders?.length > 1 && { reminders }),
         ...(reminderTypes && { reminderTypes }),
         ...(reminderForms && { reminderForms }),
-        ...(takesObject && { takesObject })
+        ...(takesObject && { takesObject }),
+        ...(special && { special }),
+        ...(linkedCard && { linkedCard })
     };
 }
 

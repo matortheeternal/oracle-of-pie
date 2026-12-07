@@ -19,14 +19,16 @@ function addCardPhrases(phrases, card) {
     if (!isHelperCard(card)) return;
     for (const part of (card.name ?? '').split(TITLE_SPLIT)) {
         const trimmed = part.trim();
-        if (PHRASE_WORDS.test(trimmed)) phrases.add(trimmed.toLowerCase());
+        const key = trimmed.toLowerCase();
+        if (PHRASE_WORDS.test(trimmed) && !phrases.has(key))
+            phrases.set(key, card.name ?? '');
     }
 }
 
 function candidatePhrases(cards) {
-    const phrases = new Set();
+    const phrases = new Map();
     for (const card of cards) addCardPhrases(phrases, card);
-    return [...phrases];
+    return [...phrases.entries()];
 }
 
 function cardUsesPhrase(card, pattern) {
@@ -43,7 +45,7 @@ export default class CompanionActionHarvest {
 
     harvest(cards) {
         const results = [];
-        for (const phrase of candidatePhrases(cards)) {
+        for (const [phrase, linkedCard] of candidatePhrases(cards)) {
             if (this.scribe.parseText(`${phrase}.`).isRecognized) continue;
             const pattern = new RegExp(
                 `(?:^|[,:;.]+ | (?:and|or|then|may) )${escapeRegex(phrase)}[.,;]`, 'im'
@@ -52,6 +54,8 @@ export default class CompanionActionHarvest {
             if (matched.length < MINIMUM_CARDS) continue;
             results.push({
                 name: phrase,
+                special: true,
+                linkedCard,
                 reminder: '',
                 cards: matched.length,
                 examples: matched.slice(0, 5).map(card => card.name)

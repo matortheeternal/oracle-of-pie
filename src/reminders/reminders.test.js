@@ -248,7 +248,10 @@ test('harvests multi-part parameters, prefixed abilities, and companion actions'
     );
     assert.ok(byName.has('Fusion'));
     assert.ok(byName.has('Caryll Rune'));
-    assert.ok(actions.some(a => a.name === 'choose your protagonist'));
+    const protagonist = actions.find(a => a.name === 'choose your protagonist');
+    assert.ok(protagonist);
+    assert.equal(protagonist.special, true);
+    assert.equal(protagonist.linkedCard, 'The Protagonist + Choose Your Protagonist');
 });
 
 test('provides canon reminder templates via canonRemindersFor', () => {
