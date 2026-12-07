@@ -1,3 +1,9 @@
+import {
+    renderReminderSegments,
+    renderReminderTemplate,
+    templateContextFor
+} from '../reminders/index.js';
+
 const PLACEHOLDER = /\{(\w+)\}/g;
 
 export default class Definition {
@@ -23,7 +29,23 @@ export default class Definition {
         return {};
     }
 
-    textFor(node) {
+    templateContextFor(node, cardContext) {
+        return templateContextFor(node, cardContext, this.valuesFor(node));
+    }
+
+    renderReminder(template, node, cardContext) {
+        const context = this.templateContextFor(node, cardContext);
+        return renderReminderTemplate(template, context);
+    }
+
+    renderReminderSegments(template, node, cardContext) {
+        const context = this.templateContextFor(node, cardContext);
+        return renderReminderSegments(template, context);
+    }
+
+    textFor(node, cardContext) {
+        const rendered = this.renderReminder(this.reminder, node, cardContext);
+        if (rendered !== null) return rendered;
         const values = this.valuesFor(node);
         const fill = (placeholder, key) => values[key] ?? placeholder;
         return this.reminder.replace(PLACEHOLDER, fill);

@@ -13,6 +13,7 @@ export {
 } from './tags/tagRelationships.js';
 export { default as Keyword } from './values/Keyword.js';
 export { default as KeywordActionEffect } from './effects/KeywordActionEffect.js';
+export { default as CreateTokenEffect } from './effects/CreateTokenEffect.js';
 export { default as TagLibrary } from './evaluators/TagLibrary.js';
 export { Oracle };
 export { DEFAULT_KEYWORDS } from './defaultKeywords.js';
@@ -40,3 +41,26 @@ export { COLOR_POLICIES } from './pie/policies/index.js';
 export { getInspectionCatalog as inspectionCatalog } from './pie/inspectionCatalog.js';
 
 export { default as inferMechanics } from './inference/inferMechanics.js';
+export {
+    PARAMETER_TYPES,
+    KeywordParameter,
+    CostParameter,
+    PowerToughnessParameter,
+    NumberParameter,
+    QualityParameter,
+    NameParameter,
+    TypeParameter,
+    parseParameters
+} from './parameters/index.js';
+export {
+    Placement,
+    PLACEMENTS,
+    TEMPLATE_MARKER,
+    detectReminderTemplate,
+    hasTemplateMarkers,
+    normalizeReminderText,
+    parseKeywordLineContext,
+    renderReminderSegments,
+    renderReminderTemplate,
+    templateContextFor
+} from './reminders/index.js';
