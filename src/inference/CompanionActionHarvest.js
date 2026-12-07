@@ -1,4 +1,6 @@
 const TITLE_SPLIT = /\s*[+/]\s*/;
+const NORMAL_RARITIES = new Set(['common', 'uncommon', 'rare', 'mythic']);
+const HELPER_TEMPLATE = /mechanic|emblem|token|dungeon|helper/i;
 const HELPER_TYPE = /^(?:|emblem|dungeon|token|helper|reminder)$/i;
 const PHRASE_WORDS = /^[A-Za-z]+(?: [A-Za-z]+){1,4}$/;
 const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
@@ -8,11 +10,23 @@ function escapeRegex(text) {
     return text.replace(REGEX_SPECIAL, '\\$&');
 }
 
+function isHelperRarity(rarity) {
+    return Boolean(rarity && !NORMAL_RARITIES.has(rarity));
+}
+
+function faceTypeLine(face) {
+    return (face.typeLine ?? face.type_line ?? face.superType ?? '').trim();
+}
+
+function isHelperFace(face) {
+    const rarity = face.rarity?.trim().toLowerCase();
+    if (isHelperRarity(rarity) || HELPER_TEMPLATE.test(face.template ?? '')) return true;
+    if (rarity || face.template) return false;
+    return HELPER_TYPE.test(faceTypeLine(face));
+}
+
 function isHelperCard(card) {
-    return card.faces.some(face => {
-        const typeLine = (face.typeLine ?? face.type_line ?? face.superType ?? '').trim();
-        return HELPER_TYPE.test(typeLine);
-    });
+    return card.faces.some(isHelperFace);
 }
 
 function addCardPhrases(phrases, card) {
