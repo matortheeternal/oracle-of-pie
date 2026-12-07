@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+    CANON_ABILITY_WORDS,
     Oracle,
+    canonBatchRemindersFor,
     canonRemindersFor,
+    canonTokenRemindersFor,
     detectReminderTemplate,
     inferMechanics,
     parseKeywordLineContext,
@@ -258,4 +261,14 @@ test('provides canon reminder templates via canonRemindersFor', () => {
     assert.ok(canonRemindersFor('flying').reminders[0].includes('{self}'));
     assert.ok(canonRemindersFor('ward').reminders[0].includes('{cost}'));
     assert.ok(canonRemindersFor('islandcycling').reminders[0].includes('{type}'));
+    assert.ok(CANON_ABILITY_WORDS.includes('Landfall'));
+    assert.ok(CANON_ABILITY_WORDS.includes('Delirium'));
+    assert.ok(canonTokenRemindersFor('treasure').reminders.some(r =>
+        r.startsWith('It\'s an artifact')));
+    assert.ok(canonTokenRemindersFor('clue').reminders.some(r =>
+        r.startsWith('They\'re artifacts')));
+    assert.equal(
+        canonBatchRemindersFor('historic').reminders[0],
+        'Artifacts, legendaries, and Sagas are historic.'
+    );
 });

@@ -5,6 +5,7 @@ const TASKS_SHARED = path.dirname(fileURLToPath(import.meta.url));
 
 export const ROOT = path.resolve(TASKS_SHARED, '..', '..');
 const PIE_SOURCE = path.join(ROOT, 'src', 'pie');
+const REMINDERS_SOURCE = path.join(ROOT, 'src', 'reminders');
 export const DATA = path.join(ROOT, 'data');
 export const QUEUES = path.join(ROOT, 'queues');
 export const REVIEWS = path.join(ROOT, 'reviews');
@@ -19,6 +20,7 @@ export const PATHS = {
     pieSummary: path.join(DATA, 'pie-summary.json'),
     canonTiers: path.join(PIE_SOURCE, 'canonTierTable.js'),
     keywordCanon: path.join(PIE_SOURCE, 'keywordCanon.json'),
+    canonCatalog: path.join(REMINDERS_SOURCE, 'canonCatalog.json'),
     gapReport: path.join(DATA, 'gap-report.json'),
     astFixtures: path.join(ROOT, 'tasks', 'ast', 'fixtures'),
     score: path.join(DATA, 'tag-score.json'),

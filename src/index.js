@@ -53,11 +53,18 @@ export {
     parseParameters
 } from './parameters/index.js';
 export {
+    CANON_ABILITY_WORDS,
+    CANON_BATCH_REMINDERS,
+    CANON_CATALOG,
+    CANON_CONCEPT_REMINDERS,
     CANON_REMINDERS,
+    CANON_TOKEN_REMINDERS,
     Placement,
     PLACEMENTS,
     TEMPLATE_MARKER,
+    canonBatchRemindersFor,
     canonRemindersFor,
+    canonTokenRemindersFor,
     detectReminderTemplate,
     hasTemplateMarkers,
     normalizeReminderText,

@@ -137,7 +137,9 @@ export const DEFAULT_DEFINITIONS = {
         },
         { name: 'Empower', pattern: EMPOWER_WORDING },
         { name: 'Airbend', pattern: AIRBEND_WORDING },
-        { name: 'Waterbend', pattern: WATERBEND_WORDING }
+        { name: 'Waterbend', pattern: WATERBEND_WORDING },
+        { name: 'Fateseal' },
+        { name: 'Face a villainous choice', special: true }
     ],
     tokens: [
         {
@@ -176,6 +178,39 @@ export const DEFAULT_DEFINITIONS = {
             name: 'Blood',
             typeLine: 'Token Artifact — Blood',
             reminder: '{1}, {T}, Discard a card, Sacrifice this token: Draw a card.'
+        },
+        {
+            name: 'Map',
+            typeLine: 'Token Artifact — Map',
+            reminder: '{1}, {T}, Sacrifice this token: Target creature you control '
+                + 'explores. Activate only as a sorcery.'
+        },
+        {
+            name: 'Junk',
+            typeLine: 'Token Artifact — Junk',
+            reminder: '{T}, Sacrifice this token: Exile the top card of your library. '
+                + 'You may play that card this turn. Activate only as a sorcery.'
+        },
+        {
+            name: 'Mutagen',
+            typeLine: 'Token Artifact — Mutagen',
+            reminder: '{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target '
+                + 'creature. Activate only as a sorcery.'
+        },
+        {
+            name: 'Shard',
+            typeLine: 'Token Enchantment — Shard',
+            reminder: '{2}, Sacrifice this token: Scry 1, then draw a card.'
+        },
+        {
+            name: 'Incubator',
+            typeLine: 'Token Artifact — Incubator',
+            reminder: '{2}: Transform this token.'
+        },
+        {
+            name: 'Walker',
+            typeLine: 'Token Creature — Zombie',
+            reminder: ''
         },
         {
             name: 'Cursed Role',
@@ -218,7 +253,8 @@ export const DEFAULT_DEFINITIONS = {
     ],
     noncreatureSubtypes: [
         'Food', 'Treasure', 'Clue', 'Blood', 'Map', 'Powerstone', 'Gold', 'Incubator',
-        'Junk', 'Equipment', 'Vehicle', 'Fortification', 'Contraption', 'Attraction',
+        'Junk', 'Lander', 'Mutagen', 'Shard', 'Equipment', 'Vehicle', 'Fortification',
+        'Contraption', 'Attraction',
         'Bobblehead', 'Communicator', 'Aura', 'Saga', 'Shrine', 'Class', 'Room',
         'Case', 'Curse', 'Role', 'Background', 'Cartouche', 'Rune', 'Plan',
         'Adventure', 'Lesson', 'Omen', 'Siege', 'Plains', 'Island', 'Swamp',
@@ -226,5 +262,5 @@ export const DEFAULT_DEFINITIONS = {
         'Locus', 'Mine', 'Tower', 'Power-Plant', 'Urza\'s', 'Planet', 'Realm',
         'Spacecraft'
     ],
-    batchWords: ['historic', 'outlaw', 'modified']
+    batchWords: ['historic', 'outlaw', 'modified', 'party']
 };
