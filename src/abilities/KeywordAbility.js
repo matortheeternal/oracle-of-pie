@@ -109,7 +109,9 @@ export default class KeywordAbility extends Ability {
     }
 
     get paysLifeCost() {
-        return LIFE_COST.test(this.costText ?? '');
+        if (LIFE_COST.test(this.costText ?? '')) return true;
+        return this.keywords.keywords.some(keyword =>
+            LIFE_COST.test(keyword.parameter ?? ''));
     }
 
     get conferredKeywordNames() {
