@@ -276,6 +276,24 @@ test('harvests custom ability words while ignoring canon ones', () => {
     assert.deepEqual(abilityWords, [{ name: 'Spellcraft' }]);
 });
 
+test('harvests custom batching terms while ignoring canon ones', () => {
+    const cards = [
+        { name: 'Sage', faces: [{
+            rulesText: 'Whenever you cast a relic spell, draw a card. '
+                + '(Artifacts, Enchantments, and Sagas are relics.)'
+        }] },
+        { name: 'Scholar', faces: [{
+            rulesText: 'Whenever you cast a historic spell, draw a card. '
+                + '(Artifacts, legendaries, and Sagas are historic.)'
+        }] }
+    ];
+    const { batchTerms } = inferMechanics(cards);
+    assert.deepEqual(batchTerms, [{
+        name: 'Relic',
+        reminder: 'Artifacts, Enchantments, and Sagas are relics.'
+    }]);
+});
+
 test('provides canon reminder templates via canonRemindersFor', () => {
     assert.ok(canonRemindersFor('flying').reminders[0].includes('{self}'));
     assert.ok(canonRemindersFor('ward').reminders[0].includes('{cost}'));

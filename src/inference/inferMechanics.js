@@ -3,6 +3,7 @@ import KeywordHarvest from './KeywordHarvest.js';
 import InlineActionHarvest from './InlineActionHarvest.js';
 import CompanionActionHarvest from './CompanionActionHarvest.js';
 import AbilityWordHarvest from './AbilityWordHarvest.js';
+import BatchTermHarvest from './BatchTermHarvest.js';
 import TokenReminderHarvest from './TokenReminderHarvest.js';
 import inferTokens from './inferTokens.js';
 
@@ -55,12 +56,14 @@ export default function inferMechanics(cards, options = {}) {
     const keywords = new KeywordHarvest(oracle);
     const actions = new InlineActionHarvest(oracle);
     const abilityWords = new AbilityWordHarvest();
+    const batchTerms = new BatchTermHarvest();
     const tokenReminders = new TokenReminderHarvest(oracle);
     const set = [...cards];
     for (const card of set) {
         keywords.addCard(card);
         actions.addCard(card);
         abilityWords.addCard(card);
+        batchTerms.addCard(card);
         tokenReminders.addCard(card);
     }
     const actionDefinitions = actions.definitions;
@@ -77,6 +80,7 @@ export default function inferMechanics(cards, options = {}) {
         keywordDefinitions.map(({ name }) => name.toLowerCase())
     );
     const abilityWordDefinitions = abilityWords.definitions(keywordNames);
+    const batchTermDefinitions = batchTerms.definitions;
     const tokens = mergeTokens(
         inferTokens(set), tokenReminders.definitions, includeEvidence
     );
@@ -85,6 +89,7 @@ export default function inferMechanics(cards, options = {}) {
             keywords: keywordDefinitions,
             actions: actionDefinitions,
             abilityWords: abilityWordDefinitions,
+            batchTerms: batchTermDefinitions,
             tokens
         };
     }
@@ -92,6 +97,7 @@ export default function inferMechanics(cards, options = {}) {
         keywords: keywordDefinitions.map(withoutEvidence),
         actions: actionDefinitions.map(withoutEvidence),
         abilityWords: abilityWordDefinitions.map(withoutAbilityWordEvidence),
+        batchTerms: batchTermDefinitions.map(withoutEvidence),
         tokens
     };
 }
