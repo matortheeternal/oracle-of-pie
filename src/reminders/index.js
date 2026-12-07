@@ -7,6 +7,7 @@ export {
     renderReminderSegments,
     renderReminderTemplate
 } from './renderReminderTemplate.js';
+export { CANON_REMINDERS, canonRemindersFor } from './canonReminders.js';
 export { normalizeReminderText } from './normalizeReminder.js';
 export {
     SUBTYPE_JOINS,

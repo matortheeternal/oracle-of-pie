@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
     Oracle,
+    canonRemindersFor,
     detectReminderTemplate,
     inferMechanics,
     parseKeywordLineContext,
@@ -211,4 +212,47 @@ test('normalizes curly quotes and extra spaces when harvesting reminders', () =>
     const [ichor] = inferMechanics(cards).tokens;
     assert.equal(ichor.reminder, 'It\'s an artifact with "{T}: Add {C}."');
     assert.equal(ichor.reminders, undefined);
+});
+
+test('harvests multi-part parameters, prefixed abilities, and companion actions', () => {
+    const cards = [
+        { name: 'Ritual A', faces: [{
+            rulesText: 'Ritual 3 — {U}{U} (Sacrifice creatures with mana value 3 or '
+                + 'more and pay {U}{U}.)'
+        }] },
+        { name: 'Fusion A', faces: [{
+            rulesText: 'Fusion {6}{B}{R} — A Zombie and a Dragon (Cast from outside '
+                + 'the game by sacrificing the noted creatures.)'
+        }] },
+        { name: 'Rune A', faces: [{
+            rulesText: 'Caryll Rune — Gets +3/+3. (Enchanted creature gains this.)'
+        }] },
+        { name: 'Rune B', faces: [{
+            rulesText: 'Caryll Rune — Gets +2/+2. (Enchanted creature gains this.)'
+        }] },
+        { name: 'The Protagonist + Choose Your Protagonist', faces: [{
+            typeLine: '', rulesText: 'Your protagonist has ward {1}.'
+        }] },
+        { name: 'Hero A', faces: [{
+            typeLine: 'Creature', rulesText: 'When ~ enters, choose your protagonist.'
+        }] },
+        { name: 'Hero B', faces: [{
+            typeLine: 'Creature', rulesText: 'When ~ enters, choose your protagonist.'
+        }] }
+    ];
+    const { keywords, actions } = inferMechanics(cards);
+    const byName = new Map(keywords.map(k => [k.name, k]));
+    assert.equal(
+        byName.get('Ritual').reminder,
+        'Sacrifice creatures with mana value {number} or more and {cost}.'
+    );
+    assert.ok(byName.has('Fusion'));
+    assert.ok(byName.has('Caryll Rune'));
+    assert.ok(actions.some(a => a.name === 'choose your protagonist'));
+});
+
+test('provides canon reminder templates via canonRemindersFor', () => {
+    assert.ok(canonRemindersFor('flying').reminders[0].includes('{self}'));
+    assert.ok(canonRemindersFor('ward').reminders[0].includes('{cost}'));
+    assert.ok(canonRemindersFor('islandcycling').reminders[0].includes('{type}'));
 });

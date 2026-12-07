@@ -1,0 +1,1028 @@
+{
+  "affinity": {
+    "reminders": [
+      "This spell costs {1} less to cast for each {type} you control.",
+      "This spell costs {1} less to cast for each Assassin, Mercenary, Pirate, Rogue, and/or Warlock you control.",
+      "This spell costs {1} less to cast for each artifact, legendary, and/or Saga permanent you control."
+    ]
+  },
+  "afflict": {
+    "reminders": [
+      "Whenever this {self} becomes blocked, defending player loses {number} life."
+    ]
+  },
+  "afterlife": {
+    "reminders": [
+      "When this {self} dies, create {number} 1/1 white and black Spirit creature tokens with flying.",
+      "When this permanent is put into a graveyard from the battlefield, create a 1/1 white and black {subtypes_0} creature token with flying."
+    ],
+    "reminderForms": {
+      "When this permanent is put into a graveyard from the battlefield, create a 1/1 white and black {subtypes_0} creature token with flying.": "singular"
+    }
+  },
+  "airbend": {
+    "reminders": [
+      "To airbend a creature, exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.",
+      "Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost."
+    ],
+    "reminderTypes": {
+      "To airbend a creature, exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.": "inline"
+    }
+  },
+  "amass": {
+    "reminders": [
+      "Put {number} +1/+1 counters on an Army you control. It's also a {type}. If you don't control an Army, create a 0/0 black {type} Army creature token first.",
+      "To {keyword}, put {number} +1/+1 counters on an Army you control. It's also an {type}. If you don't control an Army, create a 0/0 black {type} Army creature token first."
+    ],
+    "reminderTypes": {
+      "To {keyword}, put {number} +1/+1 counters on an Army you control. It's also an {type}. If you don't control an Army, create a 0/0 black {type} Army creature token first.": "inline"
+    }
+  },
+  "amplify": {
+    "reminders": [
+      "As this {self} enters, put {number} +1/+1 counters on it for each {subtypes_0} card you reveal in your hand."
+    ]
+  },
+  "annihilator": {
+    "reminders": [
+      "Whenever this {self} attacks, defending player sacrifices {number} permanents of their choice."
+    ]
+  },
+  "ascend": {
+    "reminders": [
+      "If you control ten or more permanents, you get the city's blessing for the rest of the game."
+    ]
+  },
+  "assist": {
+    "reminders": [
+      "You and up to one other player can spend mana to pay this {type} cost."
+    ]
+  },
+  "aura swap": {
+    "reminders": [
+      "{cost}: Exchange this {subtypes_0} with an {subtypes_0} card in your hand."
+    ]
+  },
+  "awaken": {
+    "reminders": [
+      "If you cast this spell for {cost}, also put {number} +1/+1 counters on target land you control and it becomes a 0/0 Elemental creature with haste. It's still a land."
+    ]
+  },
+  "backup": {
+    "reminders": [
+      "When this {self} enters, put {number} +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.",
+      "When this {self} enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn."
+    ],
+    "reminderForms": {
+      "When this {self} enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn.": "singular"
+    }
+  },
+  "battle cry": {
+    "reminders": [
+      "Whenever this {self} attacks, each other attacking creature gets +1/+0 until end of turn."
+    ]
+  },
+  "beam me up": {
+    "reminders": [
+      "You may cast this card from your graveyard for {cost} if you also return a creature you control to its owner's hand. Then exile this spell."
+    ]
+  },
+  "bestow": {
+    "reminders": [
+      "If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.",
+      "To pay this bestow cost, pay {R} and exile cards with total mana value 6 or greater from your graveyard."
+    ]
+  },
+  "blitz": {
+    "reminders": [
+      "If you cast this spell for its blitz cost, it gains haste and \"When this {self} dies, draw a card.\" Sacrifice it at the beginning of the next end step."
+    ]
+  },
+  "bloodthirst": {
+    "reminders": [
+      "If an opponent was dealt damage this turn, this {self} enters with {number} +1/+1 counters on it.",
+      "This {self} enters with X +1/+1 counters on it, where X is the damage dealt to your opponents this turn."
+    ],
+    "reminderForms": {
+      "This {self} enters with X +1/+1 counters on it, where X is the damage dealt to your opponents this turn.": "variable"
+    }
+  },
+  "boast": {
+    "reminders": [
+      "Activate only if this {self} attacked this turn and only once each turn."
+    ]
+  },
+  "bolster": {
+    "reminders": [
+      "Choose a creature with the least toughness among creatures you control and put {number} +1/+1 counters on it.",
+      "To {keyword}, choose a creature with the least toughness among creatures you control and put {number} +1/+1 counters on it."
+    ],
+    "reminderTypes": {
+      "To {keyword}, choose a creature with the least toughness among creatures you control and put {number} +1/+1 counters on it.": "inline"
+    }
+  },
+  "bushido": {
+    "reminders": [
+      "Whenever this {self} blocks or becomes blocked, it gets +{number}/+{number} until end of turn."
+    ]
+  },
+  "buyback": {
+    "reminders": [
+      "You may pay an additional {cost} as you cast this spell. If you do, put this card into your hand as it resolves.",
+      "You may {cost} in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.",
+      "You may pay 3 life and discard a card at random in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves."
+    ]
+  },
+  "cascade": {
+    "reminders": [
+      "When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order."
+    ]
+  },
+  "casualty": {
+    "reminders": [
+      "As you cast this spell, you may sacrifice a creature with power {number} or greater. When you do, copy this spell.",
+      "As you cast this spell, you may sacrifice a creature with power {number} or greater. When you do, copy this spell and you may choose a new target for the copy."
+    ]
+  },
+  "champion": {
+    "reminders": [
+      "When this enters, sacrifice it unless you exile another {type} you control. When this leaves the battlefield, that card returns to the battlefield.",
+      "When this {self} enters, sacrifice it unless you exile another {type} you control. When this {self} leaves the battlefield, that card returns to the battlefield."
+    ]
+  },
+  "changeling": {
+    "reminders": [
+      "This card is every creature type."
+    ]
+  },
+  "chaos control": {
+    "reminders": [
+      "As long as it's on the stack, players can't cast spells or activate abilities that aren't mana abilities."
+    ]
+  },
+  "clash": {
+    "reminders": [
+      "Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value."
+    ]
+  },
+  "cleave": {
+    "reminders": [
+      "You may cast this spell for its cleave cost. If you do, remove the words in square brackets."
+    ]
+  },
+  "commander ninjutsu": {
+    "reminders": [
+      "{cost}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking."
+    ]
+  },
+  "companion": {
+    "reminders": [
+      "If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery."
+    ]
+  },
+  "convoke": {
+    "reminders": [
+      "Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color."
+    ]
+  },
+  "craft": {
+    "reminders": [
+      "{cost}, Exile this {type}, Exile another {type} you control or an {type} card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery.",
+      "{cost}, Exile this {self}, Exile a {type} you control or a {type} card from your graveyard: Return this card transformed under its owner's control. Craft only as a sorcery."
+    ]
+  },
+  "crew": {
+    "reminders": [
+      "Tap any number of creatures you control with total power {number} or more: This {subtypes_0} becomes an artifact creature until end of turn.",
+      "Tap any number of creatures you control with total power {number} or more: This Vehicle becomes an artifact creature until end of turn. Creatures can't be attached to other permanents.",
+      "Tap any number of creatures you control with total power {number} or greater: This {subtypes_0} becomes an artifact creature until end of turn."
+    ]
+  },
+  "crown of madness": {
+    "reminders": [
+      "Until your next turn, that creature attacks each combat if able and attacks a player other than you if able."
+    ],
+    "reminderForms": {
+      "Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.": "singular"
+    }
+  },
+  "cumulative upkeep": {
+    "reminders": [
+      "At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.",
+      "At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it. {cost} can be paid with one mana from a snow source.",
+      "At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you {cost} for each age counter on it."
+    ]
+  },
+  "cycling": {
+    "reminders": [
+      "{cost}, Discard this card: Draw a card."
+    ]
+  },
+  "dash": {
+    "reminders": [
+      "You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step."
+    ]
+  },
+  "deathtouch": {
+    "reminders": [
+      "Any amount of damage this deals to a creature is enough to destroy it."
+    ]
+  },
+  "defender": {
+    "reminders": [
+      "This {self} can't attack."
+    ]
+  },
+  "delirium": {
+    "reminders": [
+      "A creature with menace can't be blocked except by two or more creatures.",
+      "When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order."
+    ]
+  },
+  "delve": {
+    "reminders": [
+      "Each card you exile from your graveyard while casting this spell pays for {1}."
+    ]
+  },
+  "detain": {
+    "reminders": [
+      "Until your next turn, that creature can't attack or block and its activated abilities can't be activated.",
+      "Until your next turn, those creatures can't attack or block and their activated abilities can't be activated."
+    ]
+  },
+  "devoid": {
+    "reminders": [
+      "This card has no color."
+    ]
+  },
+  "devour": {
+    "reminders": [
+      "As this {self} enters, you may sacrifice any number of creatures. It enters with {number} that many +1/+1 counters on it.",
+      "As this {self} enters, you may sacrifice any number of {type}. It enters with {number} that many +1/+1 counters on it."
+    ]
+  },
+  "discover": {
+    "reminders": [
+      "Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.",
+      "Exile cards from the top of your library until you exile a nonland card with mana value {number} or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order."
+    ],
+    "reminderForms": {
+      "Exile cards from the top of your library until you exile a nonland card with that mana value or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.": "variable"
+    }
+  },
+  "disguise": {
+    "reminders": [
+      "You may cast this card face down for {3} as a 2/2 creature with ward {2}. Turn it face up any time for its disguise cost."
+    ]
+  },
+  "disturb": {
+    "reminders": [
+      "You may cast this card from your graveyard transformed for its disturb cost."
+    ]
+  },
+  "double strike": {
+    "reminders": [
+      "This {self} deals both first-strike and regular combat damage."
+    ]
+  },
+  "dredge": {
+    "reminders": [
+      "If you would draw a card, you may mill {number} cards instead. If you do, return this card from your graveyard to your hand."
+    ]
+  },
+  "earthbend": {
+    "reminders": [
+      "Target land you control becomes a 0/0 creature with haste that's still a land. Put {number} +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.",
+      "To {keyword}, target land you control becomes a 0/0 creature with haste that's still a land. Put {number} +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped."
+    ],
+    "reminderTypes": {
+      "To {keyword}, target land you control becomes a 0/0 creature with haste that's still a land. Put {number} +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.": "inline"
+    }
+  },
+  "echo": {
+    "reminders": [
+      "At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost."
+    ]
+  },
+  "embalm": {
+    "reminders": [
+      "{cost}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a white Zombie {subtypes_2} with no mana cost. Embalm only as a sorcery."
+    ]
+  },
+  "emerge": {
+    "reminders": [
+      "You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.",
+      "You may cast this spell by sacrificing an {type} and paying the emerge cost reduced by that {type}'s mana value."
+    ]
+  },
+  "empower jace": {
+    "reminders": [
+      "Put {number} loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with \"[−1]: Surveil 1\" and \"[−3]: Draw a card.\""
+    ]
+  },
+  "enchant": {
+    "reminders": [
+      "It can't be the target of spells or abilities.",
+      "Target a {type} as you cast this. This card enters attached to that {type}.",
+      "It loses all other card types and creature types.",
+      "It can't be blocked except by artifact creatures and/or creatures that share a color with it."
+    ]
+  },
+  "encore": {
+    "reminders": [
+      "{cost}, Exile this card from your graveyard: For each opponent, create a token copy that attacks that opponent this turn if able. They gain haste. Sacrifice them at the beginning of the next end step. Activate only as a sorcery."
+    ]
+  },
+  "entwine": {
+    "reminders": [
+      "Choose both if you pay the entwine cost.",
+      "Choose all if you pay the entwine cost."
+    ]
+  },
+  "equip": {
+    "reminders": [
+      "{cost}: Attach to target creature you control. Equip only as a sorcery.",
+      "It can't be the target of spells or abilities."
+    ]
+  },
+  "escalate": {
+    "reminders": [
+      "Pay this cost for each mode chosen beyond the first."
+    ]
+  },
+  "escape": {
+    "reminders": [
+      "You may cast this card from your graveyard for its escape cost."
+    ]
+  },
+  "eternalize": {
+    "reminders": [
+      "{cost}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie {subtypes_2} with no mana cost. Eternalize only as a sorcery.",
+      "{cost}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie creature and loses all other card types. Eternalize only as a sorcery. And don't forget it still enters tapped!"
+    ]
+  },
+  "evoke": {
+    "reminders": [
+      "You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters."
+    ]
+  },
+  "evolve": {
+    "reminders": [
+      "Whenever a creature you control enters, if that creature has greater power or toughness than this {self}, put a +1/+1 counter on this {self}."
+    ]
+  },
+  "exalted": {
+    "reminders": [
+      "Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn."
+    ]
+  },
+  "exhaust": {
+    "reminders": [
+      "While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}. Activate each exhaust ability only once."
+    ]
+  },
+  "extort": {
+    "reminders": [
+      "Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life."
+    ]
+  },
+  "fabricate": {
+    "reminders": [
+      "When this {self} enters, put {number} +1/+1 counters on it or create {number} 1/1 colorless Servo artifact creature tokens."
+    ]
+  },
+  "fading": {
+    "reminders": [
+      "This {self} enters with {number} fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.",
+      "This {self} enters with one fade counter on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it."
+    ],
+    "reminderForms": {
+      "This {self} enters with one fade counter on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.": "singular"
+    }
+  },
+  "firebending": {
+    "reminders": [
+      "Whenever this {self} attacks, add {number}{R}. This mana lasts until end of combat.",
+      "Whenever this creature attacks, add {R}. This mana lasts until end of combat."
+    ],
+    "reminderForms": {
+      "Whenever this creature attacks, add {R}. This mana lasts until end of combat.": "singular"
+    }
+  },
+  "first strike": {
+    "reminders": [
+      "This {self} deals combat damage before creatures without first strike."
+    ]
+  },
+  "flash": {
+    "reminders": [
+      "You may cast this spell any time you could cast an instant."
+    ]
+  },
+  "flashback": {
+    "reminders": [
+      "You may cast this card from your graveyard for its flashback cost. Then exile it.",
+      "You may cast this card from your graveyard for its flashback cost and any additional costs. Then exile it."
+    ]
+  },
+  "flying": {
+    "reminders": [
+      "This {self} can't be blocked except by creatures with flying or reach."
+    ]
+  },
+  "forecast": {
+    "reminders": [
+      "Activate only during your upkeep and only once each turn.",
+      "Activate this ability only during your upkeep and only once each turn."
+    ]
+  },
+  "foretell": {
+    "reminders": [
+      "During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost."
+    ]
+  },
+  "fortify": {
+    "reminders": [
+      "{cost}: Attach to target land you control. Fortify only as a sorcery.",
+      "{cost}: Attach to target land you control. Fortify only as a sorcery. This card enters unattached and stays on the battlefield if the land leaves."
+    ]
+  },
+  "freerunning": {
+    "reminders": [
+      "You may cast this spell for its freerunning cost if you dealt combat damage to a player this turn with an Assassin or commander."
+    ]
+  },
+  "gift": {
+    "reminders": [
+      "You may promise an opponent a gift as you cast this spell. If you do, when it enters, they draw a {type}."
+    ]
+  },
+  "goad": {
+    "reminders": [
+      "Until your next turn, those creatures attack each combat if able and attack a player other than you if able."
+    ]
+  },
+  "graft": {
+    "reminders": [
+      "This {self} enters with {number} +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this {self} onto it.",
+      "This {self} enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this {self} onto it."
+    ],
+    "reminderForms": {
+      "This {self} enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this {self} onto it.": "singular"
+    }
+  },
+  "harmonize": {
+    "reminders": [
+      "You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.",
+      "You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell."
+    ],
+    "reminderForms": {
+      "You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.": "variable"
+    }
+  },
+  "haste": {
+    "reminders": [
+      "This {self} can attack and {T} as soon as it comes under your control."
+    ]
+  },
+  "hellbent": {
+    "reminders": [
+      "It can block or be blocked by only creatures with shadow."
+    ]
+  },
+  "hexproof": {
+    "reminders": [
+      "This {self} can't be the target of spells or abilities your opponents control."
+    ]
+  },
+  "hexproof from": {
+    "reminders": [
+      "This {self} can't be the target of {quality} spells or abilities your opponents control."
+    ]
+  },
+  "hideaway": {
+    "reminders": [
+      "When this {self} enters, look at the top {number} cards of your library, exile one face down, then put the rest on the bottom in a random order."
+    ]
+  },
+  "history teacher": {
+    "reminders": [
+      "As a Saga enters, choose a chapter and start with that many lore counters. Skipped chapters don't trigger."
+    ]
+  },
+  "impending": {
+    "reminders": [
+      "If you cast this spell for its impending cost, it enters with {number} time counters and isn't a creature until the last is removed. At the beginning of your end step, remove a time counter from it."
+    ]
+  },
+  "improvise": {
+    "reminders": [
+      "Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}."
+    ]
+  },
+  "incubate": {
+    "reminders": [
+      "To incubate {number}, create an Incubator token with {number} +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.",
+      "Create an Incubator token with {number} +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature."
+    ],
+    "reminderTypes": {
+      "To incubate {number}, create an Incubator token with {number} +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.": "inline"
+    }
+  },
+  "indestructible": {
+    "reminders": [
+      "Damage and effects that say \"destroy\" don't destroy this {self}."
+    ]
+  },
+  "infect": {
+    "reminders": [
+      "This {self} deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters."
+    ]
+  },
+  "investigate": {
+    "reminders": [
+      "To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\""
+    ],
+    "reminderTypes": {
+      "To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\"": "inline"
+    }
+  },
+  "kicker": {
+    "reminders": [
+      "You may pay an additional {cost} as you cast this spell.",
+      "You may {cost} in addition to any other costs as you cast this spell."
+    ]
+  },
+  "landwalk": {
+    "reminders": [
+      "This {self} can't be blocked as long as defending player controls a {type}."
+    ]
+  },
+  "level up": {
+    "reminders": [
+      "{cost}: Put a level counter on this. Level up only as a sorcery."
+    ]
+  },
+  "lifelink": {
+    "reminders": [
+      "Damage dealt by this {self} also causes you to gain that much life."
+    ]
+  },
+  "living weapon": {
+    "reminders": [
+      "When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it."
+    ]
+  },
+  "machina": {
+    "reminders": [
+      "{cost}: Attach to target creature you control. {type} only as a sorcery."
+    ]
+  },
+  "madness": {
+    "reminders": [
+      "If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.",
+      "If you discard this card, discard it into exile. When you do, play it for its madness cost or put it into your graveyard. You can play a land only during your turn and only if you have an available land play remaining."
+    ]
+  },
+  "manifest": {
+    "reminders": [
+      "To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.",
+      "Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card."
+    ],
+    "reminderTypes": {
+      "To manifest a card, put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.": "inline"
+    }
+  },
+  "manifest dread": {
+    "reminders": [
+      "To manifest dread, look at the top two cards of your library, then put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any {type} for its mana cost if it's a creature card."
+    ],
+    "reminderTypes": {
+      "To manifest dread, look at the top two cards of your library, then put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any {type} for its mana cost if it's a creature card.": "inline"
+    },
+    "reminderForms": {
+      "To manifest dread, look at the top two cards of your library, then put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any {type} for its mana cost if it's a creature card.": "variable"
+    }
+  },
+  "mayhem": {
+    "reminders": [
+      "You may cast this card from your graveyard for {cost} if you discarded it this turn. Timing rules still apply.",
+      "You may cast this card from your graveyard for {cost} if you discarded it this turn."
+    ],
+    "reminderForms": {
+      "You may cast this card from your graveyard for {cost} if you discarded it this turn.": "singular"
+    }
+  },
+  "megamorph": {
+    "reminders": [
+      "You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its megamorph cost and put a +1/+1 counter on it."
+    ]
+  },
+  "menace": {
+    "reminders": [
+      "This {self} can't be blocked except by two or more creatures."
+    ]
+  },
+  "metalcraft": {
+    "reminders": [
+      "An artifact with shroud can't be the target of spells or abilities."
+    ]
+  },
+  "mill": {
+    "reminders": [
+      "To {keyword}, put the top {type} of your library into your graveyard.",
+      "To mill a card, put the top card of your library into your graveyard."
+    ],
+    "reminderTypes": {
+      "To {keyword}, put the top {type} of your library into your graveyard.": "inline",
+      "To mill a card, put the top card of your library into your graveyard.": "inline"
+    }
+  },
+  "miracle": {
+    "reminders": [
+      "You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn."
+    ]
+  },
+  "mobilize": {
+    "reminders": [
+      "Whenever this {self} attacks, create {number} tapped and attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end step."
+    ]
+  },
+  "modular": {
+    "reminders": [
+      "This {self} enters with {number} +1/+1 counters on it. When it dies, you may put its +1/+1 counters on target artifact creature.",
+      "This {self} enters with a +1/+1 counter on it for each color of mana spent to cast it. When it dies, you may put its +1/+1 counters on target artifact creature."
+    ]
+  },
+  "more than meets the eye": {
+    "reminders": [
+      "You may cast this card converted for {cost}."
+    ]
+  },
+  "morph": {
+    "reminders": [
+      "You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.",
+      "You may cast this card face down as a 2/2 creature for {3}. Turn her face up any time for her morph cost."
+    ]
+  },
+  "multikicker": {
+    "reminders": [
+      "You may pay an additional {cost} any number of times as you cast this spell."
+    ]
+  },
+  "mutate": {
+    "reminders": [
+      "If you cast this spell for its mutate cost, put it over or under target non-Human creature you own. They mutate into the creature on top plus all abilities from under it."
+    ]
+  },
+  "myriad": {
+    "reminders": [
+      "Whenever this {self} attacks, for each opponent other than defending player, you may create a token that's a copy of this {self} that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat."
+    ]
+  },
+  "ninjutsu": {
+    "reminders": [
+      "{cost}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking."
+    ]
+  },
+  "offspring": {
+    "reminders": [
+      "You may pay an additional {cost} as you cast this spell. If you do, when this {self} enters, create a 1/1 token copy of it."
+    ]
+  },
+  "outlast": {
+    "reminders": [
+      "{cost}, {T}: Put a +1/+1 counter on this {self}. Outlast only as a sorcery."
+    ]
+  },
+  "overload": {
+    "reminders": [
+      "You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\"",
+      "You may cast this spell for its overload cost. If you do, change its text by replacing all instances of \"target\" with \"each.\""
+    ]
+  },
+  "partner": {
+    "reminders": [
+      "You can have two commanders if both have this ability."
+    ]
+  },
+  "partner with": {
+    "reminders": [
+      "When this {self} enters, target player may put {name} into their hand from their library, then shuffle.",
+      "When this enters, target player may put Mothers Yamazaki into their hand from their library, then shuffle. A Commander deck can include two of this card, and they can be your commanders."
+    ]
+  },
+  "persist": {
+    "reminders": [
+      "When this {self} dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it."
+    ]
+  },
+  "plot": {
+    "reminders": [
+      "You may {cost} and exile this card from your hand. Cast it as a sorcery on a later turn without paying its mana cost. Plot only as a sorcery."
+    ]
+  },
+  "populate": {
+    "reminders": [
+      "To populate, create a token that's a copy of a creature token you control. Do this {number} {type}."
+    ],
+    "reminderTypes": {
+      "To populate, create a token that's a copy of a creature token you control. Do this {number} {type}.": "inline"
+    }
+  },
+  "proliferate": {
+    "reminders": [
+      "Choose any number of permanents and/or players, then give each another counter of each kind already there.",
+      "To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there."
+    ],
+    "reminderTypes": {
+      "Choose any number of permanents and/or players, then give each another counter of each kind already there.": "standalone",
+      "To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.": "inline"
+    }
+  },
+  "protection": {
+    "reminders": [
+      "This {self} can't be blocked, targeted, dealt damage, enchanted, or equipped by anything {quality}.",
+      "This {self} can't be blocked, targeted, dealt damage, or enchanted by anything {quality}."
+    ]
+  },
+  "prototype": {
+    "reminders": [
+      "You may cast this spell with different mana cost, color, and size. It keeps its abilities and types."
+    ]
+  },
+  "prowess": {
+    "reminders": [
+      "Whenever you cast a noncreature spell, this {self} gets +1/+1 until end of turn."
+    ]
+  },
+  "prowl": {
+    "reminders": [
+      "You may cast this for its prowl cost if you dealt combat damage to a player this turn with a {subtypes_1}.",
+      "You may cast this spell for its prowl cost if you dealt combat damage to a player this turn with a {subtypes_1}."
+    ]
+  },
+  "rampage": {
+    "reminders": [
+      "Whenever this {self} becomes blocked, it gets +{number}/+{number} until end of turn for each creature blocking it beyond the first."
+    ]
+  },
+  "reach": {
+    "reminders": [
+      "This {self} can block creatures with flying."
+    ]
+  },
+  "reconfigure": {
+    "reminders": [
+      "{cost}: Attach to target creature you control; or unattach from a creature. Reconfigure only as a sorcery. While attached, this isn't a creature."
+    ]
+  },
+  "recover": {
+    "reminders": [
+      "When a creature is put into your graveyard from the battlefield, you may {cost}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card.",
+      "When another creature is put into your graveyard from the battlefield, you may {cost}. If you do, return this card from your graveyard to your hand. Otherwise, exile this card."
+    ]
+  },
+  "regenerate": {
+    "reminders": [
+      "The next time that creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it."
+    ]
+  },
+  "reinforce": {
+    "reminders": [
+      "{cost}, Discard this card: Put {number} +1/+1 counters on target creature."
+    ]
+  },
+  "renown": {
+    "reminders": [
+      "When this {self} deals combat damage to a player, if it isn't renowned, put {number} +1/+1 counters on it and it becomes renowned."
+    ]
+  },
+  "replicate": {
+    "reminders": [
+      "When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.",
+      "When you cast this spell, copy it for each time you paid its replicate cost.",
+      "When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies. Copies become tokens."
+    ]
+  },
+  "riot": {
+    "reminders": [
+      "This {self} enters with your choice of a +1/+1 counter or haste."
+    ]
+  },
+  "ripple": {
+    "reminders": [
+      "When you cast this spell, you may reveal the top {number} cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library."
+    ]
+  },
+  "saddle": {
+    "reminders": [
+      "Tap any number of other creatures you control with total power {number} or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery."
+    ]
+  },
+  "scavenge": {
+    "reminders": [
+      "{cost}, Exile this card from your graveyard: Put a number of +1/+1 counters equal to this card's power on target creature. Scavenge only as a sorcery."
+    ]
+  },
+  "scry": {
+    "reminders": [
+      "To {keyword}, look at the top {number} cards of your library, then put any number of them on the bottom and the rest on top in any order.",
+      "Look at the top {number} cards of your library, then put any number of them on the bottom and the rest on top in any order."
+    ],
+    "reminderTypes": {
+      "To {keyword}, look at the top {number} cards of your library, then put any number of them on the bottom and the rest on top in any order.": "inline"
+    }
+  },
+  "shroud": {
+    "reminders": [
+      "This {self} can't be the target of spells or abilities."
+    ]
+  },
+  "sneak": {
+    "reminders": [
+      "You may cast this spell for {cost} if you also return an unblocked attacker you control to hand during the declare blockers step.",
+      "You may cast this spell for {cost} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.",
+      "You may cast this spell for {cost} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.",
+      "You may cast this spell for {cost} if you also return an unblocked attacker you control to hand during the declare blockers step. It enters tapped and attacking."
+    ]
+  },
+  "song of the ood": {
+    "reminders": [
+      "A player's creatures can help cast those spells. Each creature they tap while casting a noncreature spell pays for {1} or one mana of that creature's color."
+    ]
+  },
+  "soulshift": {
+    "reminders": [
+      "When this {self} dies, you may return target Spirit card with mana value {number} or less from your graveyard to your hand."
+    ]
+  },
+  "spectacle": {
+    "reminders": [
+      "You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn."
+    ]
+  },
+  "splice": {
+    "reminders": [
+      "As you cast an {type} spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.",
+      "As you cast an {type} spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's abilities to that spell. It's still an {type} spell."
+    ],
+    "reminderForms": {
+      "As you cast an {type} spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's abilities to that spell. It's still an {type} spell.": "singular"
+    }
+  },
+  "squad": {
+    "reminders": [
+      "As an additional cost to cast this spell, you may {cost} any number of times. When this {self} enters, create that many tokens that are copies of it.",
+      "As an additional cost to cast this spell, you may pay its squad cost any number of times. When this {self} enters, create that many tokens that are copies of it."
+    ]
+  },
+  "still point in time": {
+    "reminders": [
+      "As long as a spell with split second is on the stack, players can't cast spells or activate abilities that aren't mana abilities."
+    ]
+  },
+  "support": {
+    "reminders": [
+      "Put a +1/+1 counter on each of up to {number} target creatures."
+    ]
+  },
+  "surge": {
+    "reminders": [
+      "You may cast this spell for its surge cost if you or a teammate has cast another spell this turn."
+    ]
+  },
+  "surveil": {
+    "reminders": [
+      "To {keyword}, look at the top {number} cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.",
+      "Look at the top {number} cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.",
+      "To {keyword}, look at the top card of your library. You may put it into your graveyard."
+    ],
+    "reminderTypes": {
+      "To {keyword}, look at the top {number} cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.": "inline",
+      "To {keyword}, look at the top card of your library. You may put it into your graveyard.": "inline"
+    },
+    "reminderForms": {
+      "To {keyword}, look at the top card of your library. You may put it into your graveyard.": "singular"
+    }
+  },
+  "suspect": {
+    "reminders": [
+      "A suspected creature has menace and can't block."
+    ]
+  },
+  "suspend": {
+    "reminders": [
+      "Rather than cast this card from your hand, you may {cost} and exile it with {number} time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.",
+      "Rather than cast this card from your hand, you may {cost} and exile it with {number} time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.",
+      "Rather than cast this card from your hand, {cost} and exile it with {number} time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost."
+    ]
+  },
+  "teamwork": {
+    "reminders": [
+      "As an additional cost to cast this spell, you may tap any number of creatures you control with total power {number} or more."
+    ]
+  },
+  "those who came before": {
+    "reminders": [
+      "Artifacts, legendaries, and Sagas are historic."
+    ],
+    "reminderForms": {
+      "Artifacts, legendaries, and Sagas are historic.": "singular"
+    }
+  },
+  "threshold": {
+    "reminders": [
+      "It can't be the target of spells or abilities."
+    ]
+  },
+  "toxic": {
+    "reminders": [
+      "Players dealt combat damage by this creature also get {number} poison counters.",
+      "Players dealt combat damage by this {self} also get {number} poison counters. A player with ten or more poison counters loses the game."
+    ]
+  },
+  "trample": {
+    "reminders": [
+      "This {self} can deal excess combat damage to the player or planeswalker it's attacking."
+    ]
+  },
+  "transfigure": {
+    "reminders": [
+      "{cost}, Sacrifice this {self}: Search your library for a creature card with the same mana value as this {self}, put that card onto the battlefield, then shuffle. Transfigure only as a sorcery."
+    ],
+    "reminderForms": {
+      "{cost}, Sacrifice this {self}: Search your library for a creature card with the same mana value as this {self}, put that card onto the battlefield, then shuffle. Transfigure only as a sorcery.": "singular"
+    }
+  },
+  "transmute": {
+    "reminders": [
+      "{cost}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.",
+      "{cost}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery."
+    ],
+    "reminderForms": {
+      "{cost}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.": "singular",
+      "{cost}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.": "singular"
+    }
+  },
+  "tribute": {
+    "reminders": [
+      "As this {self} enters, an opponent of your choice may put {number} +1/+1 counters on it."
+    ]
+  },
+  "typecycling": {
+    "reminders": [
+      "{cost}, Discard this card: Search your library for a {type} card, reveal it, put it into your hand, then shuffle."
+    ]
+  },
+  "undying": {
+    "reminders": [
+      "When this {self} dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it."
+    ]
+  },
+  "unearth": {
+    "reminders": [
+      "{cost}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.",
+      "{cost}: Return this card from your graveyard to the battlefield. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.",
+      "Pay eight energy counters: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery."
+    ]
+  },
+  "vanishing": {
+    "reminders": [
+      "This {self} enters with {number} time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.",
+      "This {self} enters the battlefield with {number} time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.",
+      "This {subtypes_0} enters with {number} time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it."
+    ]
+  },
+  "vigilance": {
+    "reminders": [
+      "Attacking doesn't cause this {self} to tap."
+    ]
+  },
+  "walk": {
+    "reminders": [
+      "This creature can't be blocked as long as defending player controls an {type}."
+    ]
+  },
+  "ward": {
+    "reminders": [
+      "Whenever this {self} becomes the target of a spell or ability an opponent controls, counter it unless that player {cost}."
+    ]
+  },
+  "warp": {
+    "reminders": [
+      "You may cast this card from your hand for its warp cost. Exile this {self} at the beginning of the next end step, then you may cast it from exile on a later turn.",
+      "You may cast this card from your hand or graveyard for its warp cost. If you do, exile this {self} at the beginning of the next end step, then you may cast it from exile on a later turn."
+    ]
+  },
+  "web-slinging": {
+    "reminders": [
+      "You may cast this spell for {cost} if you also return a tapped creature you control to its owner's hand."
+    ]
+  },
+  "wither": {
+    "reminders": [
+      "This deals damage to creatures in the form of -1/-1 counters."
+    ]
+  }
+}
