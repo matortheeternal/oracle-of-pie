@@ -257,6 +257,25 @@ test('harvests multi-part parameters, prefixed abilities, and companion actions'
     assert.equal(protagonist.linkedCard, 'The Protagonist + Choose Your Protagonist');
 });
 
+test('harvests custom ability words while ignoring canon ones', () => {
+    const cards = [
+        { name: 'Mage A', faces: [{
+            rulesText: 'Spellcraft — Whenever you cast a spell, scry 1.'
+        }] },
+        { name: 'Mage B', faces: [{
+            rulesText: 'Spellcraft — Whenever you cast a spell, draw a card.'
+        }] },
+        { name: 'Land A', faces: [{
+            rulesText: 'Landfall — Whenever a land enters, gain 1 life.'
+        }] },
+        { name: 'Land B', faces: [{
+            rulesText: 'Landfall — Whenever a land enters, draw a card.'
+        }] }
+    ];
+    const { abilityWords } = inferMechanics(cards);
+    assert.deepEqual(abilityWords, [{ name: 'Spellcraft' }]);
+});
+
 test('provides canon reminder templates via canonRemindersFor', () => {
     assert.ok(canonRemindersFor('flying').reminders[0].includes('{self}'));
     assert.ok(canonRemindersFor('ward').reminders[0].includes('{cost}'));

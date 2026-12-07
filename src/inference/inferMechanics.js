@@ -2,6 +2,7 @@ import Oracle from '../Oracle.js';
 import KeywordHarvest from './KeywordHarvest.js';
 import InlineActionHarvest from './InlineActionHarvest.js';
 import CompanionActionHarvest from './CompanionActionHarvest.js';
+import AbilityWordHarvest from './AbilityWordHarvest.js';
 import TokenReminderHarvest from './TokenReminderHarvest.js';
 import inferTokens from './inferTokens.js';
 
@@ -18,6 +19,10 @@ function withoutEvidence({
         ...(special && { special }),
         ...(linkedCard && { linkedCard })
     };
+}
+
+function withoutAbilityWordEvidence({ name }) {
+    return { name };
 }
 
 function cleanToken(token, includeEvidence) {
@@ -49,11 +54,13 @@ export default function inferMechanics(cards, options = {}) {
     const { oracle = new Oracle(), includeEvidence = false } = options;
     const keywords = new KeywordHarvest(oracle);
     const actions = new InlineActionHarvest(oracle);
+    const abilityWords = new AbilityWordHarvest();
     const tokenReminders = new TokenReminderHarvest(oracle);
     const set = [...cards];
     for (const card of set) {
         keywords.addCard(card);
         actions.addCard(card);
+        abilityWords.addCard(card);
         tokenReminders.addCard(card);
     }
     const actionDefinitions = actions.definitions;
@@ -66,14 +73,25 @@ export default function inferMechanics(cards, options = {}) {
     }
     const keywordDefinitions = keywords.definitions.filter(({ name }) =>
         !actionNames.has(name.toLowerCase()) && !oracle.actionPattern.test(name));
+    const keywordNames = new Set(
+        keywordDefinitions.map(({ name }) => name.toLowerCase())
+    );
+    const abilityWordDefinitions = abilityWords.definitions(keywordNames);
     const tokens = mergeTokens(
         inferTokens(set), tokenReminders.definitions, includeEvidence
     );
-    if (includeEvidence)
-        return { keywords: keywordDefinitions, actions: actionDefinitions, tokens };
+    if (includeEvidence) {
+        return {
+            keywords: keywordDefinitions,
+            actions: actionDefinitions,
+            abilityWords: abilityWordDefinitions,
+            tokens
+        };
+    }
     return {
         keywords: keywordDefinitions.map(withoutEvidence),
         actions: actionDefinitions.map(withoutEvidence),
+        abilityWords: abilityWordDefinitions.map(withoutAbilityWordEvidence),
         tokens
     };
 }
