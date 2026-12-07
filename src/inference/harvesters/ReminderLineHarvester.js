@@ -5,9 +5,10 @@ import {
 } from '../../reminders/index.js';
 
 const NAME = '[A-Z][a-z]+(?:[ -][a-z]+)?';
-const PARAMETER = '(?:(?:—| )(?:\\{[^}]+\\})+| \\d+| X|—[^()]+)';
+const ATOM = '(?:\\{[^}]+\\})+|\\d+|X';
+const PARAMETER = `(?:(?:\\s*—\\s*| )(?:${ATOM})(?:\\s*—\\s*[^()]+)?|\\s*—\\s*[^()]+)`;
 const REMINDER_LINE = new RegExp(`^(${NAME})(${PARAMETER})? \\(([^)]+)\\)$`);
-const LEADING_SEPARATOR = /^(?:—| )/;
+const LEADING_SEPARATOR = /^(?:\s*—\s*| )/;
 
 export default class ReminderLineHarvester {
     static match(line) {

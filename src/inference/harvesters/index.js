@@ -1,7 +1,12 @@
 import ReminderLineHarvester from './ReminderLineHarvester.js';
 import ReferenceEntryHarvester from './ReferenceEntryHarvester.js';
+import PrefixedAbilityHarvester from './PrefixedAbilityHarvester.js';
 
-export const KEYWORD_HARVESTERS = [ReminderLineHarvester, ReferenceEntryHarvester];
+export const KEYWORD_HARVESTERS = [
+    ReminderLineHarvester,
+    ReferenceEntryHarvester,
+    PrefixedAbilityHarvester
+];
 
 export function harvestLine(line) {
     for (const harvester of KEYWORD_HARVESTERS) {

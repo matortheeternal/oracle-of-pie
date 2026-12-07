@@ -1,6 +1,7 @@
 import Oracle from '../Oracle.js';
 import KeywordHarvest from './KeywordHarvest.js';
 import InlineActionHarvest from './InlineActionHarvest.js';
+import CompanionActionHarvest from './CompanionActionHarvest.js';
 import TokenReminderHarvest from './TokenReminderHarvest.js';
 import inferTokens from './inferTokens.js';
 
@@ -54,6 +55,12 @@ export default function inferMechanics(cards, options = {}) {
     }
     const actionDefinitions = actions.definitions;
     const actionNames = new Set(actionDefinitions.map(definition => definition.name));
+    const companionActions = new CompanionActionHarvest(oracle).harvest(set)
+        .filter(({ name }) => !actionNames.has(name));
+    for (const def of companionActions) {
+        actionDefinitions.push(def);
+        actionNames.add(def.name);
+    }
     const keywordDefinitions = keywords.definitions.filter(({ name }) =>
         !actionNames.has(name.toLowerCase()) && !oracle.actionPattern.test(name));
     const tokens = mergeTokens(

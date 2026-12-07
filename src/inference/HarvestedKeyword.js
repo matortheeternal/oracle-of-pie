@@ -80,8 +80,12 @@ export default class HarvestedKeyword {
 
     toJSON(grants = []) {
         const merged = mergeOccurrences([...this.occurrences, ...grants]);
-        const reminders = rankReminders(merged);
+        const sharedOnly = merged.every(entry => entry.requiresSharedReminder);
         const cards = new Set(merged.map(({ cardName }) => cardName));
+        const uniqueReminders = new Set(merged.map(entry => entry.reminder));
+        if (sharedOnly && (cards.size < 2 || uniqueReminders.size > 1))
+            return null;
+        const reminders = rankReminders(merged);
         const reminderTypes = inferReminderTypes(merged);
         const reminderForms = inferReminderForms(merged);
         return {

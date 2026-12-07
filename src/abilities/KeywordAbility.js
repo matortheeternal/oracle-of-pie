@@ -6,7 +6,7 @@ import RestrictionSentence from '../sentences/RestrictionSentence.js';
 
 const LIFE_COST = /\bpay \d+ life\b/i;
 
-const KEYWORD_WITH_COST = /^—(?! )[^.]+\.?$/;
+const KEYWORD_WITH_COST = /^—[^.]+\.?$/;
 const RESTRICTED_COST = /^(?<cost>—[^.]+)\. (?=Activate only )/i;
 const MANA_COST_CONTINUATION = /^(?:, [^.]+|and\/or (?:\{[^}]+\})+|— \d+\/\d+)\.?$/;
 const CARD_NAME = /^[A-Z][^.]*$/;

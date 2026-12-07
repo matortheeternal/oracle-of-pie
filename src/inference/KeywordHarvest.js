@@ -56,7 +56,12 @@ export default class KeywordHarvest {
             harvested.reminder,
             cardName,
             harvested.reminderType,
-            { rawText: harvested.text, context: harvested.context ?? null, self }
+            {
+                rawText: harvested.text,
+                context: harvested.context ?? null,
+                self,
+                requiresSharedReminder: Boolean(harvested.requiresSharedReminder)
+            }
         );
     }
 
@@ -71,7 +76,8 @@ export default class KeywordHarvest {
     }
 
     get definitions() {
-        return [...this.keywords].map(([key, keyword]) =>
-            keyword.toJSON(this.grants.get(key)));
+        return [...this.keywords]
+            .map(([key, keyword]) => keyword.toJSON(this.grants.get(key)))
+            .filter(Boolean);
     }
 }
