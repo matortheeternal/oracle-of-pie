@@ -1,30 +1,64 @@
 import Oracle from '../Oracle.js';
 import KeywordHarvest from './KeywordHarvest.js';
 import InlineActionHarvest from './InlineActionHarvest.js';
+import TokenReminderHarvest from './TokenReminderHarvest.js';
 import inferTokens from './inferTokens.js';
 
-function withoutEvidence({ name, reminder, reminders, reminderTypes }) {
+function withoutEvidence({
+    name, reminder, reminders, reminderTypes, reminderForms, takesObject
+}) {
     return {
         name, reminder,
         ...(reminders?.length > 1 && { reminders }),
-        ...(reminderTypes && { reminderTypes })
+        ...(reminderTypes && { reminderTypes }),
+        ...(reminderForms && { reminderForms }),
+        ...(takesObject && { takesObject })
     };
+}
+
+function cleanToken(token, includeEvidence) {
+    if (includeEvidence) return token;
+    const cleaned = { ...token };
+    delete cleaned.cards;
+    delete cleaned.examples;
+    return cleaned;
+}
+
+function mergeTokens(cardTokens, reminderTokens, includeEvidence) {
+    const byKey = new Map(cardTokens.map(token => [token.name.toLowerCase(), token]));
+    for (const harvested of reminderTokens) {
+        const key = harvested.name.toLowerCase();
+        const existing = byKey.get(key);
+        const merged = existing
+            ? { ...harvested, ...existing, reminder: harvested.reminder,
+                ...(harvested.reminders && { reminders: harvested.reminders }),
+                ...(harvested.reminderForms && {
+                    reminderForms: harvested.reminderForms
+                }) }
+            : harvested;
+        byKey.set(key, merged);
+    }
+    return [...byKey.values()].map(token => cleanToken(token, includeEvidence));
 }
 
 export default function inferMechanics(cards, options = {}) {
     const { oracle = new Oracle(), includeEvidence = false } = options;
     const keywords = new KeywordHarvest(oracle);
     const actions = new InlineActionHarvest(oracle);
+    const tokenReminders = new TokenReminderHarvest(oracle);
     const set = [...cards];
     for (const card of set) {
         keywords.addCard(card);
         actions.addCard(card);
+        tokenReminders.addCard(card);
     }
     const actionDefinitions = actions.definitions;
     const actionNames = new Set(actionDefinitions.map(definition => definition.name));
     const keywordDefinitions = keywords.definitions.filter(({ name }) =>
         !actionNames.has(name.toLowerCase()) && !oracle.actionPattern.test(name));
-    const tokens = inferTokens(set);
+    const tokens = mergeTokens(
+        inferTokens(set), tokenReminders.definitions, includeEvidence
+    );
     if (includeEvidence)
         return { keywords: keywordDefinitions, actions: actionDefinitions, tokens };
     return {

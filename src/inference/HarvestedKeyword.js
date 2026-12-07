@@ -1,4 +1,10 @@
+import inferReminderForms from './inferReminderForms.js';
 import inferReminderTypes from './inferReminderTypes.js';
+import {
+    detectReminderTemplate,
+    hasTemplateMarkers,
+    renderReminderTemplate
+} from '../reminders/index.js';
 
 function rankReminders(occurrences) {
     const counts = new Map();
@@ -7,26 +13,83 @@ function rankReminders(occurrences) {
     return [...counts].sort((a, b) => b[1] - a[1]).map(([reminder]) => reminder);
 }
 
+function reproducesAll(template, entries) {
+    if (!entries.length) return false;
+    return entries.every(({ rawText, context }) =>
+        context && renderReminderTemplate(template, context) === rawText);
+}
+
+function absorbInto(target, candidates, byReminder) {
+    const entries = byReminder.get(target) ?? [];
+    for (const candidate of candidates) {
+        if (candidate === target) continue;
+        if (reproducesAll(candidate, entries)) return candidate;
+    }
+    return target;
+}
+
+function selfGeneralized(entry) {
+    if (!entry.self || entry.type !== 'static') return entry.reminder;
+    return detectReminderTemplate(entry.reminder, { self: entry.self });
+}
+
+function mergeSelfVariants(occurrences) {
+    const groups = new Map();
+    for (const entry of occurrences) {
+        const generalized = selfGeneralized(entry);
+        if (generalized === entry.reminder) continue;
+        const types = groups.get(generalized) ?? new Set();
+        types.add(entry.self);
+        groups.set(generalized, types);
+    }
+    return occurrences.map(entry => {
+        const generalized = selfGeneralized(entry);
+        if ((groups.get(generalized)?.size ?? 0) < 2) return entry;
+        return { ...entry, reminder: generalized };
+    });
+}
+
+function mergeOccurrences(occurrences) {
+    const withSelf = mergeSelfVariants(occurrences);
+    const byReminder = new Map();
+    for (const entry of withSelf) {
+        const list = byReminder.get(entry.reminder) ?? [];
+        list.push(entry);
+        byReminder.set(entry.reminder, list);
+    }
+    const templates = [...byReminder.keys()].filter(hasTemplateMarkers);
+    if (!templates.length) return withSelf;
+    const mapping = new Map();
+    for (const reminder of byReminder.keys())
+        mapping.set(reminder, absorbInto(reminder, templates, byReminder));
+    return withSelf.map(entry => ({
+        ...entry,
+        reminder: mapping.get(entry.reminder) ?? entry.reminder
+    }));
+}
+
 export default class HarvestedKeyword {
     constructor(name) {
         this.name = name;
         this.occurrences = [];
     }
 
-    add(reminder, cardName, type) {
-        this.occurrences.push({ reminder, cardName, type });
+    add(reminder, cardName, type, details = {}) {
+        this.occurrences.push({ reminder, cardName, type, ...details });
     }
 
     toJSON(grants = []) {
-        const occurrences = [...this.occurrences, ...grants];
-        const reminders = rankReminders(occurrences);
-        const cards = new Set(occurrences.map(({ cardName }) => cardName));
-        const reminderTypes = inferReminderTypes(occurrences);
+        const merged = mergeOccurrences([...this.occurrences, ...grants]);
+        const reminders = rankReminders(merged);
+        const cards = new Set(merged.map(({ cardName }) => cardName));
+        const reminderTypes = inferReminderTypes(merged);
+        const reminderForms = inferReminderForms(merged);
         return {
             name: this.name, reminder: reminders[0], reminders, cards: cards.size,
             examples: [...cards].slice(0, 5),
             reminderVariants: reminders.length,
-            ...(Object.keys(reminderTypes).length && { reminderTypes })
+            ...(Object.keys(reminderTypes).length && { reminderTypes }),
+            ...(Object.keys(reminderForms).length && { reminderForms })
         };
     }
 }

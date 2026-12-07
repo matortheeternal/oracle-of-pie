@@ -1,7 +1,13 @@
+import {
+    detectReminderTemplate,
+    normalizeReminderText,
+    parseKeywordLineContext
+} from '../../reminders/index.js';
+
 const NAME = '[A-Z][a-z]+(?:[ -][a-z]+)?';
-const PARAMETER = '(?:\\{[^}]+\\})+|\\d+|X';
-const REMINDER_LINE = new RegExp(`^(${NAME})(?: (${PARAMETER}))? \\(([^)]+)\\)$`);
-const PARAMETER_PLACEHOLDER = '{parameter}';
+const PARAMETER = '(?:(?:—| )(?:\\{[^}]+\\})+| \\d+| X|—[^()]+)';
+const REMINDER_LINE = new RegExp(`^(${NAME})(${PARAMETER})? \\(([^)]+)\\)$`);
+const LEADING_SEPARATOR = /^(?:—| )/;
 
 export default class ReminderLineHarvester {
     static match(line) {
@@ -9,7 +15,12 @@ export default class ReminderLineHarvester {
     }
 
     constructor(match) {
-        [, this.name, this.parameter, this.text] = match;
+        [, this.name, this.rawParameter, this.text] = match;
+        this.text = normalizeReminderText(this.text);
+        this.parameter = this.rawParameter?.replace(LEADING_SEPARATOR, '') ?? '';
+        this.context = this.parameter
+            ? parseKeywordLineContext(this.name, this.parameter)
+            : null;
     }
 
     get reminderType() {
@@ -17,7 +28,7 @@ export default class ReminderLineHarvester {
     }
 
     get reminder() {
-        if (!this.parameter) return this.text;
-        return this.text.split(this.parameter).join(PARAMETER_PLACEHOLDER);
+        if (!this.context) return this.text;
+        return detectReminderTemplate(this.text, this.context);
     }
 }

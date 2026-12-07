@@ -1,5 +1,6 @@
 import { harvestLine } from './harvesters/index.js';
 import HarvestedKeyword from './HarvestedKeyword.js';
+import { normalizeReminderText } from '../reminders/index.js';
 
 const LINE_BREAK = /\n+/;
 const GRANT_PREFIX = /\b(?<verb>gains?|has|have) (?<name>[a-z]+(?:[ -][a-z]+)?)/;
@@ -9,6 +10,19 @@ const GRANT_WITH_REMINDER = new RegExp(
 const GRANT_REMINDER_TYPES = {
     gain: 'anthem', have: 'anthem', gains: 'granted', has: 'granted'
 };
+const SELF_TYPES = [
+    'creature', 'planeswalker', 'battle', 'land', 'artifact', 'enchantment'
+];
+
+function faceTypeLine(face) {
+    if (face.typeLine || face.type_line) return face.typeLine ?? face.type_line;
+    return [face.superType, face.subType].filter(Boolean).join(' — ');
+}
+
+function faceSelfType(face) {
+    const lower = faceTypeLine(face).toLowerCase();
+    return SELF_TYPES.find(type => lower.includes(type)) ?? null;
+}
 
 export default class KeywordHarvest {
     constructor(scribe) {
@@ -23,19 +37,27 @@ export default class KeywordHarvest {
     }
 
     addCard(card) {
-        const texts = card.faces.map(face => face.oracle_text ?? face.rulesText ?? '');
-        const lines = texts.flatMap(text => text.split(LINE_BREAK));
-        for (const line of lines) this.addLine(line.trim(), card.name);
+        for (const face of card.faces) {
+            const text = face.oracle_text ?? face.rulesText ?? '';
+            const self = faceSelfType(face);
+            for (const line of text.split(LINE_BREAK))
+                this.addLine(line.trim(), card.name, self);
+        }
     }
 
-    addLine(line, cardName) {
+    addLine(line, cardName, self = null) {
         const harvested = harvestLine(line);
         if (!harvested) return this.addGrant(line, cardName);
         if (this.isKnown(harvested.name)) return;
         const key = harvested.name.toLowerCase();
         if (!this.keywords.has(key))
             this.keywords.set(key, new HarvestedKeyword(harvested.name));
-        this.keywords.get(key).add(harvested.reminder, cardName, harvested.reminderType);
+        this.keywords.get(key).add(
+            harvested.reminder,
+            cardName,
+            harvested.reminderType,
+            { rawText: harvested.text, context: harvested.context ?? null, self }
+        );
     }
 
     addGrant(line, cardName) {
@@ -44,7 +66,7 @@ export default class KeywordHarvest {
         const key = grant.name.toLowerCase();
         const entries = this.grants.get(key) ?? [];
         const type = GRANT_REMINDER_TYPES[grant.verb.toLowerCase()];
-        entries.push({ reminder: grant.reminder, cardName, type });
+        entries.push({ reminder: normalizeReminderText(grant.reminder), cardName, type });
         this.grants.set(key, entries);
     }
 

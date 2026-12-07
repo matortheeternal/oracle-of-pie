@@ -1,9 +1,10 @@
 import KeywordDefinition from './KeywordDefinition.js';
 
 export default class KeywordActionDefinition extends KeywordDefinition {
-    constructor({ findsRandomCard = false, ...spec }) {
+    constructor({ findsRandomCard = false, takesObject = false, ...spec }) {
         super(spec);
         this.findsRandomCard = findsRandomCard;
+        this.takesObject = takesObject;
     }
 
     valuesFor(effect) {

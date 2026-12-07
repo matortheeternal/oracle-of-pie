@@ -48,13 +48,20 @@ export default class KeywordActionEffect extends Effect {
         this.definition = this.scribe.definitions.actions.definitionFor(this.actionText);
         this.action = this.definition.key;
         this.objectText = this.consumeText(LIBRARY_TOP)?.[0] ?? null;
-        this.objects = TAKES_OBJECT.has(this.action) ? this.consume([PhraseList]) : null;
+        this.readScryAmount();
+        this.objects = this.shouldReadObjects() ? this.consume([PhraseList]) : null;
         this.clashOpponent = this.readClashOpponent();
         this.scaling = this.consumeText(SCALING)?.[0]
             ?? this.consumeText(OBJECT_QUANTITY)?.[0] ?? null;
         this.ignoresExistingCounters = this.action === 'adapt'
             && Boolean(this.consumeText(WITHOUT_COUNTERS));
-        this.readScryAmount();
+    }
+
+    shouldReadObjects() {
+        if (TAKES_OBJECT.has(this.action) || this.definition.takesObject) return true;
+        if (this.amountText !== null || this.objectText || !this.remainingStr)
+            return false;
+        return Boolean(PhraseList.match(this.scribe, this.remainingStr));
     }
 
     readClashOpponent() {
