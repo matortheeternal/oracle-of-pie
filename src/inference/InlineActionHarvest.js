@@ -198,7 +198,7 @@ export default class InlineActionHarvest {
             ? inferActionTypes(name, reminders) : null;
         const reminderForms = inferActionForms(reminders);
         return {
-            name,
+            name: name[0].toUpperCase() + name.slice(1),
             reminder: reminders[0],
             ...(reminders.length > 1 && { reminders }),
             ...(reminderTypes && { reminderTypes }),

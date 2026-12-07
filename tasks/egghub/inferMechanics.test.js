@@ -11,7 +11,7 @@ const CARDS = [
 test('suggests clean drafts and links short token names to the set dictionary', () => {
     const definitions = inferMechanics(CARDS);
     assert.deepEqual(definitions.actions, [{
-        name: 'crystallize', reminder: 'Create a Kos token.'
+        name: 'Crystallize', reminder: 'Create a Kos token.'
     }]);
     const parsed = new Oracle({ definitions }).parseText('Crystallize.');
     const tokenEffects = [...parsed.walk()].map(([node]) => node)

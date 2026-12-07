@@ -67,7 +67,7 @@ export default class CompanionActionHarvest {
             const matched = cards.filter(card => cardUsesPhrase(card, pattern));
             if (matched.length < MINIMUM_CARDS) continue;
             results.push({
-                name: phrase,
+                name: phrase[0].toUpperCase() + phrase.slice(1),
                 special: true,
                 linkedCard,
                 reminder: '',

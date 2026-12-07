@@ -67,12 +67,14 @@ export default function inferMechanics(cards, options = {}) {
         tokenReminders.addCard(card);
     }
     const actionDefinitions = actions.definitions;
-    const actionNames = new Set(actionDefinitions.map(definition => definition.name));
+    const actionNames = new Set(
+        actionDefinitions.map(definition => definition.name.toLowerCase())
+    );
     const companionActions = new CompanionActionHarvest(oracle).harvest(set)
-        .filter(({ name }) => !actionNames.has(name));
+        .filter(({ name }) => !actionNames.has(name.toLowerCase()));
     for (const def of companionActions) {
         actionDefinitions.push(def);
-        actionNames.add(def.name);
+        actionNames.add(def.name.toLowerCase());
     }
     const keywordDefinitions = keywords.definitions.filter(({ name }) =>
         !actionNames.has(name.toLowerCase()) && !oracle.actionPattern.test(name));

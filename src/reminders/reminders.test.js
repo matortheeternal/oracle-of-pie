@@ -184,7 +184,7 @@ test('harvests object-taking keyword actions and custom token reminders', () => 
     ];
     const { actions, tokens } = inferMechanics(cards);
     assert.equal(actions.length, 1);
-    assert.equal(actions[0].name, 'archive');
+    assert.equal(actions[0].name, 'Archive');
     assert.equal(actions[0].takesObject, true);
     assert.equal(actions[0].reminders.length, 2);
     assert.deepEqual(actions[0].reminderTypes, {
@@ -251,7 +251,7 @@ test('harvests multi-part parameters, prefixed abilities, and companion actions'
     );
     assert.ok(byName.has('Fusion'));
     assert.ok(byName.has('Caryll Rune'));
-    const protagonist = actions.find(a => a.name === 'choose your protagonist');
+    const protagonist = actions.find(a => a.name === 'Choose your protagonist');
     assert.ok(protagonist);
     assert.equal(protagonist.special, true);
     assert.equal(protagonist.linkedCard, 'The Protagonist + Choose Your Protagonist');

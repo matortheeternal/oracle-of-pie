@@ -10,7 +10,7 @@ test('harvests a repeated inline action and expands reminderless uses', () => {
     harvest.addLine(`When this creature enters, crystallize. (${CRYSTALLIZE}.)`, 'One');
     harvest.addLine(`Crystallize. (${CRYSTALLIZE} token.)`, 'Two');
     const actions = harvest.definitions;
-    assert.deepEqual(actions.map(action => action.name), ['crystallize']);
+    assert.deepEqual(actions.map(action => action.name), ['Crystallize']);
     const oracle = new Oracle({ definitions: { actions } });
     const parsed = oracle.parseText('When this creature enters, crystallize.');
     assert.equal(parsed.isRecognized, true);
