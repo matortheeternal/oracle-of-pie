@@ -144,6 +144,7 @@ import ManaSpendingRuleEffect from './ManaSpendingRuleEffect.js';
 import LegendRuleExemptionEffect from './LegendRuleExemptionEffect.js';
 import SeparatePilesEffect from './SeparatePilesEffect.js';
 import ShuffleIntoLibraryEffect from './ShuffleIntoLibraryEffect.js';
+import ShuffleLibraryEffect from './ShuffleLibraryEffect.js';
 import MoveCountersEffect from './MoveCountersEffect.js';
 import RemoveCountersEffect from './RemoveCountersEffect.js';
 import EntersWithCountersEffect from './EntersWithCountersEffect.js';
@@ -176,7 +177,8 @@ export const MODELED_EFFECT_PARSERS = [
     ModifyPTEffect, HandSizeEffect, SetBasePTEffect,
     CausativeEffect, LoseAbilitiesEffect, GrantEffect,
     CreateTokenEffect, PutCountersEffect, PutEffect, TapEffect, UntapEffect,
-    SacrificeEffect, FightEffect, MillEffect, ShuffleIntoLibraryEffect,
+    SacrificeEffect, FightEffect, MillEffect,
+    ShuffleIntoLibraryEffect, ShuffleLibraryEffect,
     MoveCountersEffect, RemoveCountersEffect, RetainCountersEffect,
     KeywordActionEffect, AddManaEffect, CantEffect, ActivationBanEffect,
     EntersWithCountersEffect,
@@ -233,7 +235,7 @@ export {
     CreateTokenEffect, PutCountersEffect, PutEffect, TapEffect, UntapEffect,
     SacrificeEffect, FightEffect, MillEffect, KeywordActionEffect, AddManaEffect,
     CantEffect, ActivationBanEffect,
-    EntersWithCountersEffect, ShuffleIntoLibraryEffect,
+    EntersWithCountersEffect, ShuffleIntoLibraryEffect, ShuffleLibraryEffect,
     ChooseModesEffect, ChooseValueEffect, ChooseCounterEffect, GiveMatchingCounterEffect,
     ChooseObjectsEffect, EntersTappedEffect,
     EntersUntappedEffect, TurnFaceEffect,

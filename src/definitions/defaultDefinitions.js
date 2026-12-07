@@ -10,7 +10,6 @@ const GOAD_WORDING = /goad [^,.]+/;
 const TRANSFORM_WORDING = /transform [^,.]+/;
 const CONVERT_WORDING = /convert (?:~|it\b|them\b|this [a-z]+)/;
 const REGENERATE_WORDING = /regenerates?/;
-const SHUFFLE_WORDING = /shuffles?(?: (?!and |then )[^,.]*)?/;
 const EXERT_WORDING = /exert [^,.]+/;
 const SUSPECT_WORDING = /suspect [^,.]+/;
 const BEHOLD_WORDING = /beholds?/;
@@ -122,7 +121,6 @@ export const DEFAULT_DEFINITIONS = {
         { name: 'Transform', pattern: TRANSFORM_WORDING },
         { name: 'Convert', pattern: CONVERT_WORDING },
         { name: 'Regenerate', pattern: REGENERATE_WORDING },
-        { name: 'Shuffle', pattern: SHUFFLE_WORDING },
         { name: 'Time travel' },
         { name: 'Forage' },
         { name: 'Collect evidence' },
