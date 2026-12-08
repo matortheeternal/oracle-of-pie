@@ -11,9 +11,12 @@ const ENTERS_WITH = new RegExp(
 const DESCRIPTION = new RegExp(`^(.*?\\b${COUNTERS_ON_IT}(?: equal to [^,.]+)?)`, 'i');
 const KIND = /([+\-−]\d+\/[+\-−]\d+|first strike|double strike|[a-z]+) counters?\b/gi;
 const TIME_COUNTERS = `${NUMBER_PATTERN} time counters?\\b(?! on )`;
+const FINALITY_COUNTER = 'an? finality counter\\b(?! on )';
 const COUNTER_CHOICE = 'your choice of an? (?:additional )?\\+1/\\+1 counter '
     + 'or (?<alternative>haste)\\b';
-const IMPLICIT_RECIPIENT = new RegExp(`^(?:${TIME_COUNTERS}|${COUNTER_CHOICE})`, 'i');
+const IMPLICIT_RECIPIENT = new RegExp(
+    `^(?:${TIME_COUNTERS}|${FINALITY_COUNTER}|${COUNTER_CHOICE})`, 'i'
+);
 const ENTERS = /^enters? with /i;
 const ADDITIONAL_COUNTER = new RegExp(
     '^plus an additional (?<kind>[+-]\\d+/[+-]\\d+|[a-z-]+) counter on it '

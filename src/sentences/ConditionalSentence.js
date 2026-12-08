@@ -61,7 +61,7 @@ const CONDITION_ALTERNATIVES = [
     'once each turn',
     'once during each of your turns',
     'for as long as [^,]+',
-    'as an additional cost to cast this spell',
+    'as an additional cost to cast (?:this spell|~)',
     'as long as [^,]+'
 ];
 const TARGET_OF_CHOSEN_TYPE = /^if (?<target>target [^,]+?) is the chosen type$/i;
@@ -74,9 +74,9 @@ const DURATION = /^(?:until |during (?:your|their) next turn$)/i;
 const FOR_EACH = /^for each /i;
 const IF_YOU_DO = /^if you do$|^if you [a-z]+ [^,]* this way$/i;
 const INTERVENING_IF = /^if (?!you do\b|you don't\b)/i;
-const ADDITIONAL_COST = /^as an additional cost to cast this spell/i;
+const ADDITIONAL_COST = /^as an additional cost to cast (?:this spell|~)/i;
 const CONDITION = new RegExp(
-    `^(${CONDITION_ALTERNATIVES.join('|')})\\b([^,]*), `, 'i'
+    `^(${CONDITION_ALTERNATIVES.join('|')})(?![a-z])([^,]*), `, 'i'
 );
 const UNPUNCTUATED_DURATION = /^(for as long as )(you control ~) (?=you may )/i;
 const POSSIBLE_CONTINUATION = new RegExp(

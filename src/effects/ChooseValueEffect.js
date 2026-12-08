@@ -26,7 +26,7 @@ const CHOICE_ALTERNATIVES = [
     'how each player votes this turn',
     'a creature type(?: other than [^,.]+)?', 'a color(?: other than [^,.]+)?',
     '(?:a|one) (?:result|die result)(?: at random)?',
-    'two colors', CARD_NAME + '(?: and a creature type)?', 'a card type',
+    'two colors', CARD_NAME + '(?: and a creature type)?', 'a(?: nonland)? card type',
     'a (?:nonbasic|basic) land type', 'a land type',
     'a planeswalker type',
     'a number(?! of\\b)(?: between \\w+ and \\w+| \\d+ or greater'

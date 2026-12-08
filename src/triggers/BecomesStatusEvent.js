@@ -3,7 +3,8 @@ import FirstTime from './qualifiers/FirstTime.js';
 import TurnWindow from './qualifiers/TurnWindow.js';
 
 const BECOMES_STATUS = new RegExp(
-    '^(?<subject>.+?) becomes? (?:the )?(?<status>crewed|saddled|monarch)\\b', 'i'
+    '^(?<subject>.+?) (?:becomes? (?:the )?(?<status>crewed|saddled|monarch)'
+        + '|(?:is|are) (?<state>defeated))\\b', 'i'
 );
 
 export default class BecomesStatusEvent extends TriggerEvent {
@@ -17,6 +18,6 @@ export default class BecomesStatusEvent extends TriggerEvent {
 
     constructor(scribe, match, str) {
         super(scribe, match, str);
-        this.status = match.groups.status.toLowerCase();
+        this.status = (match.groups.status ?? match.groups.state).toLowerCase();
     }
 }

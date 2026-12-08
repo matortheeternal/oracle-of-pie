@@ -6,6 +6,7 @@ const MULTIPLY = new RegExp(
     '^(?<verb>double|triple) (?:all )?damage(?: that)?'
         + ' (?<source>[^,.]+?) would deal\\b', 'i'
 );
+const TO = /^to /i;
 
 export default class DamageMultiplierEffect extends Effect {
     static get pattern() {
@@ -17,9 +18,11 @@ export default class DamageMultiplierEffect extends Effect {
         this.source = this.parseNext(source, [PhraseList]);
         this.sourceText = source;
         this.multiplier = MULTIPLIER[verb.toLowerCase()];
+        this.recipient = this.consumeText(TO) ? this.consume([PhraseList]) : null;
     }
 
     get parts() {
-        return this.source?.remainingStr ? [] : [this.source].filter(Boolean);
+        const source = this.source?.remainingStr ? null : this.source;
+        return [source, this.recipient].filter(Boolean);
     }
 }

@@ -1,5 +1,6 @@
 import TriggerEvent from './TriggerEvent.js';
 import ThisWay from './qualifiers/ThisWay.js';
+import FirstTime from './qualifiers/FirstTime.js';
 import TurnWindow from './qualifiers/TurnWindow.js';
 import TapState from './qualifiers/TapState.js';
 import ZoneOrigin from './qualifiers/ZoneOrigin.js';
@@ -13,7 +14,7 @@ export default class EntersEvent extends TriggerEvent {
     }
 
     static get qualifierParsers() {
-        return [TapState, TurnWindow, ZoneOrigin, Arrival, ThisWay];
+        return [TapState, FirstTime, TurnWindow, ZoneOrigin, Arrival, ThisWay];
     }
 
     get isRepeatable() {

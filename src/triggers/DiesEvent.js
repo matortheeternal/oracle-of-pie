@@ -1,4 +1,5 @@
 import TriggerEvent from './TriggerEvent.js';
+import FirstTime from './qualifiers/FirstTime.js';
 import TurnWindow from './qualifiers/TurnWindow.js';
 import Arrival from './qualifiers/Arrival.js';
 
@@ -15,7 +16,7 @@ export default class DiesEvent extends TriggerEvent {
     }
 
     static get qualifierParsers() {
-        return [TurnWindow, Arrival];
+        return [FirstTime, TurnWindow, Arrival];
     }
 
     get isRepeatable() {

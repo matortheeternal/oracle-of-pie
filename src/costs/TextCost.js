@@ -1,7 +1,7 @@
 import CostItem from './CostItem.js';
 
 const TEXT_COST_ALTERNATIVES = [
-    'discard (?:a|an|two|three|N|X|\\d+|your hand|this card)[^,:]*',
+    'discard (?:a|an|two|three|N|X|\\d+|your hand|this card|~)[^,:]*',
     'pay (?:\\d+|X|N|an amount of) [^,:]*life',
     'pay \\{[^,:]+',
     'pay (?:\\w+ )?\\{E\\}+',
@@ -50,6 +50,6 @@ export default class TextCost extends CostItem {
     }
 
     get discardsSelf() {
-        return this.text === 'discard this card';
+        return this.text === 'discard this card' || this.text === 'discard ~';
     }
 }

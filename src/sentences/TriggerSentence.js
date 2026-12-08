@@ -3,7 +3,7 @@ import CounterRemovalEvent from '../triggers/CounterRemovalEvent.js';
 import RemoveCountersEffect from '../effects/RemoveCountersEffect.js';
 import splitTrigger from '../triggers/splitTrigger.js';
 
-const TRIGGER_WORD = /^(when|whenever|at) (?!(?:you|they) do\b)/i;
+const TRIGGER_WORD = /^(when|whenever|at) (?!(?:you|they) do\b|it does\b)/i;
 
 export default class TriggerSentence extends Sentence {
     static matchStatement(scribe, text) {
