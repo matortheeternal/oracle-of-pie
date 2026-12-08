@@ -26,6 +26,8 @@ const ZONE_ALTERNATIVES = [
     '^(?:on|from) the battlefield\\b'
 ];
 const ZONE = new RegExp(ZONE_ALTERNATIVES.join('|'), 'i');
+const REGEX_SPECIAL = /[.*+?^${}()|[\]\\]/g;
+const CUSTOM_ZONE_OWNERS = ZONE_OWNERS.join('|');
 const CANONICAL_ZONES = {
     graveyards: 'graveyard', libraries: 'library', hands: 'hand',
     'the command zone': 'command zone'
@@ -35,9 +37,28 @@ function singularZoneName(zone) {
     return CANONICAL_ZONES[zone] ?? zone;
 }
 
+function customZonePattern(zones) {
+    if (!zones.size) return null;
+    const names = [...zones]
+        .sort((a, b) => b.length - a.length)
+        .map(name => name.replace(REGEX_SPECIAL, '\\$&'));
+    const body = names.join('|');
+    return new RegExp(
+        `^(?:from|in) (?:(${CUSTOM_ZONE_OWNERS}) )?(${body})\\b`, 'i'
+    );
+}
+
+function isKnownZone(scribe, zone) {
+    return ZONE_NAMES.includes(zone) || scribe.definitions.isCustomZone(zone);
+}
+
 export default class ZoneModifier extends Modifier {
     static match(scribe, str) {
-        return str.match(ZONE);
+        const match = str.match(ZONE);
+        if (match) return match;
+        scribe.cachedCustomZonePattern ??= customZonePattern(scribe.definitions.zones);
+        return scribe.cachedCustomZonePattern
+            ? str.match(scribe.cachedCustomZonePattern) : null;
     }
 
     constructor(scribe, match, str) {
@@ -45,7 +66,7 @@ export default class ZoneModifier extends Modifier {
         const first = (match[2] ?? match[0].split(' ').pop()).toLowerCase();
         const alternatives = (match[3] ?? '').toLowerCase().split(JOINER).filter(Boolean);
         this.zones = [first, ...alternatives].map(singularZoneName)
-            .filter(zone => ZONE_NAMES.includes(zone));
+            .filter(zone => isKnownZone(scribe, zone));
         this.zoneName = this.zones[0] ?? null;
         this.owner = match[1]?.toLowerCase() ?? null;
     }

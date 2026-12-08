@@ -8,7 +8,9 @@ export const QUALIFIER = 'qualifier';
 export const EXCLUSION = 'exclusion';
 
 function isQualifier(scribe, lower) {
-    return QUALIFIER_WORDS.has(lower) || scribe.definitions.isBatchWord(lower);
+    return QUALIFIER_WORDS.has(lower)
+        || scribe.definitions.isBatchWord(lower)
+        || scribe.definitions.isQualifierWord(lower);
 }
 
 export function classifyWord(scribe, word) {

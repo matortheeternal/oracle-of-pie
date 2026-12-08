@@ -13,6 +13,7 @@ export default class DefinitionRegistry {
 
     toDefinition(spec) {
         if (spec instanceof this.definitionClass) return spec;
+        if (typeof spec === 'string') return new this.definitionClass({ name: spec });
         const definitionClass = spec.pattern ? this.familyClass : this.definitionClass;
         return new definitionClass(spec);
     }
