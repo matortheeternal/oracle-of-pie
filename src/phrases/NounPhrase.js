@@ -10,7 +10,7 @@ import PTModifier from '../values/PTModifier.js';
 import { numberValue } from '../values/numberWords.js';
 import { DETERMINER, ordinalOf } from './nounDeterminers.js';
 
-const WORD = /^(\p{L}[\p{L}'-]*)(?=[\s,.;:"]|$)/u;
+const WORD = /^(\p{L}[\p{L}'~-]*|~)(?=[\s,.;:"]|$)/u;
 const BRACKETED_WORDS = /^\[([^\]]+)\] (?=\p{L})/u;
 const SEA_MONSTER = /^sea monsters?\b/i;
 const STAT_QUALIFIER = /^\d+\/\d+ /;

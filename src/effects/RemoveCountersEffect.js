@@ -5,7 +5,7 @@ import { normalizeCounterKind, lowersToughness } from './counterKinds.js';
 const IMPLICIT_TIME_COUNTER = /^removes? (?<timeCounter>a time counter)(?! from)\b/i;
 const NAMED_COUNTER = / (?<kind>[a-z-]+)$/i;
 const REMOVE_OBJECTS = /^(?:them(?: all)?|those counters)\b/i;
-const REMOVE = /^removes? (?=[^.]*?\bcounters? (?:from|among) )/i;
+const REMOVE = /^removes? (?=[^.]*?\bcounters? (?:equal to [^.]*? )?(?:from|among) )/i;
 const REMOVE_REFERENCED = /^removes? (?=(?:them|all of them|those counters)\b)/i;
 const ALL_COUNTERS = 'all (?:[a-z-]+ )?counters\\b';
 const LOSE_COUNTERS = new RegExp(`^loses? (?=${ALL_COUNTERS})`, 'i');
@@ -17,7 +17,11 @@ const REMAINING_COUNTERS = new RegExp(
 );
 const IMPLIED_COUNT = /^(?:one|two|three|\d+)(?= from )/i;
 const FROM = /^from /i;
-const COUNTERS_FROM = /^(?<kind>[^.]*?)\s*\bcounters? (?<origin>from(?: among)?|among) /i;
+const COUNTERS_FROM = new RegExp(
+    '^(?<kind>[^.]*?)\\s*\\bcounters? (?:equal to [^.]*? )?'
+        + '(?<origin>from(?: among)?|among) ',
+    'i'
+);
 const PT_COUNTER = /[+\-−]\d+\/[+\-−]\d+/;
 const KEEP = /^(all but (?:one|two|three|\d+) of those counters) are removed\b/i;
 

@@ -2,6 +2,7 @@ import TriggerEvent from './TriggerEvent.js';
 import FirstTime from './qualifiers/FirstTime.js';
 import TurnWindow from './qualifiers/TurnWindow.js';
 import ThisWay from './qualifiers/ThisWay.js';
+import DamageSource from './qualifiers/DamageSource.js';
 import { NUMBER_PATTERN } from '../values/numberWords.js';
 
 const DAMAGE_KIND = '(?:(?<combat>combat) |(?<noncombat>noncombat) )?';
@@ -24,7 +25,7 @@ export default class IsDealtDamageEvent extends TriggerEvent {
     }
 
     static get qualifierParsers() {
-        return [FirstTime, TurnWindow, ThisWay];
+        return [DamageSource, FirstTime, TurnWindow, ThisWay];
     }
 
     constructor(scribe, match, str) {

@@ -15,7 +15,7 @@ const SUSPECT_WORDING = /suspect [^,.]+/;
 const BEHOLD_WORDING = /beholds?/;
 const ADAPT_WORDING = /adapts?/;
 const CLASH_WORDING = /clash(?:es)?/;
-const EMPOWER_WORDING = /empower [A-Z][a-z]+/;
+const EMPOWER_WORDING = /empower (?:~|[A-Z][a-z]+)/;
 const AIRBEND_WORDING = /airbend [^,.]+/;
 const WATERBEND_WORDING = /waterbend \{[^,.]+/;
 

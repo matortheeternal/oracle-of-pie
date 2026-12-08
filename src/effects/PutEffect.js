@@ -42,7 +42,7 @@ const ALTERNATE_ZONE = /^or (?:graveyard|hand|exile)\b/i;
 const ALTERNATE_DESTINATION = /^or (?=(?:into|onto|on)\b)/i;
 const LEADING_MANNER = /^(?:tapped )?under (?:your|their|its owner's) control\b/i;
 const SECOND_SOURCE = /^(?:and|or) from (?:your graveyard|the command zone)\b/i;
-const TRAILING_SOURCE = /^(?:or )?from the command zone\b/i;
+const TRAILING_SOURCE = /^(?:or )?from (?:the command zone|your hand or graveyard)\b/i;
 const MILLED_SOURCE = /^from among (?:the milled cards|the cards milled this way)$/i;
 const DISTRIBUTION = new RegExp(
     `^(?:, (?:and )?|and )(?<count>${NUMBER_PATTERN}) (?=(?:into|onto|on) )`, 'i'

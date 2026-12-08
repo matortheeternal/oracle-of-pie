@@ -152,7 +152,7 @@ const STATE_ALTERNATIVES = [
         + ' ability)[A-Z][a-z]+(?:, (?!or |and )[A-Z][a-z]+)*'
         + '(?:,? or [A-Z][a-z]+)?)',
     'except (?:for )?(?:artifacts, lands, and Phyrexians|commanders'
-        + '|creatures chosen this way)',
+        + '|creatures chosen this way|tokens you control)',
     'of (?:each card type|that color|the creature type of your choice)',
     'with (?:different controllers|that power|equal toughness|lesser power'
         + '|no mana abilities|the chosen card type)',
@@ -247,7 +247,7 @@ const STATE_ALTERNATIVES = [
     'that (?:are|is) [a-z]+',
     'named (?:~|[A-Z][^,.]*)',
     'chosen at random',
-    'in (?:their|the|your) chosen pile',
+    'in (?:(?:their|the|your) chosen pile|the pile of (?:their|your) choice)',
     'using mana (?:produced by|from) [^,.]+',
     'that targets? (?:~|it|you|this [a-z]+)',
     'that each have mana value (?:\\d+|X)(?: or (?:less|greater))?'

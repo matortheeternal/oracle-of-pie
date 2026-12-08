@@ -2,7 +2,7 @@ import Effect from './Effect.js';
 
 const MODES = [
     'can be cast as though (?:it|they) had flash',
-    'can cast spells only during your turn',
+    'can cast spells only (?:during your turn|any time they could cast a sorcery)',
     '(?:(?:may|can) )?be cast without paying (?:its|their) mana costs?'
 ];
 const CAST_PRIVILEGE = new RegExp('^(?<permission>' + MODES.join('|') + ')\\b', 'i');

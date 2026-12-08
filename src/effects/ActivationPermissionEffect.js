@@ -1,6 +1,7 @@
 import Effect from './Effect.js';
 
-const LOYALTY = 'loyalty abilities of [^,.]+?';
+const LOYALTY
+    = '(?:(?:his|her|its|their) loyalty abilities|loyalty abilities of [^,.]+?)';
 const OTHERS
     = '(?:each of those abilities|abilities of (?:other )?creatures you control)';
 const LIMITS = [

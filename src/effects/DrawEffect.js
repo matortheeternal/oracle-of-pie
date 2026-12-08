@@ -17,6 +17,7 @@ const EXTRA_PER_CAST = new RegExp(
     '^(?:,? ?plus an additional card )?for each time they\'ve cast a commander'
         + ' from the command zone this game\\b', 'i'
 );
+const DURING_STEP = /^during each opponent's draw step\b/i;
 
 export default class DrawEffect extends Effect {
     get isPlayerAction() {
@@ -36,6 +37,7 @@ export default class DrawEffect extends Effect {
         this.changesDrawSource = Boolean(
             this.cards && this.consumeText(DRAW_SOURCE_REPLACEMENT)
         );
+        this.drawStep = this.consumeText(DURING_STEP)?.[0].toLowerCase() ?? null;
     }
 
     get drawsCards() {

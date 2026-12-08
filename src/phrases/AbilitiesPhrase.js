@@ -12,7 +12,8 @@ const ABILITIES_YOU_ACTIVATE = `${ACTIVATED_KIND}abilities ${ACTIVATOR} activate
     + '(?= cost\\b)';
 const ABILITIES = new RegExp(`^(?:${ABILITIES_OF}|${ABILITIES_YOU_ACTIVATE})`, 'i');
 const FIRST_ACTIVATED = new RegExp(
-    '^the first (?<activatedKind>activated) ability you activate during your turn'
+    '^the first (?<activatedKind>activated) ability'
+        + '(?: of an? [a-z-]+)? you activate (?:during your turn|each turn)'
         + '(?: that (?<filter>targets? [^,.]+?))?(?= costs?\\b)', 'i'
 );
 const POSSESSED_ABILITIES = new RegExp(

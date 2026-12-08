@@ -37,7 +37,9 @@ export function parseParameters(input, context = {}) {
         const separator = remaining.match(SEPARATOR);
         const afterDash = Boolean(separator && DASH_SEPARATOR.test(separator[0]));
         const stripped = separator ? remaining.slice(separator[0].length) : remaining;
-        const matched = matchParameter(stripped, { ...context, afterDash });
+        const matched = matchParameter(stripped, {
+            ...context, afterDash, matchedCount: parameters.length
+        });
         if (!matched) return { parameters, remaining };
         const key = keyFor(parameters, matched.Candidate);
         parameters.push({ key, parameter: matched.parameter });

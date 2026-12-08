@@ -2,6 +2,7 @@ import Effect from './Effect.js';
 import { NUMBER_PATTERN } from '../values/numberWords.js';
 
 const MILL_COUNT_ALTERNATIVES = [
+    `${NUMBER_PATTERN} times (?:X|that many)`,
     'twice (?:X|that many)', 'that many', 'half (?:their|your) library',
     'cards equal to [^,.]+', NUMBER_PATTERN
 ];

@@ -35,7 +35,7 @@ const POSSESSIVE = new RegExp('^(?:its|their|those) (?<kind>' + KIND + ')' + SUF
 const CHOICE_BOUNDARY = /,? (?:and|or) |, /i;
 const KIND_LIST = `${KIND}(?:, ${KIND})*(?:,? (?:and|or) ${KIND})`;
 const CHOSEN_KIND = new RegExp(
-    `^your choice of (?<count>${NUMBER_PATTERN}) counter from among `
+    `^(?:your choice of )?(?<count>${NUMBER_PATTERN}) counter from among `
         + `(?<choices>${KIND_LIST})(?= on )`,
     'i'
 );

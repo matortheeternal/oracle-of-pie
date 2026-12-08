@@ -22,7 +22,9 @@ const ENCHANT_TARGETS = [
     'player', 'artifact', 'enchantment', 'permanent', 'planeswalker', 'Vehicle',
     'Room', '[A-Z][a-z]+ you control'
 ];
-const ENCHANT_TARGET = new RegExp(`^(${ENCHANT_TARGETS.join('|')})\\b(?= and "|[.]?$)`);
+const ENCHANT_TARGET = new RegExp(
+    `^(${ENCHANT_TARGETS.join('|')})\\b(?= and ["a-z]|[.]?$)`
+);
 const SPLICE_TARGET = new RegExp(
     `^(onto (?:instant or sorcery|arcane))${COST_LOOKAHEAD}`
 );

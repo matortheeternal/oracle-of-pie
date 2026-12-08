@@ -3,8 +3,8 @@ import { NUMBER_PATTERN } from '../values/numberWords.js';
 
 const COMBAT_PERMISSION = /^(?:can|may) (attack|block) ([^,.]+)/i;
 const DIRECTIONAL_ATTACK = new RegExp(
-    '^attack only the nearest opponent in the chosen direction and planeswalkers '
-        + 'controlled by that opponent\\b', 'i'
+    '^attack only the nearest opponent in the (?:last )?chosen direction '
+        + 'and planeswalkers controlled by that opponent\\b', 'i'
 );
 const EXTRA_BLOCKERS = new RegExp(
     `^(?:an additional (?:${NUMBER_PATTERN} )?creatures?|any number of creatures)`

@@ -5,6 +5,8 @@ const CONTROLLER_UNTAP = 'untap during its controller\'s untap step';
 const CAUSE_SACRIFICE = 'cause you to sacrifice or exile';
 const CANT_ALTERNATIVES = [
     CAUSE_SACRIFICE,
+    'cause their controller to search their library',
+    'cause you to discard cards or sacrifice permanents',
     'venture into the dungeon more than once each turn',
     'look at booster packs',
     'play land cards from graveyards',
@@ -41,6 +43,7 @@ const CANT_ALTERNATIVES = [
     'block or be blocked',
     'block',
     'be blocked',
+    'be attacked',
     'be goaded',
     'be you or a permanent you control',
     'be countered',

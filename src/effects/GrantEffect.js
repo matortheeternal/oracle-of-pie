@@ -8,9 +8,10 @@ const ALL_CHARACTERISTICS = new RegExp(
         + ' other)? (?:types|name))?', 'i'
 );
 const BORROWED_ABILITIES = new RegExp(
-    '^(?:all|each) (?<kind>activated(?: and triggered)?) abilit(?:y|ies) of '
+    '^(?:all|each|the) (?<kind>activated(?: and triggered)?|loyalty) abilit(?:y|ies) of '
     + '(?<source>[^,.]+?)(?= and (?:gets|can)\\b| until\\b|$|[,.])', 'i'
 );
+const STARTING_LOYALTY = /^starting loyalty (?<loyalty>X|\d+)\b/i;
 const FOR_OBJECTS = new RegExp(
     '^for (?:artifacts|creatures|enchantments|instant and sorcery spells)\\b', 'i'
 );
@@ -41,6 +42,7 @@ export default class GrantEffect extends Effect {
         this.restrictedTo = this.consumeText(FOR_OBJECTS)?.[0] ?? null;
         this.characteristics = this.consumeText(ALL_CHARACTERISTICS)?.groups ?? null;
         this.chosenAbility = this.consumeText(CHOSEN_ABILITY)?.[0] ?? null;
+        this.startingLoyalty = this.consumeText(STARTING_LOYALTY)?.groups.loyalty ?? null;
     }
 
     get parts() {
@@ -49,7 +51,7 @@ export default class GrantEffect extends Effect {
 
     get isComplete() {
         return Boolean(this.keywords || this.quoted || this.borrowedAbilitySource
-            || this.characteristics || this.chosenAbility);
+            || this.characteristics || this.chosenAbility || this.startingLoyalty);
     }
 
     get grantsKeywords() {

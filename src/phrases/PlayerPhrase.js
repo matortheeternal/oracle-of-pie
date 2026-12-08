@@ -112,6 +112,9 @@ const RELATIVES = [
     'who (?:voted for a choice you voted for|received no votes)',
     'who (?:sacrificed a permanent|discarded a card) this way',
     'who (?:lost life|was dealt combat damage by (?:~|this [a-z]+)) this turn',
+    'who (?:doesn\'t|does not) control (?:a|an) (?:legendary |multicolored |nonland )?'
+        + '(?:creature|artifact|enchantment|land|planeswalker|permanent)'
+        + '(?: or (?:an? )?[a-z]+)?',
     'who (?:owns|controls) (?:a|an|no) (?:multicolored |nonland )?'
         + '(?:creature|artifact|enchantment|land|permanent)(?: or (?:an? )?[a-z]+)?'
         + '(?: with (?:power|toughness) \\d+ or (?:greater|less))?'

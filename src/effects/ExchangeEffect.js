@@ -2,7 +2,7 @@ import ObjectEffect from './ObjectEffect.js';
 
 const EXCHANGE = /^exchanges? (?<property>control|life totals) (?<relation>of|with) /i;
 const COMPARATIVE_EXCHANGE = new RegExp(
-    '^(?:exchanges? (?<property>your hand and graveyard|[^,.]+?'
+    '^(?:exchanges? (?<property>your hand and (?:graveyard|library)|[^,.]+?'
         + ' life total with [^,.]+? (?:power|toughness))|exchange life'
         + ' totals)\\b', 'i'
 );

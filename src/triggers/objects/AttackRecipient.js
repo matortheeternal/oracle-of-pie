@@ -13,7 +13,8 @@ const WALKER = '(?:a |one or more )?(?<alternative>planeswalkers?)';
 const WALKER_CONTROLLER = '(?: (?<theirController>you control|they control))?';
 const PLAYER_OR_WALKER = `(?<player>${PLAYER})`
     + `(?: (?:and/or|or) ${WALKER}${WALKER_CONTROLLER})?`;
-const OBJECT = '(?<object>a battle|a planeswalker(?: (?<objectController>you control))?)';
+const OBJECT = '(?<object>a battle|(?:a |one or more )planeswalkers?'
+    + '(?: (?<objectController>you control))?)';
 const RECIPIENT = new RegExp(`^(?:${PLAYER_OR_WALKER}|${OBJECT})\\b`, 'i');
 const OPPONENT = /opponents?\b/i;
 const PLANESWALKER = /planeswalkers?\b/i;

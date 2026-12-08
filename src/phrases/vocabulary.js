@@ -34,5 +34,5 @@ export const QUALIFIER_WORDS = new Set([
     'renowned', 'warped'
 ]);
 
-export const NEGATED_QUALIFIER = /^non-?[a-z]+$/i;
-export const SUBTYPE_WORD = /^\p{Lu}\p{Ll}+(?:-\p{Lu}?\p{Ll}+)?$/u;
+export const NEGATED_QUALIFIER = /^non-?(?:[a-z]+|~)$/i;
+export const SUBTYPE_WORD = /^(?:\p{Lu}\p{Ll}+(?:-\p{Lu}?\p{Ll}+)?|~)$/u;

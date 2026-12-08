@@ -4,7 +4,7 @@ import ZoneModifier from './modifiers/ZoneModifier.js';
 const SELF_NOUNS = [
     'creature', 'artifact', 'enchantment', 'land', 'permanent', 'card', 'spell',
     'Equipment', 'Aura', 'Vehicle', 'token', 'Saga', 'planeswalker', 'battle',
-    'Class', 'Case', 'Room', 'Siege', 'Spacecraft', 'conspiracy', '~'
+    'Class', 'Case', 'Room', 'Siege', 'Spacecraft', 'conspiracy', 'emblem', '~'
 ];
 const SELF_NOUN = `this (?:${SELF_NOUNS.join('|')})(?![a-z])`;
 const POSSESSIVE = '(?!\\x27s (?:controller|owner))';

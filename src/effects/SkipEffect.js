@@ -1,9 +1,11 @@
 import Effect from './Effect.js';
+import { NUMBER_PATTERN } from '../values/numberWords.js';
 
 const SKIP = new RegExp(
     '^skips? (?:your|their|that player\'s|his or her) (?<next>next )?'
+    + `(?:${NUMBER_PATTERN} )?`
     + '(?<part>untap step|upkeep step|upkeep|draw step|combat phase|'
-    + 'main phase|end step|turn)\\b', 'i'
+    + 'main phase|end step|turns?)\\b', 'i'
 );
 const REFERENCED = /^skips? that (?<part>draw|turn|upkeep|combat)(?: instead)?\b/i;
 
@@ -17,7 +19,8 @@ export default class SkipEffect extends Effect {
     }
 
     parseArguments(match) {
-        this.skipped = match.groups.part.toLowerCase();
+        const part = match.groups.part.toLowerCase();
+        this.skipped = part === 'turns' ? 'turn' : part;
         this.isNextOnly = Boolean(match.groups.next);
     }
 

@@ -2,6 +2,7 @@ import { ActivationCost } from 'mana-scribe';
 import Effect from './Effect.js';
 
 const PAY_MANA = /^pays? (any amount of |\w+ or more |\w+ (?=\{))?((?:\{[^}]+\})+)/i;
+const PAY_ANY_MANA = /^pays? (any amount of )mana\b/i;
 const PAY_EQUAL = /^pays? (an amount of )((?:\{[^}]+\})+)(?= equal to )/i;
 const ADDITIONAL = /^pays? (an additional )((?:\{[^}]+\})+)/i;
 const NEXT_COST = /^(,? ?(?:and\/or|or|and) |, )((?:\{[^}]+\})+)(?![\w{])/i;
@@ -17,13 +18,14 @@ export default class PayManaEffect extends Effect {
     }
 
     static match(scribe, str) {
-        return str.match(ADDITIONAL) ?? super.match(scribe, str) ?? str.match(PAY_EQUAL);
+        return str.match(ADDITIONAL) ?? super.match(scribe, str)
+            ?? str.match(PAY_EQUAL) ?? str.match(PAY_ANY_MANA);
     }
 
     parseArguments(match) {
         this.isAdditional = ADDITIONAL.test(match[0]);
         this.isVariableAmount = Boolean(match[1]) && !this.isAdditional;
-        this.cost = ActivationCost.parse(match[2]);
+        this.cost = match[2] ? ActivationCost.parse(match[2]) : null;
         this.costOptions = this.readCostOptions();
         this.formula = this.consumeText(EQUAL)?.[1] ?? null;
         this.lifeAmountText = this.consumeText(AND_LIFE)?.[1] ?? null;
@@ -44,10 +46,11 @@ export default class PayManaEffect extends Effect {
     }
 
     get manaValue() {
-        return this.cost.symbols.reduce((sum, symbol) => sum + symbol.cmcValue, 0);
+        const symbols = this.cost?.symbols ?? [];
+        return symbols.reduce((sum, symbol) => sum + symbol.cmcValue, 0);
     }
 
     get paysEnergy() {
-        return this.cost.symbols.some(symbol => symbol.type === 'energy');
+        return (this.cost?.symbols ?? []).some(symbol => symbol.type === 'energy');
     }
 }

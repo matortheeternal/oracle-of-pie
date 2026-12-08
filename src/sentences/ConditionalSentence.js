@@ -25,7 +25,7 @@ const CONDITION_ALTERNATIVES = [
     'as many times as you choose',
     'while (?:an opponent|you|they) (?:is |are )?searching [^,]+',
     'as this (?:permanent|creature) transforms',
-    'during (?:each|any|that) player\'s [^,]+',
+    'during (?:each|any|that|target) player\'s [^,]+',
     'until (?:that player\'s|their) next end step',
     'until the end of defending player\'s next turn',
     'for any number of opponents',

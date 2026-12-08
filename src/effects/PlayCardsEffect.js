@@ -27,7 +27,11 @@ const TOP_REVEALED = /^with the top card of your library revealed\b/i;
 const ANY_COST_SUBSTITUTION = /^by foraging in addition to paying their other costs\b/i;
 const REVEALED_TOP = /^play with the top card of your library revealed\b/i;
 const PAYMENT_OPTION = /^,? and you may spend mana from snow sources as though [^,.]+/i;
-const ALTERNATE_SOURCE = /^or from (?:your graveyard|exile|your hand)\b/i;
+const ALTERNATE_SOURCE = new RegExp(
+    '^(?:, or |or |, )from '
+        + '(?:your graveyard|exile|your hand|among cards you own in exile)\\b',
+    'i'
+);
 const LATER_TURN = /^on a later turn\b/i;
 const COMBAT_ONLY = new RegExp(
     '^only (?:during combat(?: on an opponent\'s turn)?'

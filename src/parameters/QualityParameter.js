@@ -50,8 +50,9 @@ const ITEM_SPLIT = /,? (?:and )?from /;
 const LEADING_FROM = /^from /i;
 const FROM_KEYWORDS = new Set(['protection', 'hexproof']);
 
-function matchStrict(text, keywordName) {
-    if (keywordName === 'hexproof from') return text.match(FROM_AFTER_KEYWORD);
+function matchStrict(text, keywordName, matchedCount) {
+    if (keywordName === 'hexproof from')
+        return matchedCount ? null : text.match(FROM_AFTER_KEYWORD);
     if (FROM_KEYWORDS.has(keywordName)) return text.match(FROM_FULL);
     return text.match(GENERIC_FROM);
 }
@@ -61,7 +62,7 @@ export default class QualityParameter extends KeywordParameter {
 
     static match(text, context = {}) {
         const match = context.strict
-            ? matchStrict(text, context.keywordName)
+            ? matchStrict(text, context.keywordName, context.matchedCount)
             : text.match(SIMPLE_QUALITY);
         if (!match) return null;
         return { parameter: new this(match[1]), length: match[0].length };

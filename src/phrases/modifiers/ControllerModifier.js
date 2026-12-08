@@ -17,14 +17,17 @@ const CONTROLLER_ALTERNATIVES = [
         + '|enchanted (?:creature|player))',
     'your opponents cast (?:from graveyards or from exile|during your turn)',
     'your opponents cast that target '
-        + '(?:this creature|one or more commanders you control|an? [a-z-]+ you control)',
+        + '(?:this creature|one or more commanders you control'
+        + '|an? [a-z-]+(?: or [a-z-]+)? you control)',
     'you activate during (?:your turn|each of your turns)',
     'you cast during each of your turns',
     'you cast from exile(?: each turn)?',
     'enchanted player casts',
+    'that player casts',
     'a player casts',
     'controlled by a player who was dealt combat damage by (?:three|3) or more '
         + 'Pirates this turn',
+    'controlled by the next player in the chosen direction',
     'they cast this turn',
     'enchanted player controls',
     'your opponents control that are able to block',
@@ -38,6 +41,7 @@ const CONTROLLER_ALTERNATIVES = [
     'an opponent controls',
     'your opponents control',
     'target (?:player|opponent) controls',
+    'that player or that planeswalker\'s controller controls',
     'that player controls',
     '(?:the )?defending player controls',
     'each player controls',

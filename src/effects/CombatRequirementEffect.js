@@ -8,7 +8,8 @@ const MUST_ACT = `must (attack|block) ${COMBAT_WINDOW}`;
 const MUST_BE_BLOCKED = 'must (be blocked)[^,.]* if able';
 const NEXT_COMBAT = 'attacks? during (?:its|their) controller\'s next combat phase'
     + ' if able';
-const REQUIRED_ATTACK = 'must attack with at least one creature each combat if able';
+const REQUIRED_ATTACK
+    = '(?:must attack with at least one creature each combat|attacks?) if able';
 const COMBAT_REQUIREMENT = new RegExp(
     `^(?:${EACH_COMBAT}|${MUST_BE_BLOCKED}|${MUST_ACT}|`
         + `(?<attack>${NEXT_COMBAT}|${REQUIRED_ATTACK}))`,

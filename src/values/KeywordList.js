@@ -3,6 +3,7 @@ import Keyword from './Keyword.js';
 
 const SEPARATOR = /^(?:,? ?(?:and|or) |[,;] )/i;
 const CHOICE = /^your choice of /i;
+const ABILITIES_PHRASE = /^[a-z-]+ abilities\b/i;
 
 export default class KeywordList extends Parser {
     static match(scribe, str) {
@@ -22,6 +23,7 @@ export default class KeywordList extends Parser {
     continuesWithKeyword() {
         if (!SEPARATOR.test(this.remainingStr)) return false;
         const next = this.remainingStr.replace(SEPARATOR, '');
+        if (ABILITIES_PHRASE.test(next)) return false;
         return Boolean(Keyword.match(this.scribe, next));
     }
 
