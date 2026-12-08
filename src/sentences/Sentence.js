@@ -44,6 +44,7 @@ export default class Sentence extends Parser {
         super(scribe, match, str);
         this.followsPrevious = match.followsPrevious;
         this.clauseEffects = [];
+        this.skipped = [];
         this.nested = null;
         this.continuation = null;
         this.trailingCondition = null;
@@ -58,6 +59,7 @@ export default class Sentence extends Parser {
         }
         const reader = ClauseReader.read(this.scribe, text);
         this.clauseEffects = reader.clauseEffects;
+        this.skipped = reader.skipped;
         this.trailingCondition = reader.condition;
         this.continuation = this.readContinuation(reader.unrecognized);
         this.unrecognized = this.continuation ? null : reader.unrecognized;
@@ -90,8 +92,8 @@ export default class Sentence extends Parser {
     get children() {
         if (this.nested) return [this.nested];
         const children = [
-            ...this.clauseEffects, this.trailingCondition, this.continuation,
-            this.unrecognized
+            ...this.clauseEffects, ...this.skipped, this.trailingCondition,
+            this.continuation, this.unrecognized
         ];
         return children.filter(Boolean);
     }

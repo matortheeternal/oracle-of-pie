@@ -34,6 +34,7 @@ export default class Oracle {
     constructor(options = {}) {
         const { keywords = DEFAULT_KEYWORDS, definitions = {}, tags = [] } = options;
         this.repairLineWraps = options.repairLineWraps ?? false;
+        this.recoverClauses = options.recoverClauses ?? false;
         this.tagLibrary = TagLibrary.withDefaults(tags);
         this.definitions = RulesDefinitions.withDefaults(definitions);
         const keywordSources = escapeNames(keywords)

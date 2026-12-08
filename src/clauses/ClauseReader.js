@@ -11,6 +11,10 @@ const CONNECTOR = new RegExp(
     '^(?:,? ?and then |,? ?then |, (?:and|but) |; |and |,? ?otherwise |,? ?or |, )',
     'i'
 );
+const SYNC_CONNECTOR = /(?:,? ?and then |,? ?then |, (?:and|but) |; |, )/gi;
+const CONTINUATION = new RegExp(
+    '^,? ?(?:and |then |or )(?=(?:if|when|whenever|until|as long as)\\b)', 'i'
+);
 const ALTERNATIVE = /^,? ?(?:or|otherwise) /i;
 const MAY = /^may /i;
 const GROUP_ADVERB = /^(?:each|both) /i;
@@ -24,6 +28,12 @@ function attachSubject(effect, subject, isOptional) {
     effect.subject = subject;
     effect.isOptional = isOptional;
     return effect;
+}
+
+function isInsideQuotes(str, index) {
+    let quotes = 0;
+    for (let i = 0; i < index; i++) if (str[i] === '"') quotes++;
+    return quotes % 2 === 1;
 }
 
 export default class ClauseReader extends Parser {
@@ -43,10 +53,43 @@ export default class ClauseReader extends Parser {
     }
 
     readAll() {
+        this.skipped = [];
         this.clauseEffects = [this.readClause()];
-        while (this.readNextClause()) continue;
+        while (this.readNextClause() || this.recoverNextClause()) continue;
         this.condition = this.consume([TrailingCondition]);
         this.unrecognized = this.consume([UnrecognizedText]);
+    }
+
+    findSyncPoint() {
+        for (const match of this.remainingStr.matchAll(SYNC_CONNECTOR)) {
+            if (!match.index || isInsideQuotes(this.remainingStr, match.index)) continue;
+            const rest = this.remainingStr.slice(match.index + match[0].length);
+            if (ClauseReader.startsModeledClause(this.scribe, rest))
+                return { match, rest };
+        }
+        return null;
+    }
+
+    canRecover() {
+        if (!this.scribe.recoverClauses || !this.remainingStr) return false;
+        if (TrailingCondition.match(this.scribe, this.remainingStr)) return false;
+        return !CONTINUATION.test(this.remainingStr);
+    }
+
+    recoverNextClause() {
+        if (!this.canRecover()) return false;
+        const point = this.findSyncPoint();
+        if (!point) return false;
+        const prefix = this.remainingStr.slice(0, point.match.index);
+        const skipped = UnrecognizedText.fromLeftover(this.scribe, prefix);
+        if (skipped) this.skipped.push(skipped);
+        this.remainingStr = trimLeadingSpace(point.rest);
+        const effect = this.readClause();
+        if (!effect) return false;
+        effect.isAlternative = ALTERNATIVE.test(point.match[0]);
+        effect.isRecovered = true;
+        this.clauseEffects.push(effect);
+        return true;
     }
 
     readNextClause() {
