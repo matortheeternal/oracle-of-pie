@@ -135,6 +135,7 @@ export default class InlineActionHarvest {
     addVerbActions(line, cardName) {
         for (const { groups } of line.matchAll(VERB_ACTION)) {
             const name = groups.name.toLowerCase();
+            if (EXCLUDED_STARTERS.has(name)) continue;
             const object = groups.object?.trim() ?? '';
             this.record(name, object, cleanReminder(groups.reminder), cardName, false);
         }

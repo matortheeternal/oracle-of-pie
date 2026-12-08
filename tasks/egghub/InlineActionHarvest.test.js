@@ -35,3 +35,13 @@ test('ignores card types and activated ability reminders', () => {
     }
     assert.deepEqual(harvest.definitions, []);
 });
+
+test('never harvests core Magic verbs as custom actions', () => {
+    const harvest = new InlineActionHarvest(new Oracle());
+    for (const name of ['One', 'Two']) {
+        harvest.addLine('Add a card from your bestiary. (Draw a card.)', name);
+        harvest.addLine('Discard. (Exile the top card of your library.)', name);
+        harvest.addLine('Return. (Exile this card.)', name);
+    }
+    assert.deepEqual(harvest.definitions, []);
+});
