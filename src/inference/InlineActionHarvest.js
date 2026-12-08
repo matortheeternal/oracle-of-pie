@@ -1,8 +1,12 @@
 import SpellAbility from '../abilities/SpellAbility.js';
 import { TYPE_WORDS } from '../phrases/vocabulary.js';
-import { normalizeReminderText } from '../reminders/index.js';
+import {
+    detectReminderTemplate,
+    normalizeReminderText,
+    parseKeywordLineContext
+} from '../reminders/index.js';
 
-const CLAUSE_START = '(?:^|[,:;.]+ | (?:and|or|then|may) )';
+const CLAUSE_START = '(?:^(?:[-•] )?|[,:;.]+ | (?:and|or|then|may) )';
 const OBJECT_PHRASE = '(?: (?:a|an|the|up to [a-z0-9]+|target) [^().]+)?';
 const VERB_ACTION = new RegExp(
     `${CLAUSE_START}(?<name>[a-z][a-z-]+)`
@@ -12,15 +16,22 @@ const MULTI_WORD_ACTION = new RegExp(
     `${CLAUSE_START}(?<name>[a-z][a-z-]+(?: [a-z][a-z-]+){1,3})`
         + '\\. \\((?<reminder>[^()]+)\\)', 'gi'
 );
+const NUMBERED_ACTION = new RegExp(
+    `${CLAUSE_START}(?<name>[a-z][a-z-]+) (?<amount>\\d+|X)(?:, where X is [^().]+)?`
+        + '\\. \\((?<reminder>[^()]+)\\)', 'gi'
+);
 const NAMED_WITH_ACTION = new RegExp(
     `${CLAUSE_START}(?<name>[a-z][a-z-]+ with) (?<param>[A-Z][^().]+?)`
         + '\\.? \\((?<reminder>[^()]+)\\)', 'gi'
 );
+const NON_NAME_WORD = /\b(?:target|it|each|that|yourself|twice|times|again|instead)\b/i;
 const TOKEN_SHORTHAND = /\b(create (?:a|an) (?:Treasure|Clue|Food|Blood))(?=[.,;]|$)/gi;
 const NEWLINE = /\n+/;
+const INLINE_PREFIX = /^to ([^,]+), /i;
 const SINGULAR_PREFIX = /^(?:it's|it is)\b/i;
 const PLURAL_PREFIX = /^(?:they are|they're)\b/i;
 const MINIMUM_CARDS = 2;
+const MAXIMUM_DISSENT = 0.2;
 
 const EXCLUDED_STARTERS = new Set([
     'when', 'whenever', 'at', 'if', 'you', 'each', 'target', 'create', 'draw',
@@ -42,11 +53,26 @@ function isActionBody(ability) {
     return ability instanceof SpellAbility && ability.body.effects.length > 0;
 }
 
-function coreReminder(name, reminder) {
-    const prefix = `to ${name}, `;
+function inlinePrefix(name, reminder) {
     const lower = reminder.toLowerCase();
-    if (!lower.startsWith(prefix)) return lower;
-    return lower.slice(prefix.length);
+    return [`to ${name}`, 'to {keyword}'].find(prefix => lower.startsWith(prefix));
+}
+
+function coreReminder(name, reminder) {
+    const prefix = inlinePrefix(name, reminder);
+    const lower = reminder.toLowerCase();
+    if (!prefix) return lower;
+    return lower.slice(prefix.length + 2);
+}
+
+function namesShorterAction(name, reminder) {
+    const named = reminder.match(INLINE_PREFIX)?.[1].toLowerCase();
+    return Boolean(named) && name.startsWith(`${named} `);
+}
+
+function modeledText(reminder) {
+    const core = reminder.replace(INLINE_PREFIX, '');
+    return core[0].toUpperCase() + core.slice(1);
 }
 
 function isSingularPluralPair(left, right) {
@@ -70,10 +96,9 @@ function rankVariants(variants) {
 }
 
 function inferActionTypes(name, reminders) {
-    const prefix = `to ${name}`;
     return Object.fromEntries(reminders.map(reminder => [
         reminder,
-        reminder.toLowerCase().startsWith(prefix) ? 'inline' : 'standalone'
+        inlinePrefix(name, reminder) ? 'inline' : 'standalone'
     ]));
 }
 
@@ -86,10 +111,10 @@ function inferActionForms(reminders) {
     return Object.keys(forms).length ? forms : null;
 }
 
-function allCards(variants) {
+function allCards(variants, reminders = [...variants.keys()]) {
     const cards = new Set();
-    for (const set of variants.values())
-        for (const name of set) cards.add(name);
+    for (const reminder of reminders)
+        for (const name of variants.get(reminder)) cards.add(name);
     return cards;
 }
 
@@ -97,14 +122,17 @@ function consistentReminders(name, variants) {
     const ranked = rankVariants(variants);
     const primaryCore = coreReminder(name, ranked[0]);
     const matching = [];
+    const conflicting = [];
     for (const reminder of ranked) {
         const core = coreReminder(name, reminder);
         if (core === primaryCore || isSingularPluralPair(primaryCore, core)) {
             matching.push(reminder);
             continue;
         }
-        if (!core.includes(primaryCore)) return null;
+        if (!core.includes(primaryCore)) conflicting.push(reminder);
     }
+    const dissent = allCards(variants, conflicting).size;
+    if (dissent > allCards(variants).size * MAXIMUM_DISSENT) return null;
     return matching;
 }
 
@@ -128,6 +156,7 @@ export default class InlineActionHarvest {
 
     addLine(line, cardName) {
         this.addVerbActions(line, cardName);
+        this.addNumberedActions(line, cardName);
         this.addMultiWordActions(line, cardName);
         this.addNamedWithActions(line, cardName);
     }
@@ -137,7 +166,19 @@ export default class InlineActionHarvest {
             const name = groups.name.toLowerCase();
             if (EXCLUDED_STARTERS.has(name)) continue;
             const object = groups.object?.trim() ?? '';
-            this.record(name, object, cleanReminder(groups.reminder), cardName, false);
+            const reminder = cleanReminder(groups.reminder);
+            this.record(name, reminder, cardName, { object });
+        }
+    }
+
+    addNumberedActions(line, cardName) {
+        for (const { groups } of line.matchAll(NUMBERED_ACTION)) {
+            const name = groups.name.toLowerCase();
+            if (EXCLUDED_STARTERS.has(name)) continue;
+            const printed = cleanReminder(groups.reminder);
+            const context = parseKeywordLineContext(name, groups.amount);
+            const reminder = detectReminderTemplate(printed, context);
+            this.record(name, reminder, cardName, { amount: groups.amount, printed });
         }
     }
 
@@ -146,8 +187,10 @@ export default class InlineActionHarvest {
         for (const { groups } of line.matchAll(MULTI_WORD_ACTION)) {
             const name = groups.name.toLowerCase();
             const first = name.split(' ')[0];
-            if (EXCLUDED_STARTERS.has(first)) continue;
-            this.record(name, '', cleanReminder(groups.reminder), cardName, true);
+            if (EXCLUDED_STARTERS.has(first) || NON_NAME_WORD.test(name)) continue;
+            const reminder = cleanReminder(groups.reminder);
+            if (namesShorterAction(name, reminder)) continue;
+            this.record(name, reminder, cardName, { allowPartial: true });
         }
     }
 
@@ -159,27 +202,35 @@ export default class InlineActionHarvest {
             const param = groups.param.trim();
             const raw = cleanReminder(groups.reminder);
             const reminder = raw.includes(param) ? raw.replaceAll(param, '{name}') : raw;
-            this.record(name, param, reminder, cardName, true);
+            this.record(name, reminder, cardName, { object: param, allowPartial: true });
         }
     }
 
-    record(name, object, reminder, cardName, allowPartial) {
+    record(name, reminder, cardName, occurrence) {
         if (!this.actions.has(name)) this.actions.set(name, new Map());
         const variants = this.actions.get(name);
         if (!variants.has(reminder)) variants.set(reminder, new Set());
         variants.get(reminder).add(cardName);
+        this.recordSample(name, reminder, occurrence);
+    }
+
+    recordSample(name, reminder, { object = '', amount = '', printed, allowPartial }) {
         if (!this.samples.has(name)) {
             this.samples.set(name, {
-                object, takesObject: Boolean(object), allowPartial: Boolean(allowPartial)
+                object, amount, printed: new Map(), takesObject: Boolean(object),
+                allowPartial: Boolean(allowPartial)
             });
         }
-        if (object) this.samples.get(name).takesObject = true;
-        if (allowPartial) this.samples.get(name).allowPartial = true;
+        const sample = this.samples.get(name);
+        if (printed && !sample.printed.has(reminder))
+            sample.printed.set(reminder, printed);
+        if (object) sample.takesObject = true;
+        if (allowPartial) sample.allowPartial = true;
     }
 
     isRecognizedWithoutDefinition(name, sample) {
-        const clause = sample.object ? `${name} ${sample.object}.` : `${name}.`;
-        return this.scribe.parseText(clause).isRecognized;
+        const clause = [name, sample.amount, sample.object].filter(Boolean).join(' ');
+        return this.scribe.parseText(`${clause}.`).isRecognized;
     }
 
     definitionFor(name, variants) {
@@ -187,11 +238,16 @@ export default class InlineActionHarvest {
         const cards = allCards(variants);
         if (!reminders || cards.size < MINIMUM_CARDS || this.isReserved(name))
             return null;
-        const sample = this.samples.get(name) ?? {};
+        const sample = this.samples.get(name);
         if (this.isRecognizedWithoutDefinition(name, sample)) return null;
-        const allowPartial = sample.takesObject || sample.allowPartial;
-        if (!this.isModeledReminder(reminders[0], allowPartial)) return null;
+        if (!this.isModeledSample(sample, reminders[0])) return null;
         return this.buildDefinition(name, reminders, sample, cards);
+    }
+
+    isModeledSample(sample, reminder) {
+        const allowPartial = sample.takesObject || sample.allowPartial;
+        const printed = sample.printed.get(reminder) ?? reminder;
+        return this.isModeledReminder(printed, allowPartial);
     }
 
     buildDefinition(name, reminders, sample, cards) {
@@ -211,7 +267,7 @@ export default class InlineActionHarvest {
     }
 
     isModeledReminder(reminder, allowPartial = false) {
-        const parsed = this.scribe.parseText(reminder);
+        const parsed = this.scribe.parseText(modeledText(reminder));
         if (!parsed.abilities.length) return false;
         if (!parsed.abilities.every(isActionBody)) return false;
         if (allowPartial) return true;

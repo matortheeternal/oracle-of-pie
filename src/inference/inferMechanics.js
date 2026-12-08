@@ -51,6 +51,15 @@ function mergeTokens(cardTokens, reminderTokens, includeEvidence) {
     return [...byKey.values()].map(token => cleanToken(token, includeEvidence));
 }
 
+function keywordSupport(keywordDefinitions) {
+    return new Map(keywordDefinitions.map(({ name, cards }) =>
+        [name.toLowerCase(), cards]));
+}
+
+function isOutweighedByKeyword(action, support) {
+    return (support.get(action.name.toLowerCase()) ?? 0) > action.cards;
+}
+
 export default function inferMechanics(cards, options = {}) {
     const { oracle = new Oracle(), includeEvidence = false } = options;
     const keywords = new KeywordHarvest(oracle);
@@ -66,7 +75,11 @@ export default function inferMechanics(cards, options = {}) {
         batchTerms.addCard(card);
         tokenReminders.addCard(card);
     }
-    const actionDefinitions = actions.definitions;
+    const harvestedKeywords = keywords.definitions
+        .filter(({ name }) => !oracle.actionPattern.test(name));
+    const support = keywordSupport(harvestedKeywords);
+    const actionDefinitions = actions.definitions
+        .filter(action => !isOutweighedByKeyword(action, support));
     const actionNames = new Set(
         actionDefinitions.map(definition => definition.name.toLowerCase())
     );
@@ -76,8 +89,8 @@ export default function inferMechanics(cards, options = {}) {
         actionDefinitions.push(def);
         actionNames.add(def.name.toLowerCase());
     }
-    const keywordDefinitions = keywords.definitions.filter(({ name }) =>
-        !actionNames.has(name.toLowerCase()) && !oracle.actionPattern.test(name));
+    const keywordDefinitions = harvestedKeywords
+        .filter(({ name }) => !actionNames.has(name.toLowerCase()));
     const keywordNames = new Set(
         keywordDefinitions.map(({ name }) => name.toLowerCase())
     );

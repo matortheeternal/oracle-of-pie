@@ -22,3 +22,42 @@ test('suggests clean drafts and links short token names to the set dictionary', 
     const debug = inferMechanics(CARDS, { includeEvidence: true });
     assert.deepEqual(debug.actions[0].examples, ['A', 'B']);
 });
+
+function card(name, rulesText) {
+    return { name, faces: [{ rulesText }] };
+}
+
+test('harvests ability words written with hyphens or en dashes', () => {
+    const chapters = 'I - Draw a card.\nII - Draw a card.\nSorcery - Draw a card.';
+    const cards = [
+        card('A', 'Swarm - Whenever one or more tokens you control enter, scry 1.'),
+        card('B', 'Swarm – Whenever one or more tokens you control enter, draw a card.'),
+        card('C', chapters),
+        card('D', chapters)
+    ];
+    assert.deepEqual(inferMechanics(cards).abilityWords, [{ name: 'Swarm' }]);
+});
+
+test('keeps a keyword whose name is also granted mid-sentence', () => {
+    const keyword = 'Absorb 1 (If a source would deal damage to this creature, '
+        + 'prevent 1 of that damage.)';
+    const granted = 'Target creature gets +0/+1 and absorb 1. (If a source would deal '
+        + 'damage to that creature, prevent 1 of that damage.)';
+    const cards = [
+        card('A', keyword), card('B', keyword), card('C', keyword),
+        card('D', granted), card('E', granted)
+    ];
+    const { keywords, actions } = inferMechanics(cards);
+    assert.deepEqual(keywords.map(({ name }) => name), ['Absorb']);
+    assert.deepEqual(actions, []);
+});
+
+test('leaves canon keyword actions to the parser', () => {
+    const clue = '(Create a Clue token. It\'s an artifact with '
+        + '"{2}, Sacrifice this token: Draw a card.")';
+    const cards = [
+        card('A', `When this creature enters, investigate. ${clue}`),
+        card('B', `Its controller investigates. ${clue}`)
+    ];
+    assert.deepEqual(inferMechanics(cards).actions, []);
+});
