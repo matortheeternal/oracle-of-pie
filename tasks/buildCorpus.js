@@ -9,12 +9,11 @@ import { DATA } from './shared/paths.js';
 const [cardsPath, tagsPath, outDir = DATA, since = '2016-01-01'] = process.argv.slice(2);
 const EXCLUDED_TYPES = [
     'token', 'basic', 'emblem', 'conspiracy', 'scheme', 'plane', 'phenomenon',
-    'vanguard', 'dungeon', 'stickers', '/\\bcard\\b/'
+    'vanguard', 'dungeon', 'stickers', 'card'
 ];
 const QUERY = [
-    'game:paper', '-is:promo', '-st:funny', '-st:memorabilia', '-st:token',
-    '-st:minigame',
-    ...EXCLUDED_TYPES.map(type => `-t:${type}`)
+    'game:paper', '-st:funny', '-st:memorabilia', '-st:token', '-st:minigame',
+    ...EXCLUDED_TYPES.map(type => `-t:/\\b${type}\\b/`)
 ].join(' ');
 const STANDARD_SET_TYPES = new Set(['expansion', 'core']);
 const NOVELTY_BORDERS = new Set(['silver']);
@@ -82,13 +81,15 @@ const sifterStart = Date.now();
 const matched = sifter.filter(candidates, QUERY);
 const sifterMs = Date.now() - sifterStart;
 
-function isEarlierPrint(card, previous) {
-    return !previous || card.released_at < previous.released_at;
+function isBetterPrint(card, previous) {
+    if (!previous) return true;
+    if (card.promo !== previous.promo) return !card.promo;
+    return card.released_at < previous.released_at;
 }
 
 const firstPrint = new Map();
 for (const card of matched) {
-    if (isEarlierPrint(card, firstPrint.get(card.oracle_id)))
+    if (isBetterPrint(card, firstPrint.get(card.oracle_id)))
         firstPrint.set(card.oracle_id, card);
 }
 
