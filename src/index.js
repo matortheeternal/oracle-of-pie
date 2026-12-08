@@ -73,3 +73,9 @@ export {
     renderReminderTemplate,
     templateContextFor
 } from './reminders/index.js';
+export {
+    WordingRule,
+    WORDING_RULES,
+    findWordingIssues,
+    applyWordingFixes
+} from './wording/index.js';
