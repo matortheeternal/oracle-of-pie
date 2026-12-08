@@ -6,10 +6,10 @@ export const CANON_TIERS = {
         W: 'tertiary', U: 'primary', B: 'none', R: 'none', G: 'tertiary'
     },
     'destroy-creature': {
-        W: 'secondary', U: 'none', B: 'primary', R: 'none', G: 'none'
+        W: 'primary', U: 'none', B: 'primary', R: 'none', G: 'none'
     },
     'exile-creature': {
-        W: 'primary', U: 'tertiary', B: 'primary', R: 'none', G: 'none'
+        W: 'primary', U: 'tertiary', B: 'secondary', R: 'none', G: 'none'
     },
     'bounce-creature': {
         W: 'none', U: 'primary', B: 'none', R: 'none', G: 'none'
@@ -21,7 +21,7 @@ export const CANON_TIERS = {
         W: 'none', U: 'none', B: 'primary', R: 'none', G: 'none'
     },
     'destroy-artifact': {
-        W: 'primary', U: 'tertiary', B: 'none', R: 'primary', G: 'primary'
+        W: 'primary', U: 'none', B: 'none', R: 'primary', G: 'primary'
     },
     'destroy-enchantment': {
         W: 'primary', U: 'none', B: 'tertiary', R: 'none', G: 'primary'
@@ -60,7 +60,7 @@ export const CANON_TIERS = {
         W: 'primary', U: 'primary', B: 'none', R: 'none', G: 'none'
     },
     'steal-permanently': {
-        W: 'none', U: 'primary', B: 'tertiary', R: 'secondary', G: 'none'
+        W: 'none', U: 'primary', B: 'secondary', R: 'secondary', G: 'none'
     },
     'threaten': {
         W: 'none', U: 'none', B: 'none', R: 'primary', G: 'none'
