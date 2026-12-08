@@ -3,8 +3,9 @@ import path from 'node:path';
 import { homedir } from 'node:os';
 import { once } from 'node:events';
 import { DEFAULT_KEYWORDS, Oracle } from '../src/index.js';
-import { DATA } from './shared/paths.js';
-import { writeJson } from './shared/files.js';
+import { DATA, PATHS } from './shared/paths.js';
+import { readJson, writeJson } from './shared/files.js';
+import CanonLexicon from './gaps/anatomy/CanonLexicon.js';
 import EggHubSet from './egghub/EggHubSet.js';
 import EggHubAudit from './egghub/EggHubAudit.js';
 
@@ -32,9 +33,13 @@ for (const file of files) {
     }
 }
 
-const audit = new EggHubAudit();
+const lexicon = fs.existsSync(PATHS.corpus)
+    ? CanonLexicon.fromCorpus(readJson(PATHS.corpus)) : null;
+const audit = new EggHubAudit(lexicon);
 const keywords = {};
 const actions = {};
+const qualifiers = {};
+const zones = {};
 fs.mkdirSync(DATA, { recursive: true });
 const output = fs.createWriteStream(path.join(DATA, 'egghub-corpus.jsonl'));
 const gapOutput = fs.createWriteStream(path.join(DATA, 'egghub-gap-entries.jsonl'));
@@ -57,17 +62,28 @@ async function processSet(set, scribe) {
     }
 }
 
+function oracleFor(harvested) {
+    const names = harvested.keywords.map(definition => definition.name);
+    const batchWords = harvested.batchTerms.map(definition => definition.name);
+    return new Oracle({
+        recoverClauses: true,
+        keywords: [...DEFAULT_KEYWORDS, ...names],
+        definitions: {
+            actions: harvested.actions,
+            batchWords,
+            qualifiers: harvested.qualifiers,
+            zones: harvested.zones
+        }
+    });
+}
+
 for (const [project, sets] of projects) {
     const harvested = audit.harvest(sets);
     keywords[project] = harvested.keywords;
     actions[project] = harvested.actions;
-    const names = harvested.keywords.map(definition => definition.name);
-    const scribe = names.length || harvested.actions.length
-        ? new Oracle({
-            keywords: [...DEFAULT_KEYWORDS, ...names],
-            definitions: { actions: harvested.actions }
-        })
-        : audit.base;
+    qualifiers[project] = harvested.qualifiers;
+    zones[project] = harvested.zones;
+    const scribe = oracleFor(harvested);
     for (const set of sets) await processSet(set, scribe);
 }
 await Promise.all([output, gapOutput].map(stream => {
@@ -80,9 +96,14 @@ const summary = {
     failures: audit.failures.length,
     baselineModeled: audit.baselineModeled,
     modeled: audit.report.recognized,
+    recoveredCards: audit.recoveredCards,
+    recoveredEffects: audit.recoveredEffects,
+    wordingFixedCards: audit.wordingFixedCards,
+    wordingFixes: audit.wordingFixes,
     ...audit.offset
 };
 writeJson(path.join(DATA, 'egghub-gap-report.json'), {
-    summary, keywords, actions, failures: audit.failures, ...audit.report.toJSON()
+    summary, keywords, actions, qualifiers, zones,
+    failures: audit.failures, ...audit.report.toJSON()
 });
 console.log(summary);
