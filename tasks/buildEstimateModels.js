@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { writeReadableJson } from './shared/files.js';
+import { writeJson, writeReadableJson } from './shared/files.js';
 import { PATHS } from './shared/paths.js';
 import { formatRow } from './shared/table.js';
 import EstimateDataset from './estimates/EstimateDataset.js';
@@ -64,7 +64,7 @@ function buildModel(dataset, metric, options) {
     console.log(`\n== ${metric.key}: ${length} cards, ${width} features, ${key}`);
     if (!options.quick) evaluate(dataset, metric, trainingSet, trainer);
     const model = trainer.train(trainingSet.fold());
-    writeReadableJson(path.join(PATHS.estimateModels, `${metric.key}.json`), model);
+    writeJson(path.join(PATHS.estimateModels, `${metric.key}.json`), model);
     writeDistribution(metric, estimateModelFor(model), examples);
     console.log(`built in ${seconds(start)}`);
 }

@@ -29,7 +29,7 @@ export default class LinearTrainer {
         const weights = {};
         for (const { column, weight, mean } of terms) {
             const feature = matrix.features[column];
-            weights[feature] = { weight: rounded(weight), mean: rounded(mean) };
+            weights[feature] = [rounded(weight), rounded(mean)];
         }
         return { type: LinearTrainer.key, intercept: rounded(intercept), weights };
     }
