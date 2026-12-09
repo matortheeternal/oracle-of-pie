@@ -5,7 +5,7 @@ import agent from './lint/plugin.js';
 const FILES = ['**/*.{js,mjs}'];
 
 export default [
-    { ignores: ['**/node_modules/**', '.venv/**'] },
+    { ignores: ['**/node_modules/**', '.venv/**', 'dist/**'] },
     { linterOptions: { reportUnusedDisableDirectives: 'error' } },
     {
         files: ['tasks/workbench/*View.js'],

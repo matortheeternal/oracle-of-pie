@@ -29,7 +29,7 @@ const flags = new PieInspector().inspect([{ parsed, colors }]);
 ```
 
 Configure custom keywords and token definitions, supply tag queries, or customize
-inspections in the [project reference](docs/reference.md).
+inspections in the [project reference](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/reference.md).
 
 For sources that wrap rules text mid-sentence, create an instance with
 `new Oracle({ repairLineWraps: true })`. Repair is off by default and applies to
@@ -43,23 +43,23 @@ speed of the decks that play it (`speed`), each with the features that moved the
 The models are small linear models trained on 17lands Premier Draft data for 36 sets.
 `canonFit` separately flags designs that fall outside printed Magic: value per mana beyond
 almost every printed card, or effects whose conditions leave them inactive most of the
-time. See [Estimates](docs/reference.md#estimates) and
-[Canon fit](docs/reference.md#canon-fit).
+time. See [Estimates](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/reference.md#estimates) and
+[Canon fit](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/reference.md#canon-fit).
 
 ## Corpus results
 
 The parser fully recognized **100% of the 17,677 modern cards** in the November
 2026 evaluation corpus.
 
-- [Scryfall tag coverage](docs/tag-coverage.md)
+- [Scryfall tag coverage](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/tag-coverage.md)
 
 ## Keywords and color-pie inspections
 
-- [Default keyword list](src/defaultKeywords.js) combines built-in keywords with
-  the [printed keyword catalog](src/pie/keywordCanon.json).
-- [Color-pie inspections and exceptions](docs/pie-inspections.md) lists the
+- [Default keyword list](https://github.com/matortheeternal/oracle-of-pie/blob/master/src/defaultKeywords.js) combines built-in keywords with
+  the [printed keyword catalog](https://github.com/matortheeternal/oracle-of-pie/blob/master/src/pie/keywordCanon.json).
+- [Color-pie inspections and exceptions](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/pie-inspections.md) lists the
   inspections by category, including keyword inspections.
-- [Inspection catalog API](docs/reference.md#inspection-catalog) provides the
+- [Inspection catalog API](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/reference.md#inspection-catalog) provides the
   current list and its inspection metadata to applications.
 
 ## Development
@@ -71,5 +71,5 @@ The parser fully recognized **100% of the 17,677 modern cards** in the November
 
 GitHub Actions runs lint, unit tests, AST fixtures, and a package smoke test on
 Node.js 22 and 24. These checks use the repository's fixtures and need no
-Scryfall downloads. See the [project reference](docs/reference.md#development)
+Scryfall downloads. See the [project reference](https://github.com/matortheeternal/oracle-of-pie/blob/master/docs/reference.md#development)
 for the separate corpus setup, review workflows, and full command list.
