@@ -1,5 +1,6 @@
 import CreateTokenEffect from '../../effects/CreateTokenEffect.js';
 import DrawEffect from '../../effects/DrawEffect.js';
+import DiscardEffect from '../../effects/DiscardEffect.js';
 import DamageEffect from '../../effects/DamageEffect.js';
 import GainLifeEffect from '../../effects/GainLifeEffect.js';
 import LoseLifeEffect from '../../effects/LoseLifeEffect.js';
@@ -13,6 +14,10 @@ import { actsForOpponent, actsForYou } from './effectSide.js';
 
 function plusCounterCount(effect) {
     return effect.isPlusCounters ? effect.amount?.value : null;
+}
+
+function cardsGained(effect) {
+    return effect.cardsGained;
 }
 
 function fixedAmount(effect) {
@@ -65,7 +70,8 @@ export const TOKEN_STATS = measure(
 const MEASURES = [
     measure('amount:tokens', CreateTokenEffect, mine(effect => effect.quantity.count)),
     TOKEN_STATS,
-    measure('amount:cardsDrawn', DrawEffect, mine(effect => effect.count)),
+    measure('amount:cardsDrawn', DrawEffect, mine(cardsGained)),
+    measure('amount:cardsDrawn', DiscardEffect, mine(cardsGained)),
     measure('amount:damage', DamageEffect, effect => effect.guaranteedAmount),
     measure('amount:lifeGained', GainLifeEffect, mine(fixedAmount)),
     measure('amount:lifeLost', LoseLifeEffect, mine(fixedAmount)),

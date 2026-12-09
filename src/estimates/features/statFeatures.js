@@ -1,3 +1,5 @@
+import enteringStats from './enteringStats.js';
+
 const CHEAP_MANA_VALUE = 2;
 const EXPENSIVE_MANA_VALUE = 5;
 const TYPE_WORD_SEPARATOR = /[\s—]+/;
@@ -30,8 +32,9 @@ function* bodyFeatures({ manaValue, powerValue, toughnessValue }) {
     yield ['stat:toughnessOverPower', difference(toughnessValue, powerValue)];
 }
 
-export default function* statFeatures({ card }) {
+export default function* statFeatures(parsed) {
+    const { card } = parsed;
     yield* typeFeatures(card);
     yield* manaValueFeatures(card.printed);
-    if (card.isCreature) yield* bodyFeatures(card.printed);
+    if (card.isCreature) yield* bodyFeatures(enteringStats(parsed));
 }

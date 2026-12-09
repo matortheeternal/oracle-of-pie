@@ -1,6 +1,7 @@
 import AddManaEffect from '../../effects/AddManaEffect.js';
 import DamageEffect from '../../effects/DamageEffect.js';
 import DrawEffect from '../../effects/DrawEffect.js';
+import DiscardEffect from '../../effects/DiscardEffect.js';
 import GainControlEffect from '../../effects/GainControlEffect.js';
 import { REMOVAL } from '../../tags/derivedTags.js';
 import { actsForYou } from '../features/effectSide.js';
@@ -39,11 +40,18 @@ const INTERACTION = {
     }
 };
 
+const CARD_EFFECTS = [DrawEffect, DiscardEffect];
+
+function changesYourHand(effect) {
+    return CARD_EFFECTS.some(Effect => effect instanceof Effect) && actsForYou(effect);
+}
+
 const CARDS = {
     feature: 'value:cards',
     unitsOf(effect) {
-        if (!(effect instanceof DrawEffect) || !actsForYou(effect)) return 0;
-        return Number.isFinite(effect.count) ? effect.count : 0;
+        if (!changesYourHand(effect)) return 0;
+        const gained = effect.cardsGained;
+        return Number.isFinite(gained) ? gained : 0;
     }
 };
 

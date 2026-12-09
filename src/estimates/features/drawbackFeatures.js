@@ -42,6 +42,10 @@ function always() {
     return 1;
 }
 
+function onYourSide(detect) {
+    return effect => (effect.subject?.controlledByOpponent ? 0 : detect(effect));
+}
+
 function detector(feature, of, detect) {
     return { feature, of, detect };
 }
@@ -50,8 +54,10 @@ const OPPONENT_CHOICES = [ChooseObjectsEffect, CausativeEffect];
 const BENEFITS = [DrawEffect, CreateTokenEffect, GainLifeEffect, KeywordActionEffect];
 
 const DETECTORS = [
-    detector('drawback:entersDisabled', [EntersTappedEffect], always),
-    detector('drawback:entersDisabled', [EntersWithCountersEffect], entersDisabled),
+    detector('drawback:entersDisabled', [EntersTappedEffect], onYourSide(always)),
+    detector(
+        'drawback:entersDisabled', [EntersWithCountersEffect], onYourSide(entersDisabled)
+    ),
     detector('drawback:shrinksOwn', [ModifyPTEffect], shrinksOwnCreatures),
     detector('drawback:opponentDecides', OPPONENT_CHOICES, opponentActs),
     detector('drawback:opponentBenefits', BENEFITS, opponentAloneGains)

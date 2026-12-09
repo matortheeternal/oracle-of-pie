@@ -135,3 +135,37 @@ test('keeps only the most specific tag of a family', () => {
     assert.equal(features.has('tag:draw-engine'), false);
     assert.equal(features.has('tag:draw'), false);
 });
+
+test('ignores disabling entries that only affect opponents', () => {
+    const features = featuresOf({
+        typeLine: 'Enchantment',
+        text: 'Artifacts and creatures your opponents control enter with a stun counter'
+            + ' on them.'
+    });
+    assert.equal(features.has('drawback:entersDisabled'), false);
+});
+
+test('counts +1/+1 counters a creature enters with as part of its body', () => {
+    const features = featuresOf({
+        typeLine: 'Creature — Horror', manaCost: '{2}{G}', power: '0', toughness: '0',
+        text: 'This creature enters with three +1/+1 counters on it.'
+    });
+    assert.equal(features.get('stat:power'), 3);
+    assert.equal(features.get('stat:powerOverManaValue'), 0);
+    assert.equal(features.get('stat:statsPerMana'), 2);
+});
+
+test('leaves the body unknown when it enters with X counters', () => {
+    const features = featuresOf({
+        typeLine: 'Creature — Hydra', manaCost: '{X}{G}', power: '0', toughness: '0',
+        text: 'This creature enters with X +1/+1 counters on it.'
+    });
+    assert.equal(features.get('stat:power'), null);
+});
+
+test('nets discards against cards drawn', () => {
+    const loot = featuresOf({ text: 'Draw five cards, then discard five cards.' });
+    const filter = featuresOf({ text: 'Draw two cards, then discard a card.' });
+    assert.equal(loot.has('amount:cardsDrawn'), false);
+    assert.equal(filter.get('size:cardsDrawn'), 1);
+});

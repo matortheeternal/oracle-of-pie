@@ -2,6 +2,7 @@ import Keyword from '../../values/Keyword.js';
 import PayManaEffect from '../../effects/PayManaEffect.js';
 import nodesOf from './nodesOf.js';
 import { totalOf, TOKEN_STATS } from './magnitudeFeatures.js';
+import enteringStats from './enteringStats.js';
 
 const DOUBLE_STRIKE = 'double strike';
 
@@ -11,15 +12,15 @@ function hasDoubleStrike(parsed) {
     return false;
 }
 
-function bodyStats({ card }) {
-    const { powerValue, toughnessValue } = card.printed;
-    if (!card.isCreature) return 0;
+function bodyStats(parsed) {
+    if (!parsed.card.isCreature) return 0;
+    const { powerValue, toughnessValue } = enteringStats(parsed);
     if (powerValue === null || toughnessValue === null) return null;
     return powerValue + toughnessValue;
 }
 
 function effectivePower(parsed) {
-    const { powerValue } = parsed.card.printed;
+    const { powerValue } = enteringStats(parsed);
     if (powerValue === null) return null;
     return hasDoubleStrike(parsed) ? 2 * powerValue : powerValue;
 }
