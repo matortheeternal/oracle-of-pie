@@ -1,7 +1,11 @@
 import ActionEvent from './ActionEvent.js';
+import FirstTime from './qualifiers/FirstTime.js';
 import TurnWindow from './qualifiers/TurnWindow.js';
 
-const CREWS = /^(?<subject>.+?) crews(?= an? vehicle\b)/i;
+const CREWS = new RegExp(
+    '^(?<subject>.+?) crews?(?: or saddles?)?'
+        + '(?= an? vehicle\\b| for the first time\\b|$)', 'i'
+);
 
 export default class CrewsEvent extends ActionEvent {
     static get pattern() {
@@ -9,6 +13,6 @@ export default class CrewsEvent extends ActionEvent {
     }
 
     static get qualifierParsers() {
-        return [TurnWindow];
+        return [FirstTime, TurnWindow];
     }
 }

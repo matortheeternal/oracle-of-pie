@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Oracle } from '../../src/index.js';
+import TextLocator from '../../src/core/TextLocator.js';
 
 test('parses canon-valid designer wording variants', () => {
     const oracle = new Oracle();
@@ -105,4 +106,40 @@ test('supports lightweight custom actions, qualifiers, and zones', () => {
         const detail = `${text}: ${JSON.stringify(parsed.unrecognized)}`;
         assert.equal(parsed.isFullyModeled, true, detail);
     }
+});
+
+test('reads custom-set wording for quotes, colorless, crewing and casting help', () => {
+    const oracle = new Oracle({
+        definitions: {
+            actions: [{
+                name: 'Archive',
+                reminder: 'Exile a noncreature card from your graveyard.'
+                    + ' You may play it on a later turn.'
+            }]
+        }
+    });
+    const cases = [
+        'Create a 1/1 white Spirit creature token with “Flying.”',
+        'When this creature dies, return it to the battlefield under its owner’s'
+            + ' control.',
+        'Devoid (This card has no color.)\nFlying',
+        'Whenever you crew or saddle for the first time each turn, draw a card.',
+        'Whenever you crew a Vehicle for the first time each turn, draw a card.',
+        '{T}: Archive a noncreature card.',
+        'Each land you sacrifice while casting this spell pays for {1}.',
+        'Delve (Each card you exile from your graveyard while casting this spell'
+            + ' pays for {1}.)',
+        '~ can\'t attack or block while it has a hunger counter on it.'
+    ];
+    for (const text of cases) {
+        const parsed = oracle.parseFace({ name: 'Test', typeLine: 'Creature', text });
+        const detail = `${text}: ${JSON.stringify(parsed.unrecognized)}`;
+        assert.deepEqual(parsed.unrecognized, [], detail);
+        assert.equal(parsed.isFullyRecognized, true, detail);
+    }
+});
+
+test('locates normalized quotes in the original curly-quoted text', () => {
+    const locator = new TextLocator('Return it under its owner\u2019s control.', 'Test');
+    assert.deepEqual(locator.locate('its owner\'s control'), { start: 16, end: 35 });
 });

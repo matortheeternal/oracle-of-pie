@@ -25,6 +25,7 @@ const SCALING = new RegExp(
         + ' the same value)\\b', 'i'
 );
 const OBJECT_QUANTITY = /^equal to [^,.]+/i;
+const ARTICLE = /^an?$/i;
 const WITHOUT_COUNTERS = new RegExp(
     '^as though (?:it|they) had no \\+1/\\+1 counters? on (?:it|them)\\b', 'i'
 );
@@ -47,6 +48,7 @@ export default class KeywordActionEffect extends Effect {
         this.repetitions = match.groups.repetitions ?? null;
         this.definition = this.scribe.definitions.actions.definitionFor(this.actionText);
         this.action = this.definition.key;
+        this.restoreObjectArticle();
         this.objectText = this.consumeText(LIBRARY_TOP)?.[0] ?? null;
         this.readScryAmount();
         this.objects = this.shouldReadObjects() ? this.consume([PhraseList]) : null;
@@ -55,6 +57,14 @@ export default class KeywordActionEffect extends Effect {
             ?? this.consumeText(OBJECT_QUANTITY)?.[0] ?? null;
         this.ignoresExistingCounters = this.action === 'adapt'
             && Boolean(this.consumeText(WITHOUT_COUNTERS));
+    }
+
+    restoreObjectArticle() {
+        if (!ARTICLE.test(this.amountText ?? '')) return;
+        const object = `${this.amountText} ${this.remainingStr.trimStart()}`;
+        if (!PhraseList.match(this.scribe, object)) return;
+        this.remainingStr = object;
+        this.amountText = null;
     }
 
     shouldReadObjects() {

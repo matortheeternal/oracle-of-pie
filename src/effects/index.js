@@ -8,6 +8,8 @@ import ManaLossAsLifeLossEffect from './ManaLossAsLifeLossEffect.js';
 import ChooseFormEffect from './ChooseFormEffect.js';
 import HealDamageEffect from './HealDamageEffect.js';
 import MeldEffect from './MeldEffect.js';
+import CastingHelpEffect from './CastingHelpEffect.js';
+import NoColorEffect from './NoColorEffect.js';
 import CastQuotaEffect from './CastQuotaEffect.js';
 import PayNamedCostEffect from './PayNamedCostEffect.js';
 import SpliceEffect from './SpliceEffect.js';
@@ -176,7 +178,7 @@ export const MODELED_EFFECT_PARSERS = [
     ReturnEffect, DrawEffect, DiscardEffect, DamageModificationEffect, DamageFormEffect,
     DamageEffect, ReferencedDamageEffect, RetainDamageEffect,
     ModifyPTEffect, HandSizeEffect, SetBasePTEffect,
-    CausativeEffect, LoseAbilitiesEffect, GrantEffect,
+    CausativeEffect, LoseAbilitiesEffect, NoColorEffect, GrantEffect,
     CreateTokenEffect, PutCountersEffect, PutEffect, TapEffect, UntapEffect,
     SacrificeEffect, FightEffect, MillEffect,
     ShuffleIntoLibraryEffect, ShuffleLibraryEffect,
@@ -194,7 +196,7 @@ export const MODELED_EFFECT_PARSERS = [
     CounterRestrictionEffect, TargetingPermissionEffect, CityBlessingEffect,
     GameResultEffect, AdditionalTriggerEffect, CombatRequirementEffect,
     DoubleCountersEffect, DoublePowerEffect, PreventDamageEffect, RedirectDamageEffect,
-    CostModificationEffect, FixedActionCostEffect,
+    CostModificationEffect, FixedActionCostEffect, CastingHelpEffect,
     DefinePTEffect,
     SpendManaEffect, CombatPermissionEffect, PhaseEffect,
     SetLifeTotalEffect, SetStatusEffect, ChooseFormEffect, BecomesEffect,

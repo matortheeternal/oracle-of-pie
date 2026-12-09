@@ -9,9 +9,16 @@ const REMOVED_REMINDER = '(?:\\s*\\([^()]*\\))?';
 const GAP = `${REMOVED_REMINDER}\\s+`;
 const BULLET_PATTERN = '[•-]';
 const TRAILING_PUNCTUATION = /([.,;:]+)$/;
+const STRAIGHT_QUOTES = [[/'/g, '[\'\u2018\u2019]'], [/"/g, '["\u201C\u201D]']];
 
 function escapeRegExp(str) {
     return str.replace(REGEX_SPECIAL, '\\$&');
+}
+
+function anyQuoteStyle(pattern) {
+    return STRAIGHT_QUOTES.reduce(
+        (result, [straight, styles]) => result.replace(straight, styles), pattern
+    );
 }
 
 function namePattern(name) {
@@ -30,7 +37,8 @@ export default class TextLocator {
     tokenPattern(token) {
         if (token === BULLET) return BULLET_PATTERN;
         const [word, punctuation = ''] = token.split(TRAILING_PUNCTUATION);
-        const wordPattern = word.split(NAME_TOKEN).map(escapeRegExp).join(this.name);
+        const escaped = word.split(NAME_TOKEN).map(escapeRegExp);
+        const wordPattern = anyQuoteStyle(escaped.join(this.name));
         if (!punctuation) return wordPattern;
         return `${wordPattern}${REMOVED_REMINDER}${escapeRegExp(punctuation)}`;
     }

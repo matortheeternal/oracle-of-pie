@@ -24,8 +24,16 @@ const ADDITIONAL_COUNTER = new RegExp(
     '^plus an additional (?<kind>[+-]\\d+/[+-]\\d+|[a-z-]+) counter on it '
         + 'for each other creature you control\\b', 'i'
 );
-const COUNTER_OPTIONS = /^from among /i;
+const COUNTER_OPTIONS = /^(?:chosen )?from among /i;
+const COUNTER_KIND = '(?:[+-]\\d+/[+-]\\d+|[a-z]+) counters?';
+const COUNTER_KIND_LIST = new RegExp(
+    `^${COUNTER_KIND}(?:(?:,(?: (?:and|or))?| (?:and|or)) ${COUNTER_KIND})*`, 'i'
+);
 const AND_WITH = /^and with /i;
+
+function isCounterKind(kind) {
+    return !LEADING_COUNT.test(kind);
+}
 
 export default class EntersWithCountersEffect extends Effect {
     static get pattern() {
@@ -53,8 +61,9 @@ export default class EntersWithCountersEffect extends Effect {
     readCounterOptions() {
         const start = this.remainingStr;
         if (!this.consumeText(COUNTER_OPTIONS)) return null;
-        const options = this.consume([KeywordList]);
-        if (!options) this.remainingStr = start;
+        this.optionText = this.consumeText(COUNTER_KIND_LIST)?.[0] ?? null;
+        const options = this.optionText ? null : this.consume([KeywordList]);
+        if (!options && !this.optionText) this.remainingStr = start;
         return options;
     }
 
@@ -71,8 +80,9 @@ export default class EntersWithCountersEffect extends Effect {
     }
 
     get kinds() {
-        const matches = [...(this.description ?? '').matchAll(KIND)];
-        return matches.map(([, kind]) => normalizeCounterKind(kind.toLowerCase()));
+        const described = `${this.description ?? ''} ${this.optionText ?? ''}`;
+        const kinds = [...described.matchAll(KIND)].map(([, kind]) => kind.toLowerCase());
+        return kinds.filter(isCounterKind).map(normalizeCounterKind);
     }
 
     get counterCount() {

@@ -55,6 +55,7 @@ const TRAILING_ALTERNATIVES = [
     'before the game begins',
     'from (?:your|their) opening hand',
     'while [^.]+ is (?:attacking|exiled|on the battlefield)',
+    'while (?:it|~|this [a-z]+) (?:has|is|isn\'t|doesn\'t have) [^.]+',
     'for every [^.]+',
     'as you cast (?:it|them)',
     'without being played',

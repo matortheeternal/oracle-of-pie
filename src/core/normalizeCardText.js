@@ -1,4 +1,5 @@
 import { DEFAULT_KEYWORDS } from '../defaultKeywords.js';
+import straightenQuotes from './straightenQuotes.js';
 
 const NAME_MACRO = /\bCARDNAME\b|\bLEGENDNAME\b|@/g;
 const DASH_BULLET = /^- /gm;
@@ -69,7 +70,8 @@ function replaceVariant(text, variant, name) {
 }
 
 export default function normalizeCardText(text, name) {
-    return replaceName(text, name)
+    const straightName = name ? straightenQuotes(name) : name;
+    return replaceName(straightenQuotes(text), straightName)
         .replace(NAME_MACRO, '~')
         .replace(DASH_BULLET, '• ')
         .replace(/\r/g, '');

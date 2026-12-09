@@ -11,6 +11,7 @@ const SELF_COST_REDUCTION = {
     subject: { kind: 'SelfReference' },
     context: SOURCE_TEXT
 };
+const PRINTED_CASTING_HELP = { kind: 'CastingHelpEffect', context: SOURCE_TEXT };
 const FREE_CAST = { kind: 'PlayCardsEffect', isFree: true, context: SOURCE_TEXT };
 const ADDITIONAL_MANA_KEYWORDS = [
     'entwine', 'escalate', 'kicker', 'multikicker', 'offspring', 'replicate', 'squad'
@@ -108,6 +109,7 @@ export const CASTING_MANA_TAGS = [
         match: {
             any: [
                 SELF_COST_REDUCTION,
+                PRINTED_CASTING_HELP,
                 {
                     ...PRINTED_KEYWORD,
                     name: [...DISCOUNT_KEYWORDS, 'undaunted', 'emerge']
