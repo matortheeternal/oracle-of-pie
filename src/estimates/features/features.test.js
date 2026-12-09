@@ -169,3 +169,20 @@ test('nets discards against cards drawn', () => {
     assert.equal(loot.has('amount:cardsDrawn'), false);
     assert.equal(filter.get('size:cardsDrawn'), 1);
 });
+
+test('scopes broad removal features to removal that hits creatures', () => {
+    const narrow = featuresOf({
+        typeLine: 'Creature — Bird', manaCost: '{2}{W}', power: '2', toughness: '2',
+        text: 'Flying\nWhen this creature enters, exile target enchantment.'
+    });
+    const broad = featuresOf({
+        typeLine: 'Instant', manaCost: '{2}{W}', text: 'Exile target creature.'
+    });
+    assert.equal(narrow.get('tag:removal-enchantment'), 1);
+    assert.equal(narrow.has('tag:removal-exile'), false);
+    assert.equal(narrow.has('tag:spot-removal'), false);
+    assert.equal(narrow.has('rate:interactionPerMana'), false);
+    assert.equal(broad.get('tag:removal-exile'), 1);
+    assert.equal(broad.get('tag:spot-removal'), 1);
+    assert.equal(broad.get('rate:interactionPerMana'), 1 / 3);
+});

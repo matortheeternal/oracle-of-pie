@@ -53,3 +53,8 @@ test('ordinary removal is canon-like', () => {
     const parsed = parse('Instant', '{1}{B}{B}', 'Destroy target creature.');
     assert.ok(parsed.canonFit.isCanonLike);
 });
+
+test('non-creature removal does not count as creature interaction value', () => {
+    const parsed = parse('Instant', '{1}{G}', 'Destroy target artifact or enchantment.');
+    assert.equal(valueOf(parsed, 'value:interaction'), 0);
+});

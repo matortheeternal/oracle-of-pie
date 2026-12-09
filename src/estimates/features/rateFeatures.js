@@ -1,5 +1,7 @@
+import { CREATURE_REMOVAL_TAGS } from './removalScope.js';
+
 const INTERACTION_TAGS = [
-    'spot-removal', 'removal-creature', 'lockdown', 'removal-planeswalker'
+    ...CREATURE_REMOVAL_TAGS, 'lockdown', 'removal-planeswalker'
 ];
 
 function interacts(parsed) {

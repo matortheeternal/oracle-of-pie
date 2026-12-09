@@ -3,1603 +3,1603 @@
     "intercept": 0.0177979,
     "weights": {
         "amount:cardsDrawn": {
-            "weight": 0.713761,
-            "mean": 0.124411
+            "weight": 0.674424,
+            "mean": 0.105372
         },
         "amount:cardsSeen": {
-            "weight": 0.548309,
+            "weight": 0.48451,
             "mean": 0.0734381
         },
         "amount:damage": {
-            "weight": 0.214803,
+            "weight": 0.095832,
             "mean": 0.0792434
         },
         "amount:lastingBoost": {
-            "weight": 0.332592,
+            "weight": 0.359818,
             "mean": 0.0792697
         },
         "amount:lifeGained": {
-            "weight": 0.280717,
+            "weight": 0.252672,
             "mean": 0.0664556
         },
         "amount:lifeLost": {
-            "weight": 0.498182,
+            "weight": 0.358835,
             "mean": 0.0158114
         },
+        "amount:opponentLifeLost": {
+            "weight": -0.0897347,
+            "mean": 0.0209018
+        },
         "amount:plusCounters": {
-            "weight": 0.418665,
+            "weight": 0.319458,
             "mean": 0.0839357
         },
         "amount:temporaryBoost": {
-            "weight": -0.120668,
+            "weight": -0.158303,
             "mean": 0.0984575
         },
         "amount:tokenStats": {
-            "weight": 0.366324,
+            "weight": 0.237665,
             "mean": 0.138797
         },
         "amount:tokens": {
-            "weight": 0.618711,
+            "weight": 0.587705,
             "mean": 0.124816
         },
         "condition:castFilter": {
-            "weight": -0.166617,
+            "weight": -0.305823,
             "mean": 0.0506127
         },
         "condition:ownLegendary": {
-            "weight": -2.5517,
+            "weight": -2.40982,
             "mean": 0.00266383
         },
         "condition:ownSubtype": {
-            "weight": 0.0924083,
+            "weight": 0.100714,
             "mean": 0.040277
         },
         "condition:threshold": {
-            "weight": -0.249733,
+            "weight": -0.125203,
             "mean": 0.022163
         },
         "cost:coloredPips": {
-            "weight": 0.104442,
+            "weight": 0.290103,
             "mean": 1.25956
         },
         "cost:excessPips": {
-            "weight": -1.02526,
+            "weight": -0.778765,
             "mean": 0.0123601
         },
         "cost:heaviestColor": {
-            "weight": 0.497775,
+            "weight": 0.612056,
             "mean": 1.07587
         },
         "drawback:entersDisabled": {
-            "weight": -2.07075,
-            "mean": 0.00765764
+            "weight": -1.98593,
+            "mean": 0.00680521
         },
         "drawback:opponentBenefits": {
-            "weight": -2.44895,
+            "weight": -2.15647,
             "mean": 0.0088439
         },
         "drawback:opponentDecides": {
-            "weight": -0.513912,
+            "weight": -0.245726,
             "mean": 0.00277038
         },
         "keyword:affinity": {
-            "weight": -1.35027,
+            "weight": -0.962685,
             "mean": 0.00394246
         },
         "keyword:basic landcycling": {
-            "weight": -0.345445,
+            "weight": -0.724025,
             "mean": 0.00202451
         },
         "keyword:changeling": {
-            "weight": -1.12761,
+            "weight": -0.927878,
             "mean": 0.00287693
         },
+        "keyword:connive": {
+            "weight": 0.347321,
+            "mean": 0.00277038
+        },
         "keyword:convoke": {
-            "weight": -0.293933,
+            "weight": -0.333156,
             "mean": 0.00479489
         },
         "keyword:crew": {
-            "weight": 0.827872,
+            "weight": 0.992183,
             "mean": 0.010975
         },
         "keyword:cycling": {
-            "weight": -0.939066,
+            "weight": -0.695627,
             "mean": 0.00436867
         },
         "keyword:deathtouch": {
-            "weight": 0.549208,
+            "weight": 0.633877,
             "mean": 0.0254662
         },
         "keyword:defender": {
-            "weight": -0.20192,
+            "weight": -0.393969,
             "mean": 0.00809803
         },
         "keyword:delve": {
-            "weight": 0.494109,
+            "weight": 0.598591,
             "mean": 0.00170485
         },
         "keyword:discover": {
-            "weight": -0.85585,
+            "weight": -1.14229,
             "mean": 0.00191795
         },
         "keyword:double strike": {
-            "weight": 1.23008,
+            "weight": 1.76555,
             "mean": 0.0127864
         },
-        "keyword:enchant": {
-            "weight": 0.170398,
-            "mean": 0.0241875
-        },
         "keyword:equip": {
-            "weight": -1.02868,
+            "weight": -0.960991,
             "mean": 0.026212
         },
         "keyword:first strike": {
-            "weight": 0.491151,
+            "weight": 0.724759,
             "mean": 0.0216303
         },
         "keyword:flash": {
-            "weight": 0.113912,
+            "weight": 0.35357,
             "mean": 0.0307938
         },
         "keyword:flashback": {
-            "weight": -0.62112,
+            "weight": -0.626771,
             "mean": 0.0116143
         },
         "keyword:flying": {
-            "weight": 0.765851,
+            "weight": 0.860937,
             "mean": 0.116889
         },
         "keyword:gift": {
-            "weight": -1.90095,
+            "weight": -1.60194,
             "mean": 0.00255727
         },
         "keyword:haste": {
-            "weight": 0.143411,
+            "weight": 0.393257,
             "mean": 0.052211
         },
         "keyword:hexproof": {
-            "weight": -0.339323,
+            "weight": -0.309575,
             "mean": 0.0132126
         },
         "keyword:indestructible": {
-            "weight": 0.466197,
+            "weight": 0.623806,
             "mean": 0.0177944
         },
         "keyword:investigate": {
-            "weight": -1.00719,
+            "weight": -0.93006,
             "mean": 0.00799148
         },
         "keyword:kicker": {
-            "weight": 0.915918,
+            "weight": 0.821799,
             "mean": 0.00767182
         },
         "keyword:lifelink": {
-            "weight": 0.941901,
+            "weight": 1.08472,
             "mean": 0.0304742
         },
         "keyword:menace": {
-            "weight": -0.207861,
+            "weight": -0.153849,
             "mean": 0.0264251
         },
         "keyword:proliferate": {
-            "weight": -0.950727,
+            "weight": -0.810477,
             "mean": 0.00394246
         },
         "keyword:protection": {
-            "weight": 1.44439,
+            "weight": 1.79538,
             "mean": 0.00351625
         },
-        "keyword:prowess": {
-            "weight": -0.341867,
-            "mean": 0.00671284
-        },
         "keyword:reach": {
-            "weight": 0.327107,
+            "weight": 0.16109,
             "mean": 0.0265317
         },
         "keyword:scry": {
-            "weight": -0.469202,
+            "weight": -0.529068,
             "mean": 0.0202451
         },
         "keyword:surveil": {
-            "weight": -0.408189,
+            "weight": -0.506954,
             "mean": 0.0168354
         },
         "keyword:trample": {
-            "weight": 0.389671,
+            "weight": 0.527891,
             "mean": 0.0542355
         },
         "keyword:transform": {
-            "weight": 0.683946,
+            "weight": 0.850947,
             "mean": 0.0136388
         },
         "keyword:vigilance": {
-            "weight": 0.378038,
+            "weight": 0.437555,
             "mean": 0.0433671
         },
         "keyword:ward": {
-            "weight": 0.588881,
+            "weight": 0.699499,
             "mean": 0.018114
         },
-        "kind:AbilitiesPhrase": {
-            "weight": -0.392471,
-            "mean": 0.00245072
+        "kind:AbilityWordAbility": {
+            "weight": -0.100853,
+            "mean": 0.0754395
         },
         "kind:ActionCost": {
-            "weight": -0.563815,
+            "weight": -0.835983,
             "mean": 0.0126798
         },
         "kind:ActivatedAbility": {
-            "weight": 0.0850225,
+            "weight": 0.108524,
             "mean": 0.279382
         },
         "kind:ActivatedAbilityPhrase": {
-            "weight": 0.684631,
+            "weight": 0.754858,
             "mean": 0.0015983
         },
         "kind:ActivatesEvent": {
-            "weight": 0.684631,
+            "weight": 0.754858,
             "mean": 0.0015983
         },
+        "kind:AddManaEffect": {
+            "weight": 0.0990959,
+            "mean": 0.0652104
+        },
         "kind:AdditionalDamage": {
-            "weight": -0.688337,
+            "weight": -0.938034,
             "mean": 0.0018114
         },
         "kind:AdditionalPhaseEffect": {
-            "weight": 0.562808,
+            "weight": 1.47976,
             "mean": 0.00202451
         },
         "kind:AdditionalTriggerEffect": {
-            "weight": -1.53258,
+            "weight": -0.484422,
             "mean": 0.00234417
         },
+        "kind:Alone": {
+            "weight": -0.401551,
+            "mean": 0.00298348
+        },
         "kind:AnyTarget": {
-            "weight": 0.392112,
+            "weight": 0.528974,
             "mean": 0.0244006
         },
-        "kind:AttachedReference": {
-            "weight": 0.11485,
-            "mean": 0.0560469
+        "kind:AttachEffect": {
+            "weight": -0.369161,
+            "mean": 0.0216303
         },
         "kind:AttackingWith": {
-            "weight": -0.333423,
+            "weight": -0.343902,
             "mean": 0.00330314
         },
         "kind:AttacksEvent": {
-            "weight": 0.295046,
+            "weight": 0.370605,
             "mean": 0.076292
         },
         "kind:BackReference": {
-            "weight": 0.228759,
+            "weight": 0.219409,
             "mean": 0.282579
         },
         "kind:BecomesBlockedEvent": {
-            "weight": -0.392626,
+            "weight": -0.435384,
             "mean": 0.0015983
         },
-        "kind:BecomesTappedEvent": {
-            "weight": 0.243515,
-            "mean": 0.0054342
+        "kind:BecomesEffect": {
+            "weight": 0.16417,
+            "mean": 0.0236548
         },
         "kind:BlocksEvent": {
-            "weight": -0.914109,
+            "weight": -0.733786,
             "mean": 0.00277038
         },
         "kind:CantEffect": {
-            "weight": -0.304481,
+            "weight": -0.233224,
             "mean": 0.0557272
         },
         "kind:CastEvent": {
-            "weight": 0.214289,
+            "weight": 0.389593,
             "mean": 0.0618007
         },
         "kind:CastSpell": {
-            "weight": -0.422867,
+            "weight": -0.230212,
             "mean": 0.0559403
         },
+        "kind:CastingHelpEffect": {
+            "weight": 0.201989,
+            "mean": 0.00618007
+        },
         "kind:CausativeEffect": {
-            "weight": 0.401972,
+            "weight": 0.631584,
             "mean": 0.00500799
         },
         "kind:ChapterAbility": {
-            "weight": 1.38233,
+            "weight": 1.45142,
             "mean": 0.0134257
         },
         "kind:ChooseModesEffect": {
-            "weight": -0.244815,
+            "weight": -0.30792,
             "mean": 0.0434736
         },
         "kind:ChooseValueEffect": {
-            "weight": 0.970979,
+            "weight": 1.53152,
             "mean": 0.00618007
         },
         "kind:CombatOnTurn": {
-            "weight": 1.5424,
+            "weight": 1.66358,
             "mean": 0.0143847
         },
         "kind:CombatRequirementEffect": {
-            "weight": -0.998027,
+            "weight": -0.959924,
             "mean": 0.00500799
         },
         "kind:CompoundEvent": {
-            "weight": 0.418541,
+            "weight": 0.554544,
             "mean": 0.0225892
         },
-        "kind:ConditionalSentence": {
-            "weight": -0.11482,
-            "mean": 0.268727
-        },
         "kind:ControllerModifier": {
-            "weight": -0.145024,
+            "weight": -0.0962951,
             "mean": 0.29984
         },
-        "kind:CopyEffect": {
-            "weight": -0.408079,
-            "mean": 0.0122536
-        },
         "kind:CostList": {
-            "weight": 0.0850225,
+            "weight": 0.108524,
             "mean": 0.279382
         },
-        "kind:CounterEffect": {
-            "weight": 0.218263,
-            "mean": 0.0224827
+        "kind:CostModificationEffect": {
+            "weight": 0.0713292,
+            "mean": 0.0334576
         },
         "kind:CounterQuantity": {
-            "weight": -0.194814,
+            "weight": -0.155185,
             "mean": 0.140437
         },
         "kind:CountersPutEvent": {
-            "weight": 0.918682,
+            "weight": 0.894715,
             "mean": 0.00234417
         },
         "kind:CreateTokenEffect": {
-            "weight": 0.446523,
+            "weight": 0.686701,
             "mean": 0.174747
         },
         "kind:DamageEffect": {
-            "weight": 0.406281,
+            "weight": 0.402206,
             "mean": 0.0881193
         },
-        "kind:DealsDamageEvent": {
-            "weight": -0.220283,
-            "mean": 0.0288759
+        "kind:DamageModificationEffect": {
+            "weight": 0.693499,
+            "mean": 0.00245072
         },
         "kind:DefinePTEffect": {
-            "weight": 1.03129,
+            "weight": 0.946387,
             "mean": 0.00660629
         },
         "kind:DestroyEffect": {
-            "weight": 0.231596,
+            "weight": 0.390734,
             "mean": 0.0503996
         },
         "kind:DiesEvent": {
-            "weight": -0.209005,
+            "weight": -0.241578,
             "mean": 0.0563665
         },
         "kind:DigUntilEffect": {
-            "weight": 0.9704,
+            "weight": 1.0795,
             "mean": 0.00639318
         },
         "kind:DiscardEffect": {
-            "weight": 0.10365,
+            "weight": 0.370953,
             "mean": 0.052211
         },
-        "kind:DiscardsEvent": {
-            "weight": -0.413589,
-            "mean": 0.00415557
-        },
         "kind:DistributeCountersEffect": {
-            "weight": -0.774153,
+            "weight": -0.645989,
             "mean": 0.00255727
         },
         "kind:DoubleCountersEffect": {
-            "weight": 1.81404,
+            "weight": 2.44698,
             "mean": 0.0015983
         },
         "kind:DrawEffect": {
-            "weight": 0.160042,
+            "weight": 0.295284,
             "mean": 0.168141
         },
         "kind:DrawsEvent": {
-            "weight": 0.6536,
+            "weight": 0.959315,
             "mean": 0.00649973
         },
         "kind:Duration": {
-            "weight": 0.234358,
+            "weight": 0.190664,
             "mean": 0.192754
         },
         "kind:EffectSentence": {
-            "weight": 0.443156,
-            "mean": 0.952477
+            "weight": 0.417445,
+            "mean": 0.9252
         },
         "kind:EffectSequence": {
-            "weight": -0.144497,
-            "mean": 0.99041
+            "weight": 0.31712,
+            "mean": 0.969845
         },
         "kind:EffectSubjectGroup": {
-            "weight": 1.70703,
+            "weight": 2.05655,
             "mean": 0.0018114
         },
         "kind:EmblemEffect": {
-            "weight": -1.28238,
+            "weight": -1.10541,
             "mean": 0.00458178
         },
         "kind:EntersAsCopyEffect": {
-            "weight": -2.17107,
+            "weight": -1.65395,
             "mean": 0.0018114
         },
         "kind:EntersEvent": {
-            "weight": 1.15391,
+            "weight": 1.139,
             "mean": 0.25658
         },
         "kind:EntersTappedEffect": {
-            "weight": 2.00837,
+            "weight": 1.99485,
             "mean": 0.00649973
         },
         "kind:EntersWithCountersEffect": {
-            "weight": 0.372853,
+            "weight": 0.411388,
             "mean": 0.0202451
         },
         "kind:ExileCost": {
-            "weight": -0.97124,
+            "weight": -1.14863,
             "mean": 0.0136388
         },
         "kind:ExileEffect": {
-            "weight": 0.136124,
+            "weight": 0.306069,
             "mean": 0.102397
         },
         "kind:Expansion": {
-            "weight": -0.11688,
+            "weight": -0.254955,
             "mean": 0.243261
         },
         "kind:FightEffect": {
-            "weight": 0.536092,
+            "weight": 0.502819,
             "mean": 0.00628663
         },
         "kind:FirstTime": {
-            "weight": 1.15548,
+            "weight": 1.34479,
             "mean": 0.00223761
         },
         "kind:GainControlEffect": {
-            "weight": 1.52118,
+            "weight": 1.79002,
             "mean": 0.00671284
         },
         "kind:GainLifeEffect": {
-            "weight": 0.404015,
+            "weight": 0.384092,
             "mean": 0.0675546
         },
         "kind:GainsLifeEvent": {
-            "weight": -2.04888,
+            "weight": -1.9034,
             "mean": 0.00479489
         },
+        "kind:GameResultEffect": {
+            "weight": 0.326678,
+            "mean": 0.00170485
+        },
         "kind:GrantEffect": {
-            "weight": -0.441129,
-            "mean": 0.119659
+            "weight": -0.434157,
+            "mean": 0.116889
         },
         "kind:HandSizeEffect": {
-            "weight": -1.29709,
+            "weight": -0.970612,
             "mean": 0.0018114
         },
-        "kind:IsDealtDamageEvent": {
-            "weight": -0.589737,
-            "mean": 0.00351625
-        },
         "kind:Keyword": {
-            "weight": 0.0326908,
+            "weight": 0.043771,
             "mean": 0.512733
         },
         "kind:KeywordAbility": {
-            "weight": 0.338278,
+            "weight": 0.418491,
             "mean": 0.430368
         },
         "kind:KeywordActionEffect": {
-            "weight": 0.971791,
+            "weight": 1.00266,
             "mean": 0.113159
         },
         "kind:KeywordList": {
-            "weight": 0.0326908,
+            "weight": 0.043771,
             "mean": 0.512733
         },
         "kind:KeywordModifier": {
-            "weight": -0.16268,
+            "weight": -0.292165,
             "mean": 0.010975
         },
-        "kind:LeavesEvent": {
-            "weight": -0.175305,
-            "mean": 0.00969632
-        },
         "kind:LibraryTopPhrase": {
-            "weight": -0.995246,
+            "weight": -0.827826,
             "mean": 0.00202451
         },
         "kind:LookAtTopEffect": {
-            "weight": 0.224164,
+            "weight": 0.327697,
             "mean": 0.0456047
         },
         "kind:LoseAbilitiesEffect": {
-            "weight": 1.23345,
+            "weight": 1.45879,
             "mean": 0.00383591
         },
         "kind:LoyaltyCost": {
-            "weight": 0.385629,
+            "weight": 0.70091,
             "mean": 0.0118274
         },
         "kind:MainPhase": {
-            "weight": 0.27806,
+            "weight": 0.559203,
             "mean": 0.0054342
         },
         "kind:ManaCostItem": {
-            "weight": -0.600116,
+            "weight": -0.620041,
             "mean": 0.242834
         },
         "kind:ManaSpendingRuleEffect": {
-            "weight": 0.711524,
+            "weight": 0.812569,
             "mean": 0.00372936
         },
         "kind:ModeLine": {
-            "weight": -0.214724,
+            "weight": -0.125739,
             "mean": 0.047203
         },
         "kind:ModifyPTEffect": {
-            "weight": 0.192787,
+            "weight": 0.0969078,
             "mean": 0.179755
         },
         "kind:NamedModifier": {
-            "weight": 0.636006,
+            "weight": 0.285178,
             "mean": 0.00255727
         },
         "kind:NounPhrase": {
-            "weight": 0.0483795,
-            "mean": 0.665637
+            "weight": 0.168954,
+            "mean": 0.66585
         },
         "kind:OrdinalCard": {
-            "weight": 0.963363,
+            "weight": 0.986994,
             "mean": 0.00436867
         },
+        "kind:OwnedStep": {
+            "weight": 0.14845,
+            "mean": 0.0457112
+        },
         "kind:PTModifier": {
-            "weight": 0.189339,
+            "weight": 0.0978759,
             "mean": 0.180288
         },
         "kind:PayManaEffect": {
-            "weight": -0.92152,
+            "weight": -0.949398,
             "mean": 0.0323921
         },
         "kind:PhaseEvent": {
-            "weight": 0.370127,
+            "weight": 0.540267,
             "mean": 0.0655301
         },
         "kind:PhraseList": {
-            "weight": 0.113322,
-            "mean": 0.693554
+            "weight": 0.192496,
+            "mean": 0.693873
         },
         "kind:PlacedCounters": {
-            "weight": -1.17056,
+            "weight": -1.1188,
             "mean": 0.00372936
         },
         "kind:PlayCardsEffect": {
-            "weight": 0.243237,
+            "weight": 0.439846,
             "mean": 0.088439
         },
         "kind:PlayerCountersEffect": {
-            "weight": 0.718315,
+            "weight": 0.547572,
             "mean": 0.0052211
         },
-        "kind:PlayerPhrase": {
-            "weight": -0.0880436,
-            "mean": 0.433564
-        },
         "kind:PreventDamageEffect": {
-            "weight": -1.07775,
+            "weight": -0.845393,
             "mean": 0.00223761
         },
         "kind:PutCountersEffect": {
-            "weight": -0.171797,
+            "weight": -0.135334,
             "mean": 0.138199
         },
+        "kind:PutEffect": {
+            "weight": 0.181293,
+            "mean": 0.0663825
+        },
         "kind:PutIntoZoneEvent": {
-            "weight": 0.21141,
+            "weight": 0.398993,
             "mean": 0.00394246
         },
         "kind:QuantityFormula": {
-            "weight": 0.765493,
+            "weight": 0.919875,
             "mean": 0.0283431
         },
-        "kind:RelationModifier": {
-            "weight": -0.242036,
-            "mean": 0.00681939
+        "kind:RecordedActionEvent": {
+            "weight": 0.582942,
+            "mean": 0.00436867
         },
         "kind:RemoveCountersCost": {
-            "weight": 0.216072,
+            "weight": 0.253194,
             "mean": 0.00554076
         },
-        "kind:RemoveCountersEffect": {
-            "weight": -0.300869,
-            "mean": 0.0125733
-        },
-        "kind:ReplacementSentence": {
-            "weight": -0.229065,
-            "mean": 0.0177944
-        },
         "kind:RestrictionSentence": {
-            "weight": 0.0759348,
+            "weight": 0.235634,
             "mean": 0.0738412
         },
         "kind:RetargetCopyEffect": {
-            "weight": -0.748849,
+            "weight": -0.865719,
             "mean": 0.00831113
         },
         "kind:ReturnCost": {
-            "weight": 1.52816,
+            "weight": 1.74203,
             "mean": 0.00245072
         },
         "kind:ReturnEffect": {
-            "weight": 0.260059,
+            "weight": 0.383069,
             "mean": 0.0942994
         },
-        "kind:RevealEffect": {
-            "weight": 0.248402,
-            "mean": 0.013106
-        },
         "kind:RevealHandEffect": {
-            "weight": 0.348516,
+            "weight": 0.348882,
             "mean": 0.00564731
         },
         "kind:RollDieEffect": {
-            "weight": -1.75923,
+            "weight": -1.86276,
             "mean": 0.00404901
         },
         "kind:SacrificeCost": {
-            "weight": -0.20506,
+            "weight": -0.341653,
             "mean": 0.0875866
         },
         "kind:SacrificeEffect": {
-            "weight": -1.05793,
+            "weight": -1.07163,
             "mean": 0.0474161
         },
         "kind:SacrificesEvent": {
-            "weight": -0.197888,
+            "weight": -0.270241,
             "mean": 0.0052211
         },
         "kind:ScryEvent": {
-            "weight": -1.97776,
+            "weight": -1.61896,
             "mean": 0.0018114
         },
-        "kind:SearchLibraryEffect": {
-            "weight": -0.238174,
-            "mean": 0.0405967
-        },
         "kind:SelfOrAnother": {
-            "weight": 0.349516,
+            "weight": 0.454746,
             "mean": 0.00767182
         },
         "kind:SelfReference": {
-            "weight": 0.104395,
-            "mean": 0.620671
+            "weight": 0.0556523,
+            "mean": 0.545871
+        },
+        "kind:SetBasePTEffect": {
+            "weight": 0.358321,
+            "mean": 0.00575386
         },
         "kind:SetStatusEffect": {
-            "weight": -0.735472,
+            "weight": -0.837391,
             "mean": 0.0036228
         },
         "kind:ShuffleIntoLibraryEffect": {
-            "weight": -0.73416,
+            "weight": -0.316097,
             "mean": 0.00255727
         },
+        "kind:ShuffleLibraryEffect": {
+            "weight": 0.28066,
+            "mean": 0.00692595
+        },
         "kind:SpellAbility": {
-            "weight": 0.23407,
-            "mean": 0.54342
+            "weight": 0.306908,
+            "mean": 0.468194
         },
         "kind:SpendManaEffect": {
-            "weight": -1.69206,
+            "weight": -1.24242,
             "mean": 0.00170485
         },
         "kind:StateEffect": {
-            "weight": -1.46745,
+            "weight": -1.36695,
             "mean": 0.00671284
         },
         "kind:StateModifier": {
-            "weight": -0.525145,
-            "mean": 0.0374001
+            "weight": -0.388333,
+            "mean": 0.0375067
         },
         "kind:StationAbility": {
-            "weight": 1.52855,
+            "weight": 1.94471,
             "mean": 0.00404901
         },
         "kind:TapEffect": {
-            "weight": 0.0876073,
+            "weight": -0.179497,
             "mean": 0.0418753
         },
         "kind:TargetedEvent": {
-            "weight": -0.155313,
+            "weight": -0.220405,
             "mean": 0.00927011
         },
         "kind:TargetingSource": {
-            "weight": -0.155313,
+            "weight": -0.220405,
             "mean": 0.00927011
         },
+        "kind:TextCost": {
+            "weight": 0.147214,
+            "mean": 0.0347363
+        },
         "kind:TrailingCondition": {
-            "weight": -0.316006,
-            "mean": 0.0897176
+            "weight": -0.19891,
+            "mean": 0.0898242
         },
         "kind:TriggerSentence": {
-            "weight": -0.38573,
+            "weight": -0.293762,
             "mean": 0.0185402
         },
         "kind:TurnFaceEffect": {
-            "weight": 0.251441,
+            "weight": 0.140311,
             "mean": 0.00777837
         },
         "kind:TurnWindow": {
-            "weight": -0.975051,
+            "weight": -0.988572,
             "mean": 0.0228023
         },
         "kind:TypeChangeEffect": {
-            "weight": 0.158363,
+            "weight": 0.311678,
             "mean": 0.0193926
         },
         "kind:UntapEffect": {
-            "weight": 0.169687,
+            "weight": 0.112444,
             "mean": 0.0214172
         },
         "kind:WithModifier": {
-            "weight": 0.102965,
-            "mean": 0.0730954
+            "weight": 0.210365,
+            "mean": 0.073415
         },
         "kind:ZoneModifier": {
-            "weight": -0.245394,
+            "weight": -0.140736,
             "mean": 0.157166
         },
         "kind:ZoneOrigin": {
-            "weight": -2.16352,
+            "weight": -1.9254,
             "mean": 0.00266383
         },
         "layout:twoSpells": {
-            "weight": 0.42093,
+            "weight": 0.388279,
             "mean": 0.0204582
         },
         "mana:anyColor": {
-            "weight": 0.611971,
+            "weight": 0.67811,
             "mean": 0.0368673
         },
-        "rarity:common": {
-            "weight": -1.00676,
-            "mean": 0.34097
-        },
-        "rarity:mythic": {
-            "weight": 2.12676,
-            "mean": 0.0862014
-        },
-        "rarity:rare": {
-            "weight": 0.863864,
-            "mean": 0.219393
-        },
-        "rarity:uncommon": {
-            "weight": -0.468923,
-            "mean": 0.35301
-        },
         "rate:interactionPerMana": {
-            "weight": 0.0999214,
-            "mean": 0.0778149
+            "weight": 0.375281,
+            "mean": 0.0725878
         },
         "size:cardsDrawn": {
-            "weight": 0.202297,
-            "mean": 0.207139
-        },
-        "size:cardsSeen": {
-            "weight": -0.0361334,
-            "mean": 0.163772
+            "weight": 0.174285,
+            "mean": 0.173788
         },
         "size:damage": {
-            "weight": 0.0577931,
+            "weight": 0.0741449,
             "mean": 0.192115
         },
-        "size:lifeGained": {
-            "weight": -0.0236435,
-            "mean": 0.138732
+        "size:lastingBoost": {
+            "weight": 0.0395383,
+            "mean": 0.1691
         },
         "size:lifeLost": {
-            "weight": -0.506157,
+            "weight": -0.409441,
             "mean": 0.0295152
         },
         "size:plusCounters": {
-            "weight": 0.0661505,
+            "weight": 0.0550262,
             "mean": 0.135855
         },
         "size:temporaryBoost": {
-            "weight": 0.0146634,
+            "weight": 0.0315074,
             "mean": 0.217688
         },
         "size:tokenStats": {
-            "weight": 0.0268223,
+            "weight": 0.037306,
             "mean": 0.362706
         },
         "size:tokens": {
-            "weight": 0.210561,
+            "weight": 0.240386,
             "mean": 0.198295
         },
         "stat:cheap": {
-            "weight": 0.42485,
+            "weight": 0.471437,
             "mean": 0.383165
         },
         "stat:effectivePower": {
-            "weight": 0.0119555,
-            "mean": 1.58087
+            "weight": 0.018985,
+            "mean": 1.58582
         },
         "stat:expensive": {
-            "weight": 0.124827,
+            "weight": 0.144003,
             "mean": 0.18732
         },
         "stat:manaValue": {
-            "weight": -0.0989467,
+            "weight": -0.0363588,
             "mean": 3.18135
         },
         "stat:power": {
-            "weight": -0.0225128,
-            "mean": 1.56234
+            "weight": -0.0291125,
+            "mean": 1.56747
         },
         "stat:powerOverManaValue": {
-            "weight": 0.358688,
-            "mean": -0.399529
+            "weight": 0.456534,
+            "mean": -0.395073
         },
         "stat:statsPerMana": {
-            "weight": 0.327619,
-            "mean": 1.11551
-        },
-        "stat:toughness": {
-            "weight": -0.0136101,
-            "mean": 1.70268
+            "weight": 0.380392,
+            "mean": 1.11741
         },
         "stat:toughnessOverPower": {
-            "weight": 0.0319085,
-            "mean": 0.135955
+            "weight": 0.0709269,
+            "mean": 0.136325
         },
         "tag:activate-from-graveyard": {
-            "weight": 0.866039,
+            "weight": 0.820864,
             "mean": 0.0139584
         },
         "tag:activate-from-hand": {
-            "weight": -0.324368,
+            "weight": -0.859153,
             "mean": 0.0170485
         },
         "tag:activated-ability": {
-            "weight": 0.165811,
+            "weight": 0.198046,
             "mean": 0.20309
         },
+        "tag:additional-cost": {
+            "weight": -0.0954141,
+            "mean": 0.0315397
+        },
         "tag:alternative-cost": {
-            "weight": -0.104339,
+            "weight": -0.0746157,
             "mean": 0.0480554
         },
-        "tag:animate-land": {
-            "weight": 0.57667,
-            "mean": 0.0015983
-        },
         "tag:anthem": {
-            "weight": 1.06342,
+            "weight": 1.25121,
             "mean": 0.0149174
         },
         "tag:artifactfall": {
-            "weight": -1.71561,
+            "weight": -1.75423,
             "mean": 0.00404901
         },
         "tag:attack-trigger": {
-            "weight": 0.0366968,
+            "weight": 0.103808,
             "mean": 0.0748002
         },
         "tag:attacking-matters": {
-            "weight": 0.683838,
+            "weight": 0.685193,
             "mean": 0.0217368
         },
         "tag:attacking-matters-self": {
-            "weight": 0.277605,
+            "weight": 0.32382,
             "mean": 0.0527437
         },
         "tag:auto-equip": {
-            "weight": -0.261765,
+            "weight": -0.425966,
             "mean": 0.00330314
         },
         "tag:block-trigger": {
-            "weight": 0.350315,
+            "weight": 0.325566,
             "mean": 0.00383591
         },
         "tag:bounce-self": {
-            "weight": -0.919615,
+            "weight": -0.740676,
             "mean": 0.00319659
         },
         "tag:burn-any": {
-            "weight": 0.392112,
+            "weight": 0.528974,
             "mean": 0.0244006
         },
         "tag:burn-creature": {
-            "weight": 0.949057,
+            "weight": 0.751571,
             "mean": 0.0350559
         },
         "tag:burn-planeswalker": {
-            "weight": 0.401503,
+            "weight": 0.563918,
             "mean": 0.0134257
         },
         "tag:burn-player": {
-            "weight": -0.81004,
+            "weight": -0.573391,
             "mean": 0.0218434
         },
         "tag:burst-draw": {
-            "weight": -0.166984,
+            "weight": 0.109222,
             "mean": 0.0155567
         },
         "tag:cantrip": {
-            "weight": 0.620959,
+            "weight": 0.477984,
             "mean": 0.0234417
         },
-        "tag:cards-in-graveyard-matter": {
-            "weight": -0.187925,
-            "mean": 0.0052211
-        },
         "tag:cast-trigger-you": {
-            "weight": -0.272926,
+            "weight": -0.240868,
             "mean": 0.0473095
         },
         "tag:castable-from-exile": {
-            "weight": -0.822965,
+            "weight": -0.850996,
             "mean": 0.0257858
         },
-        "tag:castable-from-graveyard": {
-            "weight": 0.182543,
-            "mean": 0.0174747
-        },
-        "tag:cda-toughness": {
-            "weight": -0.666753,
-            "mean": 0.00309004
+        "tag:cda-power": {
+            "weight": 0.140852,
+            "mean": 0.0054342
         },
         "tag:cheat-death-self": {
-            "weight": 0.959229,
+            "weight": 1.52545,
             "mean": 0.00287693
         },
         "tag:clone": {
-            "weight": 3.13736,
+            "weight": 3.31557,
             "mean": 0.00170485
         },
         "tag:color-spent-matters": {
-            "weight": 1.06402,
+            "weight": 1.71573,
             "mean": 0.00298348
         },
         "tag:combat-ramp": {
-            "weight": -0.587833,
+            "weight": -0.567865,
             "mean": 0.00596697
         },
         "tag:combat-trick": {
-            "weight": 0.438734,
+            "weight": 0.329462,
             "mean": 0.0338839
         },
         "tag:copy-instant": {
-            "weight": -0.49989,
+            "weight": -0.549375,
             "mean": 0.00394246
         },
-        "tag:copy-spell": {
-            "weight": -0.276275,
-            "mean": 0.00511454
-        },
         "tag:cost-ignorer": {
-            "weight": -0.458741,
+            "weight": -0.40224,
             "mean": 0.00735216
         },
+        "tag:cost-increaser": {
+            "weight": 0.491715,
+            "mean": 0.00170485
+        },
         "tag:cost-reducer": {
-            "weight": -0.887742,
+            "weight": -0.81691,
             "mean": 0.00660629
         },
         "tag:counter-doubler": {
-            "weight": -1.74401,
-            "mean": 0.0018114
-        },
-        "tag:counters-matter": {
-            "weight": -0.86396,
+            "weight": -1.29325,
             "mean": 0.0018114
         },
         "tag:counterspell": {
-            "weight": 0.969728,
+            "weight": 1.20937,
             "mean": 0.013106
         },
         "tag:counterspell-soft": {
-            "weight": 1.79455,
+            "weight": 2.00176,
             "mean": 0.00575386
         },
         "tag:creaturefall": {
-            "weight": -0.947076,
+            "weight": -0.731643,
             "mean": 0.0112946
         },
+        "tag:death-trigger": {
+            "weight": 0.26752,
+            "mean": 0.0201385
+        },
         "tag:death-trigger-self": {
-            "weight": 0.652987,
+            "weight": 0.693701,
             "mean": 0.0245072
         },
         "tag:discard": {
-            "weight": 0.813079,
+            "weight": 0.613709,
             "mean": 0.0139584
         },
         "tag:discard-outlet": {
-            "weight": -0.290153,
+            "weight": -0.186612,
             "mean": 0.0199254
         },
         "tag:discount-self": {
-            "weight": 0.660754,
+            "weight": 0.673312,
             "mean": 0.0256793
         },
-        "tag:drain-life": {
-            "weight": 0.120464,
-            "mean": 0.0155567
-        },
         "tag:draw": {
-            "weight": 0.292204,
+            "weight": 0.268276,
             "mean": 0.0235482
         },
         "tag:egg": {
-            "weight": -0.2882,
+            "weight": -0.478164,
             "mean": 0.00383591
         },
         "tag:enlarge": {
-            "weight": 1.19033,
+            "weight": 1.37771,
             "mean": 0.0036228
         },
         "tag:enters-in-company": {
-            "weight": 0.822167,
+            "weight": 0.860411,
             "mean": 0.0215237
         },
         "tag:evasion": {
-            "weight": 0.270719,
+            "weight": 0.28343,
             "mean": 0.142248
         },
+        "tag:exile-on-resolution": {
+            "weight": 0.450196,
+            "mean": 0.00234417
+        },
         "tag:exile-self": {
-            "weight": 0.817098,
+            "weight": 0.81408,
             "mean": 0.0565796
         },
         "tag:extra-combat-phase": {
-            "weight": -1.33234,
+            "weight": -1.25768,
             "mean": 0.0018114
         },
+        "tag:extra-untap": {
+            "weight": 0.340115,
+            "mean": 0.00213106
+        },
         "tag:firebreathing": {
-            "weight": -0.923268,
+            "weight": -0.80508,
             "mean": 0.00383591
         },
         "tag:flicker-creature": {
-            "weight": -0.870637,
+            "weight": -0.810999,
             "mean": 0.00639318
         },
         "tag:freeze-creature": {
-            "weight": 0.221935,
+            "weight": 0.243181,
             "mean": 0.00937666
         },
         "tag:french-vanilla": {
-            "weight": 0.214808,
+            "weight": 0.546347,
             "mean": 0.0244006
         },
         "tag:gains-deathtouch": {
-            "weight": 0.456165,
+            "weight": 0.329166,
             "mean": 0.00266383
         },
         "tag:gains-double-strike": {
-            "weight": -1.24881,
+            "weight": -1.70626,
             "mean": 0.0015983
         },
-        "tag:gains-first-strike": {
-            "weight": 0.439988,
-            "mean": 0.0034097
-        },
         "tag:gains-flying": {
-            "weight": -0.91298,
+            "weight": -1.01351,
             "mean": 0.00767182
         },
         "tag:gains-haste": {
-            "weight": 0.281697,
+            "weight": 0.182103,
             "mean": 0.00660629
         },
         "tag:gains-hexproof": {
-            "weight": 1.35037,
+            "weight": 1.45078,
             "mean": 0.0018114
         },
         "tag:gains-indestructible": {
-            "weight": 1.23971,
+            "weight": 1.72924,
             "mean": 0.00415557
         },
         "tag:gains-lifelink": {
-            "weight": 1.05158,
+            "weight": 1.05907,
             "mean": 0.00351625
         },
         "tag:gains-menace": {
-            "weight": 0.505297,
+            "weight": 0.326724,
             "mean": 0.00277038
         },
         "tag:gains-pp-counters": {
-            "weight": 0.266776,
+            "weight": 0.0980387,
             "mean": 0.0692595
         },
+        "tag:gains-trample": {
+            "weight": -0.352686,
+            "mean": 0.00277038
+        },
         "tag:gains-vigilance": {
-            "weight": 0.39377,
+            "weight": 0.282201,
             "mean": 0.00287693
         },
         "tag:gives-castable-from-exile": {
-            "weight": -0.234084,
+            "weight": -0.299737,
             "mean": 0.00649973
         },
         "tag:gives-castable-from-graveyard": {
-            "weight": 0.345946,
+            "weight": 0.705346,
             "mean": 0.00287693
         },
         "tag:gives-deathtouch": {
-            "weight": -0.627992,
+            "weight": -0.741964,
             "mean": 0.00681939
         },
-        "tag:gives-double-strike": {
-            "weight": 0.226283,
-            "mean": 0.00575386
-        },
         "tag:gives-first-strike": {
-            "weight": -0.432933,
+            "weight": -0.609363,
             "mean": 0.00873735
         },
         "tag:gives-flying": {
-            "weight": 0.295461,
+            "weight": 0.289252,
             "mean": 0.0119339
         },
         "tag:gives-haste": {
-            "weight": -0.481106,
+            "weight": -0.560597,
             "mean": 0.0188599
         },
         "tag:gives-hexproof": {
-            "weight": 0.834152,
+            "weight": 0.980038,
             "mean": 0.00873735
         },
         "tag:gives-indestructible": {
-            "weight": 0.478046,
+            "weight": 0.534225,
             "mean": 0.0105487
         },
         "tag:gives-lifelink": {
-            "weight": 0.711899,
+            "weight": 0.63702,
             "mean": 0.00916356
         },
         "tag:gives-pp-counters": {
-            "weight": 1.04694,
+            "weight": 1.04494,
             "mean": 0.0641449
         },
         "tag:gives-protection": {
-            "weight": 1.51978,
+            "weight": 1.77052,
             "mean": 0.00170485
         },
         "tag:gives-reach": {
-            "weight": -0.271476,
+            "weight": -0.268838,
             "mean": 0.00372936
         },
         "tag:gives-trample": {
-            "weight": 0.243619,
+            "weight": 0.175974,
             "mean": 0.0168354
         },
         "tag:gives-vigilance": {
-            "weight": -0.588846,
+            "weight": -0.605341,
             "mean": 0.010016
         },
         "tag:graveyard-fuel": {
-            "weight": 1.47233,
+            "weight": 1.97193,
             "mean": 0.00170485
         },
-        "tag:group-slug": {
-            "weight": 0.198249,
-            "mean": 0.0302611
-        },
-        "tag:hand-size-matters": {
-            "weight": -0.415046,
-            "mean": 0.00372936
-        },
         "tag:hate-blocker": {
-            "weight": -1.28938,
+            "weight": -1.29675,
             "mean": 0.00277038
         },
         "tag:hate-flying": {
-            "weight": -2.63391,
+            "weight": -2.93487,
             "mean": 0.0034097
         },
         "tag:hate-graveyard": {
-            "weight": -0.404153,
+            "weight": -0.45816,
             "mean": 0.010975
         },
+        "tag:high-mana-value-matters": {
+            "weight": -0.336522,
+            "mean": 0.0018114
+        },
         "tag:intervening-if-clause": {
-            "weight": -0.126563,
+            "weight": -0.155689,
             "mean": 0.0530634
         },
+        "tag:keyword-anthem": {
+            "weight": 0.19658,
+            "mean": 0.0143847
+        },
         "tag:land-ramp": {
-            "weight": 0.158417,
+            "weight": 0.191011,
             "mean": 0.0143847
         },
         "tag:landfall": {
-            "weight": -0.437598,
+            "weight": -0.393321,
             "mean": 0.00948322
         },
         "tag:leaves-body-behind": {
-            "weight": 0.921827,
+            "weight": 0.961489,
             "mean": 0.00404901
         },
         "tag:leaves-graveyard-trigger": {
-            "weight": -0.771264,
+            "weight": -1.08248,
             "mean": 0.00309004
         },
         "tag:leaves-trigger-self": {
-            "weight": 0.579389,
+            "weight": 0.704987,
             "mean": 0.00330314
         },
+        "tag:life-loss-matters": {
+            "weight": 0.228607,
+            "mean": 0.00777837
+        },
         "tag:life-payment": {
-            "weight": -0.497246,
+            "weight": -0.371888,
             "mean": 0.0241875
         },
         "tag:lifegain": {
-            "weight": 0.230407,
+            "weight": 0.118881,
             "mean": 0.0337773
         },
         "tag:lockdown": {
-            "weight": 1.35998,
+            "weight": 1.23198,
             "mean": 0.00319659
         },
+        "tag:loot": {
+            "weight": 0.36817,
+            "mean": 0.0103356
+        },
         "tag:low-mana-value-matters": {
-            "weight": 0.684937,
+            "weight": 0.71699,
             "mean": 0.00458178
         },
         "tag:mana-dork": {
-            "weight": 0.829855,
+            "weight": 0.92077,
             "mean": 0.014065
         },
+        "tag:mana-filter": {
+            "weight": -0.47977,
+            "mean": 0.0018114
+        },
         "tag:mana-producer": {
-            "weight": -0.945855,
+            "weight": -0.819276,
             "mean": 0.00245072
         },
-        "tag:mana-rock": {
-            "weight": -0.132467,
-            "mean": 0.00767182
-        },
         "tag:mana-sink": {
-            "weight": -0.277602,
+            "weight": -0.35068,
             "mean": 0.0036228
         },
+        "tag:mass-reanimation": {
+            "weight": 0.500959,
+            "mean": 0.0018114
+        },
         "tag:mill-each": {
-            "weight": 0.976647,
+            "weight": 0.842041,
             "mean": 0.0015983
         },
         "tag:mill-opponent": {
-            "weight": -0.943977,
+            "weight": -0.773246,
             "mean": 0.00660629
         },
         "tag:mill-self": {
-            "weight": 0.184919,
+            "weight": 0.1844,
             "mean": 0.0129995
         },
         "tag:modal": {
-            "weight": -0.214724,
+            "weight": -0.125739,
             "mean": 0.047203
         },
-        "tag:more-expensive-than-mv": {
-            "weight": -0.284384,
-            "mean": 0.00511454
-        },
         "tag:move-counters": {
-            "weight": 0.819148,
+            "weight": 0.466142,
             "mean": 0.00213106
         },
         "tag:mulch": {
-            "weight": 1.89578,
+            "weight": 1.66086,
             "mean": 0.00745871
         },
         "tag:multiple-targets": {
-            "weight": -0.208813,
+            "weight": -0.271154,
             "mean": 0.0242941
         },
         "tag:mutual-sacrifice": {
-            "weight": 0.860189,
+            "weight": 0.848935,
             "mean": 0.00255727
         },
         "tag:one-sided-fight": {
-            "weight": 2.35609,
+            "weight": 2.19938,
             "mean": 0.0072456
         },
         "tag:opponent-loses-life": {
-            "weight": 0.246672,
+            "weight": 0.440832,
             "mean": 0.0293021
         },
         "tag:pacifism": {
-            "weight": 3.41755,
+            "weight": 3.28789,
             "mean": 0.0015983
         },
         "tag:pinger": {
-            "weight": 0.2269,
+            "weight": 0.127713,
             "mean": 0.0143847
         },
         "tag:power-boost-to-all": {
-            "weight": 0.573997,
+            "weight": 0.625094,
             "mean": 0.0296217
         },
         "tag:pp-counters-matter": {
-            "weight": -0.691938,
+            "weight": -1.02781,
             "mean": 0.0054342
         },
         "tag:prevent-attack": {
-            "weight": 1.10713,
+            "weight": 0.971574,
             "mean": 0.00213106
         },
         "tag:pridemate": {
-            "weight": 1.56325,
+            "weight": 1.69894,
             "mean": 0.00255727
         },
+        "tag:protects-all": {
+            "weight": 0.543726,
+            "mean": 0.00287693
+        },
         "tag:protects-creature": {
-            "weight": -0.353159,
+            "weight": -0.519765,
             "mean": 0.00713905
         },
         "tag:protects-self": {
-            "weight": -0.179761,
+            "weight": 0.188124,
             "mean": 0.0205647
         },
         "tag:pure-draw": {
-            "weight": 0.124443,
+            "weight": 0.2357,
             "mean": 0.0515717
         },
+        "tag:ramp": {
+            "weight": -0.135326,
+            "mean": 0.0223761
+        },
         "tag:reanimate-artifact": {
-            "weight": -0.688599,
+            "weight": -0.686619,
             "mean": 0.0018114
         },
         "tag:reanimate-from-any": {
-            "weight": 0.815349,
+            "weight": 1.22669,
             "mean": 0.0015983
         },
         "tag:reflexive-trigger": {
-            "weight": 0.0896984,
+            "weight": 0.0653774,
             "mean": 0.0136388
         },
-        "tag:regrowth-artifact": {
-            "weight": 0.381519,
-            "mean": 0.0015983
-        },
         "tag:regrowth-creature": {
-            "weight": 0.893316,
+            "weight": 0.597784,
             "mean": 0.00916356
         },
         "tag:regrowth-instant": {
-            "weight": 0.577665,
+            "weight": 0.478603,
             "mean": 0.00277038
         },
+        "tag:regrowth-land": {
+            "weight": -0.387809,
+            "mean": 0.00170485
+        },
         "tag:regrowth-permanent": {
-            "weight": 1.28821,
+            "weight": 1.02446,
             "mean": 0.00298348
         },
         "tag:regrowth-self": {
-            "weight": -0.769682,
+            "weight": -1.09417,
             "mean": 0.00351625
         },
         "tag:regrowth-sorcery": {
-            "weight": 0.577665,
+            "weight": 0.478603,
             "mean": 0.00277038
         },
         "tag:removal-artifact": {
-            "weight": -0.523545,
+            "weight": -0.271351,
             "mean": 0.0261055
         },
         "tag:removal-bounce": {
-            "weight": 0.565947,
+            "weight": 0.473122,
             "mean": 0.0128929
         },
         "tag:removal-creature": {
-            "weight": 1.53321,
+            "weight": 1.16348,
             "mean": 0.0628663
         },
         "tag:removal-destroy": {
-            "weight": 0.320869,
-            "mean": 0.0501865
+            "weight": 0.339405,
+            "mean": 0.0385722
+        },
+        "tag:removal-enchantment": {
+            "weight": 0.389234,
+            "mean": 0.0216303
         },
         "tag:removal-exile": {
-            "weight": 1.28768,
-            "mean": 0.023122
+            "weight": 1.21324,
+            "mean": 0.0218434
         },
         "tag:removal-fight": {
-            "weight": 0.536092,
+            "weight": 0.502819,
             "mean": 0.00628663
         },
         "tag:removal-land": {
-            "weight": -2.44484,
+            "weight": -1.55129,
             "mean": 0.00170485
         },
         "tag:removal-nonland": {
-            "weight": 1.00838,
+            "weight": 1.00359,
             "mean": 0.0169419
         },
+        "tag:removal-planeswalker": {
+            "weight": 0.192475,
+            "mean": 0.0128929
+        },
         "tag:removal-sacrifice": {
-            "weight": 1.3392,
-            "mean": 0.00756526
+            "weight": 1.37249,
+            "mean": 0.0070325
         },
         "tag:removal-toughness": {
-            "weight": 1.4496,
+            "weight": 1.4658,
             "mean": 0.0183271
         },
         "tag:removal-tuck": {
-            "weight": 1.25017,
-            "mean": 0.00426212
+            "weight": 1.03974,
+            "mean": 0.00394246
         },
         "tag:repeatable-artifact-tokens": {
-            "weight": 0.484059,
+            "weight": 0.400677,
             "mean": 0.00969632
         },
         "tag:repeatable-creature-tokens": {
-            "weight": 0.400823,
+            "weight": 0.582294,
             "mean": 0.0423015
         },
         "tag:repeatable-crime": {
-            "weight": 0.758988,
+            "weight": 0.916239,
             "mean": 0.0264251
         },
         "tag:repeatable-impulsive-draw": {
-            "weight": 0.242566,
+            "weight": 0.337031,
             "mean": 0.0036228
         },
         "tag:repeatable-lifegain": {
-            "weight": 0.565349,
+            "weight": 0.678684,
             "mean": 0.0429409
         },
-        "tag:repeatable-loot": {
-            "weight": -0.293669,
-            "mean": 0.00681939
-        },
         "tag:repeatable-plunder": {
-            "weight": 0.293003,
+            "weight": 0.36754,
             "mean": 0.00447523
         },
         "tag:repeatable-pp-counters": {
-            "weight": 0.149476,
+            "weight": 0.304875,
             "mean": 0.0578583
         },
         "tag:repeatable-pure-draw": {
-            "weight": 0.0958867,
+            "weight": 0.292718,
             "mean": 0.0405967
         },
         "tag:repeatable-recursion": {
-            "weight": -0.606859,
+            "weight": -0.277591,
             "mean": 0.00831113
         },
         "tag:repeatable-removal": {
-            "weight": -1.18584,
-            "mean": 0.0167288
+            "weight": -1.28994,
+            "mean": 0.0158764
         },
         "tag:repeatable-sacrifice-outlet": {
-            "weight": -0.399951,
+            "weight": -0.222603,
             "mean": 0.0134257
         },
         "tag:repeatable-scry": {
-            "weight": -0.663258,
+            "weight": -0.665055,
             "mean": 0.00681939
         },
         "tag:repeatable-surveil": {
-            "weight": -0.316901,
+            "weight": -0.451492,
             "mean": 0.00671284
         },
         "tag:repeatable-treasures": {
-            "weight": -0.46526,
+            "weight": -0.204863,
             "mean": 0.00831113
         },
         "tag:rescue-creature": {
-            "weight": -0.208795,
+            "weight": -0.229426,
             "mean": 0.00895045
         },
         "tag:restock": {
-            "weight": -0.729613,
+            "weight": -0.982758,
             "mean": 0.00426212
         },
         "tag:rummage": {
-            "weight": -0.498436,
+            "weight": -0.618749,
             "mean": 0.00607352
         },
         "tag:sacrifice-outlet-artifact": {
-            "weight": -0.579743,
+            "weight": -0.645843,
             "mean": 0.0135322
         },
         "tag:sacrifice-self": {
-            "weight": -0.505561,
+            "weight": -0.531583,
             "mean": 0.0261055
         },
         "tag:scales-with-mana-value": {
-            "weight": -1.42402,
+            "weight": -1.15057,
             "mean": 0.00330314
         },
         "tag:scry": {
-            "weight": -0.363487,
+            "weight": -0.452219,
             "mean": 0.0134257
         },
         "tag:second-draw-matters": {
-            "weight": -0.474696,
+            "weight": -0.694762,
             "mean": 0.0036228
         },
         "tag:second-spell-matters": {
-            "weight": 0.343728,
+            "weight": 0.237278,
             "mean": 0.00394246
         },
         "tag:self-discard-matters": {
-            "weight": -0.483814,
+            "weight": -0.818376,
             "mean": 0.00404901
         },
         "tag:shade-pump": {
-            "weight": 1.05287,
+            "weight": 1.10043,
             "mean": 0.00404901
         },
         "tag:shapechange": {
-            "weight": 0.799769,
+            "weight": 0.904207,
             "mean": 0.00436867
         },
         "tag:shrink": {
-            "weight": -0.255233,
+            "weight": -0.334602,
             "mean": 0.00426212
         },
         "tag:spot-removal": {
-            "weight": 0.967659,
-            "mean": 0.160575
+            "weight": 0.97004,
+            "mean": 0.147682
         },
         "tag:surveil": {
-            "weight": -0.4634,
+            "weight": -0.536985,
             "mean": 0.0101225
         },
         "tag:sweeper": {
-            "weight": 0.358344,
-            "mean": 0.0160895
+            "weight": 1.16682,
+            "mean": 0.0154502
         },
         "tag:sweeper-one-sided": {
-            "weight": 1.49403,
+            "weight": 1.842,
             "mean": 0.0036228
         },
         "tag:tapper-creature": {
-            "weight": 0.402105,
+            "weight": 0.428431,
             "mean": 0.0219499
         },
+        "tag:threaten": {
+            "weight": -0.335202,
+            "mean": 0.00383591
+        },
+        "tag:toughness-boost-to-all": {
+            "weight": 0.224397,
+            "mean": 0.0218434
+        },
         "tag:triggered-ability": {
-            "weight": 0.238781,
+            "weight": 0.271518,
             "mean": 0.353223
         },
         "tag:tutor-land-basic": {
-            "weight": 0.433923,
+            "weight": 0.290479,
             "mean": 0.0169419
         },
         "tag:tutor-land-to-battlefield": {
-            "weight": 0.505437,
+            "weight": 0.497194,
             "mean": 0.0104422
         },
         "tag:tutor-to-hand": {
-            "weight": 0.937411,
+            "weight": 0.980607,
             "mean": 0.0213106
         },
         "tag:unblockable": {
-            "weight": 0.954216,
+            "weight": 0.791567,
             "mean": 0.00500799
         },
+        "tag:wheel-one-sided": {
+            "weight": 0.341361,
+            "mean": 0.00170485
+        },
         "type:artifact": {
-            "weight": -0.485599,
+            "weight": -0.388351,
             "mean": 0.124134
         },
         "type:aura": {
-            "weight": 0.405694,
+            "weight": 0.328449,
             "mean": 0.0242941
         },
         "type:creature": {
-            "weight": 1.10757,
+            "weight": 1.00254,
             "mean": 0.578796
         },
         "type:enchantment": {
-            "weight": -1.45545,
+            "weight": -1.44681,
             "mean": 0.0927011
         },
+        "type:equipment": {
+            "weight": 0.299557,
+            "mean": 0.0278103
+        },
         "type:instant": {
-            "weight": 0.389486,
+            "weight": 0.149047,
             "mean": 0.13724
         },
         "type:planeswalker": {
-            "weight": 0.774776,
+            "weight": 1.38478,
             "mean": 0.0108684
         },
         "type:saga": {
-            "weight": 1.38233,
+            "weight": 1.45142,
             "mean": 0.0134257
         },
         "type:sorcery": {
-            "weight": 0.238312,
+            "weight": 0.0471931,
             "mean": 0.109323
         },
         "type:vehicle": {
-            "weight": 0.69493,
+            "weight": 0.798877,
             "mean": 0.0114012
         }
     }

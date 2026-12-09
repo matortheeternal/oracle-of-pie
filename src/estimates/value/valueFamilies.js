@@ -5,8 +5,10 @@ import DiscardEffect from '../../effects/DiscardEffect.js';
 import GainControlEffect from '../../effects/GainControlEffect.js';
 import { REMOVAL } from '../../tags/derivedTags.js';
 import { actsForYou } from '../features/effectSide.js';
+import { CREATURE_REMOVAL_TAGS } from '../features/removalScope.js';
 
 const REMOVAL_TAGS = new Set(REMOVAL);
+const INTERACTION_TARGETS = new Set([...CREATURE_REMOVAL_TAGS, 'removal-planeswalker']);
 const ONE_SIDED_SWEEPER = 'sweeper-one-sided';
 const LETHAL_DAMAGE = 4;
 const UNKNOWN_DAMAGE_SHARE = 0.5;
@@ -36,6 +38,7 @@ const INTERACTION = {
         if (isLastingTheft(effect)) return STOLEN_CREATURE_UNITS;
         const tags = tagsOf(effect);
         if (!tags.some(tag => REMOVAL_TAGS.has(tag))) return 0;
+        if (!tags.some(tag => INTERACTION_TARGETS.has(tag))) return 0;
         return removalUnits(effect, tags);
     }
 };
