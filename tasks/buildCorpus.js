@@ -1,10 +1,10 @@
 import fs from 'node:fs';
-import zlib from 'node:zlib';
-import readline from 'node:readline';
 import Sifter from 'sigil-sifter';
 import Magic from '@sigil-sifter/magic';
 import ScryfallCard from '@sigil-sifter/magic-scryfall';
 import { DATA } from './shared/paths.js';
+import jsonlGz from './shared/jsonlGz.js';
+import describeCard from './corpus/describeCard.js';
 
 const [cardsPath, tagsPath, outDir = DATA, since = '2016-01-01'] = process.argv.slice(2);
 const EXCLUDED_TYPES = [
@@ -32,12 +32,6 @@ function isModernPrint(card) {
     return !card.reprint || STANDARD_SET_TYPES.has(card.set_type);
 }
 
-async function* jsonl(path) {
-    const input = fs.createReadStream(path).pipe(zlib.createGunzip());
-    const lines = readline.createInterface({ input, crlfDelay: Infinity });
-    for await (const line of lines) if (line.trim()) yield JSON.parse(line);
-}
-
 const tagsByOracle = new Map();
 const tagInfo = {};
 
@@ -56,7 +50,7 @@ function describeTag(tag) {
     };
 }
 
-for await (const tag of jsonl(tagsPath)) {
+for await (const tag of jsonlGz(tagsPath)) {
     tagInfo[tag.slug] = describeTag(tag);
     for (const { oracle_id } of tag.taggings) addTagging(oracle_id, tag.slug);
 }
@@ -73,7 +67,7 @@ Magic(sifter, TaggedCard);
 const candidates = [];
 let total = 0;
 fs.mkdirSync(outDir, { recursive: true });
-for await (const card of jsonl(cardsPath)) {
+for await (const card of jsonlGz(cardsPath)) {
     total++;
     if (isModernPrint(card)) candidates.push(card);
 }
@@ -93,46 +87,11 @@ for (const card of matched) {
         firstPrint.set(card.oracle_id, card);
 }
 
-function faces(card) {
-    return card.card_faces ?? [card];
+function describeTaggedCard(card) {
+    return describeCard(card, tagsByOracle.get(card.oracle_id) ?? []);
 }
 
-function describeFace(face) {
-    return {
-        name: face.name,
-        type_line: face.type_line,
-        mana_cost: face.mana_cost,
-        colors: face.colors,
-        image: face.image_uris?.normal,
-        oracle_text: face.oracle_text ?? ''
-    };
-}
-
-function cardColors(card) {
-    return card.colors ?? [...new Set(faces(card).flatMap(face => face.colors ?? []))];
-}
-
-function describeCard(card) {
-    return {
-        oracle_id: card.oracle_id,
-        name: card.name,
-        released_at: card.released_at,
-        set: card.set,
-        rarity: card.rarity,
-        colors: cardColors(card),
-        color_identity: card.color_identity,
-        mana_cost: faces(card).map(face => face.mana_cost ?? '').join(' // '),
-        type_line: card.type_line,
-        layout: card.layout,
-        keywords: card.keywords,
-        scryfall_uri: card.scryfall_uri,
-        image: card.image_uris?.normal ?? card.card_faces?.[0]?.image_uris?.normal,
-        faces: faces(card).map(describeFace),
-        tags: tagsByOracle.get(card.oracle_id) ?? []
-    };
-}
-
-const out = [...firstPrint.values()].map(describeCard);
+const out = [...firstPrint.values()].map(describeTaggedCard);
 fs.writeFileSync(`${outDir}/corpus.json`, JSON.stringify(out));
 fs.writeFileSync(`${outDir}/tags.json`, JSON.stringify(tagInfo));
 console.log({
