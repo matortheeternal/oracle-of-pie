@@ -1,7 +1,7 @@
 import { PLUS_COUNTERS } from './boardTags.js';
 import { STATIC_GRANT } from './staticGrant.js';
 
-const REMOVAL = [
+export const REMOVAL = [
     'removal-destroy', 'removal-exile', 'removal-bounce', 'removal-sacrifice',
     'removal-toughness', 'burn-creature', 'removal-fight', 'one-sided-fight',
     'removal-tuck'

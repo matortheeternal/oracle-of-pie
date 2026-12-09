@@ -89,6 +89,10 @@ export default class CostList extends Parser {
         return this.items.length === 1 && this.discards;
     }
 
+    get usesLoyalty() {
+        return this.items.some(item => item instanceof LoyaltyCost);
+    }
+
     get loyaltyLoss() {
         return Math.max(0, ...this.items.map(item => item.loyaltyLoss));
     }

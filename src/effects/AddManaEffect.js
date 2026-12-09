@@ -26,6 +26,9 @@ const MANA_TAIL = /^(for each (?:[^,.]|, (?=non))+|instead)/i;
 const PRODUCED_BY = /^that ([^,.]+?) (?:could produce|produced)\b/i;
 const CHOSEN_COLORS = /^among (?<sources>legendary [^,.]+)\b/i;
 const PLAYER_CHOICE = /^they choose\b/i;
+const COUNTED_MANA = new RegExp(`^(${NUMBER_PATTERN}) mana\\b`, 'i');
+const FIRST_SYMBOLS = /^(?:\{[^}]+\})+/;
+const SYMBOL = /\{[^}]+\}/g;
 const OTHER_COLOR = new RegExp(
     `^and (?<amount>${NUMBER_PATTERN}) mana of any other color\\b`, 'i'
 );
@@ -47,6 +50,13 @@ export default class AddManaEffect extends Effect {
 
     get isComplete() {
         return Boolean(this.mana);
+    }
+
+    get amount() {
+        const counted = this.mana?.match(COUNTED_MANA)?.[1];
+        if (counted) return numberValue(counted);
+        const symbols = this.mana?.match(FIRST_SYMBOLS)?.[0] ?? '';
+        return symbols.match(SYMBOL)?.length ?? 0;
     }
 
     get usesOpposingArtifactCount() {

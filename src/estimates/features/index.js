@@ -12,11 +12,14 @@ import conditionFeatures from './conditionFeatures.js';
 import manaFeatures from './manaFeatures.js';
 import costFeatures from './costFeatures.js';
 import rateFeatures from './rateFeatures.js';
+import requirementFeatures from './requirementFeatures.js';
+import valueFeatures from './valueFeatures.js';
 
 export const ESTIMATE_FEATURE_SOURCES = [
     statFeatures, colorFeatures, rarityFeatures, keywordFeatures, keywordActionFeatures,
     kindFeatures, tagFeatures, magnitudeFeatures, bodyValueFeatures, drawbackFeatures,
-    conditionFeatures, manaFeatures, costFeatures, rateFeatures
+    conditionFeatures, manaFeatures, costFeatures, rateFeatures, requirementFeatures,
+    valueFeatures
 ];
 
 export default function estimateFeatures(parsed) {

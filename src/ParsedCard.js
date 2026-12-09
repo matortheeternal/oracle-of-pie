@@ -1,6 +1,8 @@
 import evaluateCard from './evaluators/evaluateCard.js';
 import evidenceOf from './evaluators/evidenceOf.js';
 import CardEstimate from './estimates/CardEstimate.js';
+import CanonFit from './estimates/canon/CanonFit.js';
+import CardValue from './estimates/value/CardValue.js';
 import estimateFeatures from './estimates/features/index.js';
 import { ESTIMATE_MODELS } from './estimates/models/index.js';
 
@@ -53,9 +55,19 @@ export default class ParsedCard {
         return this.cachedEstimateFeatures;
     }
 
+    get cardValue() {
+        this.cachedCardValue ??= new CardValue(this);
+        return this.cachedCardValue;
+    }
+
     get speed() {
         this.cachedSpeed ??= CardEstimate.of(this, ESTIMATE_MODELS.speed);
         return this.cachedSpeed;
+    }
+
+    get canonFit() {
+        this.cachedCanonFit ??= CanonFit.of(this, CardEstimate.rates(this.card));
+        return this.cachedCanonFit;
     }
 
     get winRate() {
