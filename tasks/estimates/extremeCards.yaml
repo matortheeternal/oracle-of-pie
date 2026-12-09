@@ -1,0 +1,167 @@
+- name: Overpowered Artifact
+  manaCost: '{1}'
+  typeLine: Legendary Artifact
+  text: '{T}: Destroy target nonland permanent.'
+  band: top
+- name: Free Insight
+  manaCost: '{0}'
+  typeLine: Sorcery
+  text: Draw three cards.
+  band: top
+- name: Cheap Blast
+  manaCost: '{R}'
+  typeLine: Instant
+  text: ~ deals 5 damage to any target.
+  band: top
+- name: Tiny Colossus
+  manaCost: '{G}'
+  typeLine: Creature — Beast
+  power: '5'
+  toughness: '5'
+  text: Flying, haste
+  band: top
+- name: Shining Paragon
+  manaCost: '{1}{W}'
+  typeLine: Creature — Angel
+  power: '4'
+  toughness: '4'
+  text: Flying, vigilance, lifelink
+  band: top
+- name: One-Sided Reckoning
+  manaCost: '{1}{W}'
+  typeLine: Sorcery
+  text: Destroy all creatures your opponents control.
+  band: top
+- name: Endless Library
+  manaCost: '{2}'
+  typeLine: Artifact
+  text: At the beginning of your upkeep, draw two cards.
+  band: top
+- name: Double Edict Imp
+  manaCost: '{B}'
+  typeLine: Creature — Imp
+  power: '2'
+  toughness: '2'
+  text: When ~ enters, each opponent sacrifices two creatures.
+  band: top
+- name: Bargain Theft
+  manaCost: '{1}{U}'
+  typeLine: Sorcery
+  text: Gain control of target creature.
+  band: top
+- name: Tidal Titan
+  manaCost: '{3}'
+  typeLine: Artifact Creature — Golem
+  power: '6'
+  toughness: '6'
+  text: |-
+    Trample
+    When ~ enters, return target creature an opponent controls to its owner's hand.
+  band: top
+- name: Raging Gunner
+  manaCost: '{R}'
+  typeLine: Creature — Goblin
+  power: '3'
+  toughness: '1'
+  text: |-
+    Haste
+    Whenever ~ attacks, it deals 3 damage to any target.
+  band: top
+- name: Bountiful Sprout
+  manaCost: '{G}'
+  typeLine: Creature — Elf Druid
+  power: '1'
+  toughness: '1'
+  text: '{T}: Add three mana of any one color.'
+  band: top
+- name: Patient Lighthouse Keeper
+  manaCost: '{4}{U}{U}'
+  typeLine: Creature — Human Wizard
+  power: '1'
+  toughness: '1'
+  text: |-
+    Defender
+    When ~ enters, look at the top card of your library, then put it back.
+    At the beginning of your end step, if you control exactly seven Islands and no other lands, scry 1.
+  band: bottom
+- name: Overpriced Trinket
+  manaCost: '{5}'
+  typeLine: Artifact
+  text: '{5}, {T}, Sacrifice ~: You gain 1 life.'
+  band: bottom
+- name: Pointless Shuffle
+  manaCost: '{3}{B}{B}'
+  typeLine: Sorcery
+  text: Each player discards a card, then each player draws a card.
+  band: bottom
+- name: Self-Loathing Brute
+  manaCost: '{4}{R}'
+  typeLine: Creature — Ogre
+  power: '1'
+  toughness: '1'
+  text: |-
+    ~ can't block.
+    At the beginning of your upkeep, ~ deals 1 damage to you.
+    When ~ dies, each player gains 1 life.
+  band: bottom
+- name: Giant Watcher's Grove
+  manaCost: '{2}{G}{G}'
+  typeLine: Enchantment
+  text: Whenever a creature with power 12 or greater you control enters, you gain 1 life.
+  band: bottom
+- name: Rusted Sentinel
+  manaCost: '{6}'
+  typeLine: Artifact Creature — Construct
+  power: '0'
+  toughness: '1'
+  text: |-
+    ~ enters tapped.
+    ~ doesn't untap during your untap step.
+  band: bottom
+- name: Feeble Nudge
+  manaCost: '{3}{W}'
+  typeLine: Instant
+  text: Target creature gets +1/+0 until end of turn.
+  band: bottom
+- name: Wistful Recollection
+  manaCost: '{5}{U}'
+  typeLine: Sorcery
+  text: Look at the top three cards of your library, then put them back in any order. You gain 1 life.
+  band: bottom
+- name: Artifact Overload Bolt
+  manaCost: '{R}'
+  typeLine: Instant
+  text: If you control twenty or more artifacts, ~ deals 6 damage to any target.
+  band: weak
+- name: Unlucky Thirteen
+  manaCost: '{1}{B}'
+  typeLine: Sorcery
+  text: If an opponent has exactly 13 life and you control a Vampire, a Zombie, and a Werewolf, destroy all creatures your opponents control.
+  band: weak
+- name: Titanic Refusal
+  manaCost: '{2}{U}'
+  typeLine: Instant
+  text: Counter target spell with mana value 13 or greater.
+  band: weak
+- name: Desperate Sapling
+  manaCost: '{G}'
+  typeLine: Creature — Plant
+  power: '1'
+  toughness: '1'
+  text: As long as you control ten or more Forests and you have exactly 1 life, ~ gets +20/+20 and has trample.
+  band: weak
+- name: Centennial Vigil
+  manaCost: '{1}{W}'
+  typeLine: Enchantment
+  text: At the beginning of your upkeep, if you have 100 or more life, you win the game.
+  band: weak
+- name: Dragon Wizard Hunt
+  manaCost: '{3}{B}'
+  typeLine: Sorcery
+  text: Destroy target creature with power 13 or greater. If it was a Dragon Wizard, draw three cards.
+  band: weak
+- name: Graveyard Gambit
+  manaCost: '{2}{B}'
+  typeLine: Instant
+  text: Cast this spell only if there are forty or more cards in your graveyard. Return all creature cards from your graveyard to the battlefield.
+  band: weak

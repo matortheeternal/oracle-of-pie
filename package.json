@@ -57,6 +57,7 @@
     "estimate-games": "node tasks/estimates/aggregateGames.js",
     "estimate-cards": "node tasks/estimates/collectEstimateCards.js",
     "estimates": "node tasks/buildEstimateModels.js",
+    "estimate-extremes": "node tasks/checkEstimateExtremes.js",
     "canon-value": "node tasks/buildCanonValueRanges.js",
     "keyword-canon": "node tasks/buildKeywordCanon.js default-cards-*.jsonl.gz",
     "canon-catalog": "node tasks/buildCanonCatalog.js default-cards-*.jsonl.gz",
