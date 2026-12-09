@@ -1,3 +1,5 @@
+import PrintedStats from './PrintedStats.js';
+
 const LAND = /\bLand\b/;
 const CREATURE = /\bCreature\b/;
 const INSTANT_OR_SORCERY = /\b(?:Instant|Sorcery)\b/;
@@ -8,13 +10,14 @@ const TYPE_DASH = ' — ';
 
 export default class CardContext {
     constructor({
-        name = '', typeLine = '', loyalty = null, faceCount = 1, colors = null
+        name = '', typeLine = '', loyalty = null, faceCount = 1, colors = null, ...printed
     } = {}) {
         this.name = name;
         this.typeLine = typeLine;
         this.loyalty = loyalty;
         this.faceCount = faceCount;
         this.colors = colors;
+        this.printed = new PrintedStats(printed);
     }
 
     get isInsert() {
