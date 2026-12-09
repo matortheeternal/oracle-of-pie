@@ -1,4 +1,5 @@
 import Keyword from '../../values/Keyword.js';
+import PayManaEffect from '../../effects/PayManaEffect.js';
 import nodesOf from './nodesOf.js';
 import { totalOf, TOKEN_STATS } from './magnitudeFeatures.js';
 
@@ -23,11 +24,20 @@ function effectivePower(parsed) {
     return hasDoubleStrike(parsed) ? 2 * powerValue : powerValue;
 }
 
+function additionalMana(parsed) {
+    let total = 0;
+    for (const payment of nodesOf(parsed, PayManaEffect))
+        if (payment.isAdditional) total += payment.manaValue;
+    return total;
+}
+
 function statsPerMana(parsed) {
     const body = bodyStats(parsed);
     const { manaValue } = parsed.card.printed;
     if (body === null || manaValue === null) return null;
-    return (body + totalOf(parsed, TOKEN_STATS)) / Math.max(manaValue, 1);
+    const castCost = Math.max(manaValue, 1);
+    const tokens = totalOf(parsed, TOKEN_STATS) / (castCost + additionalMana(parsed));
+    return body / castCost + tokens;
 }
 
 export default function* bodyValueFeatures(parsed) {

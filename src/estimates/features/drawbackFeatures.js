@@ -8,7 +8,7 @@ import CreateTokenEffect from '../../effects/CreateTokenEffect.js';
 import GainLifeEffect from '../../effects/GainLifeEffect.js';
 import KeywordActionEffect from '../../effects/KeywordActionEffect.js';
 import nodesOf from './nodesOf.js';
-import { actsForOpponent } from './effectSide.js';
+import { actsForOpponent, actsForOpponentOnly } from './effectSide.js';
 
 const DISABLING_COUNTERS = new Set(['stun', 'slumber']);
 const ENTERS_TAPPED = /^enters tapped\b/i;
@@ -34,6 +34,10 @@ function opponentActs(effect) {
     return Number(actsForOpponent(effect));
 }
 
+function opponentAloneGains(effect) {
+    return Number(actsForOpponentOnly(effect));
+}
+
 function always() {
     return 1;
 }
@@ -50,7 +54,7 @@ const DETECTORS = [
     detector('drawback:entersDisabled', [EntersWithCountersEffect], entersDisabled),
     detector('drawback:shrinksOwn', [ModifyPTEffect], shrinksOwnCreatures),
     detector('drawback:opponentDecides', OPPONENT_CHOICES, opponentActs),
-    detector('drawback:opponentBenefits', BENEFITS, opponentActs)
+    detector('drawback:opponentBenefits', BENEFITS, opponentAloneGains)
 ];
 
 function strongestOfClass(parsed, NodeClass, detect) {

@@ -72,3 +72,66 @@ test('marks payoffs that depend on your creature types', () => {
     const features = featuresOf({ typeLine: 'Creature — Merfolk', text });
     assert.equal(features.get('condition:ownSubtype'), 1);
 });
+
+test('measures damage at its guaranteed amount', () => {
+    const features = featuresOf({
+        typeLine: 'Instant', manaCost: '{R}',
+        text: 'This spell deals 2 damage to target creature.\n'
+            + 'Delirium — This spell deals 6 damage instead if there are four or more '
+            + 'card types among cards in your graveyard.'
+    });
+    assert.equal(features.get('amount:damage'), Math.log1p(2));
+});
+
+test('counts strict colored pips', () => {
+    const features = featuresOf({ manaCost: '{1}{W}{W}{W/U}' });
+    assert.equal(features.get('cost:coloredPips'), 2);
+    assert.equal(features.get('cost:heaviestColor'), 2);
+});
+
+test('counts pips past two in one color as excess', () => {
+    const features = featuresOf({ manaCost: '{B}{B}{B}{B}{B}{B}' });
+    assert.equal(features.get('cost:heaviestColor'), 2);
+    assert.equal(features.get('cost:excessPips'), 4);
+});
+
+test('rates interaction by how little it costs', () => {
+    const features = featuresOf({
+        typeLine: 'Instant', manaCost: '{1}{B}', text: 'Destroy target creature.'
+    });
+    assert.equal(features.get('rate:interactionPerMana'), 0.5);
+});
+
+test('prices tokens behind an additional cost at the full cost', () => {
+    const features = featuresOf({
+        typeLine: 'Creature — Bird', manaCost: '{2}{U}', power: '1', toughness: '1',
+        text: 'Offspring {3} (You may pay an additional {3} as you cast this spell. '
+            + 'If you do, when this creature enters, create a 1/1 token copy of it.)'
+    });
+    assert.equal(features.get('stat:statsPerMana'), 2 / 3 + 2 / 6);
+});
+
+test('counts a token for the destroyed creature\'s controller as a drawback', () => {
+    const features = featuresOf({
+        typeLine: 'Instant', manaCost: '{U}',
+        text: 'Destroy target creature. That creature\'s controller creates a 3/3 green '
+            + 'Frog Lizard creature token.'
+    });
+    assert.equal(features.has('amount:tokens'), false);
+    assert.equal(features.get('drawback:opponentBenefits'), 1);
+});
+
+test('does not treat symmetric card draw as a drawback', () => {
+    const features = featuresOf({ text: 'Each player draws two cards.' });
+    assert.equal(features.has('drawback:opponentBenefits'), false);
+});
+
+test('keeps only the most specific tag of a family', () => {
+    const features = featuresOf({
+        typeLine: 'Enchantment', manaCost: '{2}{U}',
+        text: 'At the beginning of your upkeep, draw a card.'
+    });
+    assert.equal(features.get('tag:repeatable-pure-draw'), 1);
+    assert.equal(features.has('tag:draw-engine'), false);
+    assert.equal(features.has('tag:draw'), false);
+});

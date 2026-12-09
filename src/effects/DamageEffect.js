@@ -56,6 +56,10 @@ export default class DamageEffect extends Effect {
         return Number.isFinite(value) ? value : null;
     }
 
+    get guaranteedAmount() {
+        return this.replacesAmount ? null : this.fixedAmount;
+    }
+
     get scalesWithCreatureStats() {
         return CREATURE_STAT.test(`${this.amountText} ${this.scalingText}`);
     }
