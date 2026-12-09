@@ -2,6 +2,7 @@ import Oracle from './Oracle.js';
 
 export { default as CardText } from './CardText.js';
 export { default as ParsedCard } from './ParsedCard.js';
+export { default as ParsedCardFaces } from './ParsedCardFaces.js';
 export { DEFAULT_TAG_SPECS } from './tags/index.js';
 export { default as Evaluator } from './evaluators/Evaluator.js';
 export {

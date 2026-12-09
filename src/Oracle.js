@@ -4,6 +4,7 @@ import normalizeCardText from './core/normalizeCardText.js';
 import repairWrappedRules from './core/repairWrappedRules.js';
 import TextLocator from './core/TextLocator.js';
 import ParsedCard from './ParsedCard.js';
+import ParsedCardFaces from './ParsedCardFaces.js';
 import { ABILITY_PARSERS, INNER_ABILITY_PARSERS } from './abilities/index.js';
 import { RESOLVERS } from './resolvers/index.js';
 import { EFFECT_PARSERS } from './effects/index.js';
@@ -96,5 +97,11 @@ export default class Oracle {
         const parsed = this.#parsePreparedText(prepared);
         const locator = new TextLocator(text, name);
         return new ParsedCard(card, parsed, this.tagLibrary, locator);
+    }
+
+    parseCard({ layout = 'normal', faces }) {
+        const faceCount = faces.length;
+        const parsed = faces.map(face => this.parseFace({ faceCount, ...face }));
+        return new ParsedCardFaces(parsed, layout);
     }
 }

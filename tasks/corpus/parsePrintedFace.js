@@ -7,8 +7,8 @@ function printedStats(card, face) {
     };
 }
 
-export default function parsePrintedFace(scribe, card, face) {
-    return scribe.parseFace({
+export function printedFaceInput(card, face) {
+    return {
         name: face.name,
         typeLine: face.type_line ?? card.type_line ?? '',
         ...printedStats(card, face),
@@ -16,5 +16,9 @@ export default function parsePrintedFace(scribe, card, face) {
         loyalty: face.loyalty ?? null,
         faceCount: card.faces.length,
         colors: face.colors ?? null
-    });
+    };
+}
+
+export default function parsePrintedFace(scribe, card, face) {
+    return scribe.parseFace(printedFaceInput(card, face));
 }
