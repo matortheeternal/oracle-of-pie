@@ -5,10 +5,16 @@ import kindFeatures from './kindFeatures.js';
 import tagFeatures from './tagFeatures.js';
 import colorFeatures from './colorFeatures.js';
 import rarityFeatures from './rarityFeatures.js';
+import magnitudeFeatures from './magnitudeFeatures.js';
+import bodyValueFeatures from './bodyValueFeatures.js';
+import drawbackFeatures from './drawbackFeatures.js';
+import conditionFeatures from './conditionFeatures.js';
+import manaFeatures from './manaFeatures.js';
 
 export const ESTIMATE_FEATURE_SOURCES = [
     statFeatures, colorFeatures, rarityFeatures, keywordFeatures, keywordActionFeatures,
-    kindFeatures, tagFeatures
+    kindFeatures, tagFeatures, magnitudeFeatures, bodyValueFeatures, drawbackFeatures,
+    conditionFeatures, manaFeatures
 ];
 
 export default function estimateFeatures(parsed) {
