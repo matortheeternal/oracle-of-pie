@@ -36,6 +36,16 @@ For sources that wrap rules text mid-sentence, create an instance with
 `parseText` and `parseFace` when enabled. Importers can also call
 `prepareText(text)` to apply the option while retaining the original text.
 
+## Power and play-style estimates
+
+`parseFace` and `parseCard` results estimate a card's Limited win rate (`winRate`) and the
+speed of the decks that play it (`speed`), each with the features that moved the estimate.
+The models are small linear models trained on 17lands Premier Draft data for 36 sets.
+`canonFit` separately flags designs that fall outside printed Magic: value per mana beyond
+almost every printed card, or effects whose conditions leave them inactive most of the
+time. See [Estimates](docs/reference.md#estimates) and
+[Canon fit](docs/reference.md#canon-fit).
+
 ## Corpus results
 
 The parser fully recognized **100% of the 17,677 modern cards** in the November
