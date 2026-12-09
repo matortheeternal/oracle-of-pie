@@ -1,5 +1,5 @@
 import Effect from './Effect.js';
-import { NUMBER_PATTERN } from '../values/numberWords.js';
+import { NUMBER_PATTERN, numberValue } from '../values/numberWords.js';
 import {
     scalesAmountWithManaValue, usesCreatureCount
 } from '../values/quantityDependencies.js';
@@ -13,6 +13,7 @@ const LIFE_AMOUNT_ALTERNATIVES = [
 ];
 export const LIFE_AMOUNT = `(?:${LIFE_AMOUNT_ALTERNATIVES.join('|')})`;
 const FRACTIONAL = /^(?:half|a third) (?:of )?(?:their|your) life\b/i;
+const FIXED_LIFE = new RegExp(`^(${NUMBER_PATTERN}) life$`, 'i');
 
 export default class LifeEffect extends Effect {
     get isPlayerAction() {
@@ -29,6 +30,12 @@ export default class LifeEffect extends Effect {
 
     get usesCreatureCount() {
         return usesCreatureCount(this.amountText);
+    }
+
+    get fixedAmount() {
+        const match = this.amountText?.match(FIXED_LIFE);
+        const value = match ? numberValue(match[1]) : null;
+        return Number.isFinite(value) ? value : null;
     }
 
     get changesFractionOfLifeTotal() {

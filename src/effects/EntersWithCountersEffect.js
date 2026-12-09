@@ -1,6 +1,6 @@
 import Effect from './Effect.js';
 import { normalizeCounterKind, isPlusOneKind, lowersToughness } from './counterKinds.js';
-import { NUMBER_PATTERN } from '../values/numberWords.js';
+import { NUMBER_PATTERN, numberValue } from '../values/numberWords.js';
 import KeywordList from '../values/KeywordList.js';
 
 const COUNTERS_ON_IT = 'counters?(?: of that kind)? on (?:it|them|him|her)\\b';
@@ -9,6 +9,7 @@ const ENTERS_WITH = new RegExp(
     'i'
 );
 const DESCRIPTION = new RegExp(`^(.*?\\b${COUNTERS_ON_IT}(?: equal to [^,.]+)?)`, 'i');
+const LEADING_COUNT = new RegExp(`^(${NUMBER_PATTERN})\\b`, 'i');
 const KIND = /([+\-−]\d+\/[+\-−]\d+|first strike|double strike|[a-z]+) counters?\b/gi;
 const TIME_COUNTERS = `${NUMBER_PATTERN} time counters?\\b(?! on )`;
 const FINALITY_COUNTER = 'an? finality counter\\b(?! on )';
@@ -72,6 +73,12 @@ export default class EntersWithCountersEffect extends Effect {
     get kinds() {
         const matches = [...(this.description ?? '').matchAll(KIND)];
         return matches.map(([, kind]) => normalizeCounterKind(kind.toLowerCase()));
+    }
+
+    get counterCount() {
+        const match = this.description?.match(LEADING_COUNT);
+        const value = match ? numberValue(match[1]) : null;
+        return Number.isFinite(value) ? value : null;
     }
 
     get isComplete() {

@@ -8,6 +8,7 @@ import QuotedAbility, { QUOTED_SPAN } from '../values/QuotedAbility.js';
 import DealsDamageEvent from '../triggers/DealsDamageEvent.js';
 import KeywordList from '../values/KeywordList.js';
 import consumeGrantedAbilities from '../values/consumeGrantedAbilities.js';
+import TokenQuantity from '../values/TokenQuantity.js';
 
 const TOKEN_COPY = /^(?: that's a copy of | cop(?:y|ies) of )/i;
 const COPY_IT = /^it$/i;
@@ -158,6 +159,11 @@ export default class CreateTokenEffect extends Effect {
 
     get createsLand() {
         return LAND_TOKEN.test(this.description ?? '');
+    }
+
+    get quantity() {
+        this.cachedQuantity ??= new TokenQuantity(this.description);
+        return this.cachedQuantity;
     }
 
     get tokenDefinitions() {
