@@ -22,6 +22,6 @@ export default class WinRateMetric extends EstimateMetric {
     }
 
     usesFeature(feature) {
-        return !feature.startsWith(COLOR_FEATURE);
+        return super.usesFeature(feature) && !feature.startsWith(COLOR_FEATURE);
     }
 }

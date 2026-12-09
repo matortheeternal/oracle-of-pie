@@ -2,6 +2,7 @@ import { NotImplementedError } from '../../../src/core/customErrors.js';
 
 const MIN_DECK_GAMES = 1500;
 const HALVES = [0, 1];
+const CANON_VALUE_FEATURE = 'value:';
 
 function mean(values) {
     return values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -28,8 +29,12 @@ export default class EstimateMetric {
         throw new NotImplementedError('measure');
     }
 
-    usesFeature() {
-        return true;
+    usesFeature(feature) {
+        return !feature.startsWith(CANON_VALUE_FEATURE);
+    }
+
+    get trainer() {
+        return 'linear';
     }
 
     isEligible(card) {

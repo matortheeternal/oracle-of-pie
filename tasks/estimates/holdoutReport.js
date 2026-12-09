@@ -1,5 +1,4 @@
-import CardEstimate from '../../src/estimates/CardEstimate.js';
-import EstimateTrainer from './EstimateTrainer.js';
+import estimateModelFor from '../../src/estimates/predictors/index.js';
 import { colorScores } from './colorScores.js';
 import { correlate, correlateWithinColor, summary } from './rankScores.js';
 
@@ -11,19 +10,17 @@ function targetOf(example) {
     return example.target;
 }
 
-function predictor(model) {
-    return example => new CardEstimate(example.features, model).value;
-}
-
 function inSet(examples, set) {
     return examples.filter(example => example.set === set);
 }
 
-function heldOutSet(set, examples, bodilessExamples, metric) {
-    const training = examples.filter(example => example.set !== set);
-    const usesFeature = feature => metric.usesFeature(feature);
-    const predict = predictor(new EstimateTrainer(training, { usesFeature }).train());
-    const trainedNames = new Set(training.map(example => example.name));
+function heldOutSet(set, trainingSet, bodilessExamples, trainer) {
+    const { examples } = trainingSet;
+    const model = estimateModelFor(trainer.train(trainingSet.fold(set)));
+    const predict = example => model.valueOf(example.features);
+    const trainedNames = new Set();
+    for (const example of examples)
+        if (example.set !== set) trainedNames.add(example.name);
     const held = inSet(examples, set);
     const novel = held.filter(example => !trainedNames.has(example.name));
     return {
@@ -37,8 +34,8 @@ function heldOutSet(set, examples, bodilessExamples, metric) {
     };
 }
 
-export default function holdoutReport(examples, bodilessExamples, metric) {
-    const setNames = [...new Set(examples.map(example => example.set))].sort();
-    const sets = setNames.map(set => heldOutSet(set, examples, bodilessExamples, metric));
+export default function holdoutReport(trainingSet, bodilessExamples, trainer) {
+    const sets = trainingSet.setNames.map(set =>
+        heldOutSet(set, trainingSet, bodilessExamples, trainer));
     return { sets, mean: summary(sets, HOLDOUT_SCORES) };
 }

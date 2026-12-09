@@ -3,12 +3,16 @@ import { writeReadableJson } from './shared/files.js';
 import { PATHS } from './shared/paths.js';
 import { formatRow } from './shared/table.js';
 import EstimateDataset from './estimates/EstimateDataset.js';
-import EstimateTrainer from './estimates/EstimateTrainer.js';
+import EstimateDistribution from './estimates/EstimateDistribution.js';
 import holdoutReport, { HOLDOUT_SCORES } from './estimates/holdoutReport.js';
 import reliabilityReport, { RELIABILITY_SCORES } from './estimates/reliabilityReport.js';
 import { ESTIMATE_METRICS, metricFor } from './estimates/metrics/index.js';
+import TrainingSet from './estimates/training/TrainingSet.js';
+import { trainerFor } from './estimates/training/index.js';
+import estimateModelFor from '../src/estimates/predictors/index.js';
 
 const WIDTHS = [-6, 6, 8, 8, 8, 8, 8, 8];
+const OPTION = /^--(\w+)(?:=(.*))?$/;
 
 function fixed(value) {
     return value.toFixed(3);
@@ -25,28 +29,62 @@ function printTable(report, keys) {
     printRow('mean', '', keys.map(key => report.mean[key]));
 }
 
-function buildModel(metric) {
-    const dataset = EstimateDataset.load(PATHS, metric);
-    const examples = dataset.examples();
-    const bodiless = dataset.examples({ withBody: false });
-    const holdout = holdoutReport(examples, bodiless, metric);
-    const reliability = reliabilityReport(examples);
-    const usesFeature = feature => metric.usesFeature(feature);
-    const model = new EstimateTrainer(examples, { usesFeature }).train();
-    const missing = dataset.missing.length;
-    const count = examples.length;
-    console.log(`\n== ${metric.key}: ${count} cards; ${missing} without card data`);
+function seconds(start) {
+    return `${((Date.now() - start) / 1000).toFixed(1)}s`;
+}
+
+function evaluate(dataset, metric, trainingSet, trainer) {
+    const bodiless = dataset.examples(metric, { withBody: false });
+    const holdout = holdoutReport(trainingSet, bodiless, trainer);
+    const reliability = reliabilityReport(trainingSet.examples);
     console.log('held-out rank correlation');
     printTable(holdout, HOLDOUT_SCORES);
     console.log('split-half label reliability and the ceilings it implies');
     printTable(reliability, RELIABILITY_SCORES);
-    const report = { holdout, reliability, missing: dataset.missing };
-    const { estimates, estimateModels } = PATHS;
-    writeReadableJson(path.join(estimates, `${metric.key}-report.json`), report);
-    writeReadableJson(path.join(estimateModels, `${metric.key}.json`), model);
+    const report = { trainer: trainer.constructor.key, holdout, reliability };
+    report.missing = dataset.missingFor(metric);
+    writeReadableJson(path.join(PATHS.estimates, `${metric.key}-report.json`), report);
 }
 
-const keys = process.argv.slice(2);
+function writeDistribution(metric, model, examples) {
+    const values = examples.map(example => model.valueOf(example.features));
+    const file = path.join(PATHS.estimates, `${metric.key}-distribution.json`);
+    writeReadableJson(file, EstimateDistribution.of(values));
+}
+
+function buildModel(dataset, metric, options) {
+    const start = Date.now();
+    const examples = dataset.examples(metric);
+    const usesFeature = feature => metric.usesFeature(feature);
+    const trainingSet = new TrainingSet(examples, { usesFeature });
+    const trainer = trainerFor(options.trainer ?? metric.trainer);
+    const { key } = trainer.constructor;
+    const { width } = trainingSet.matrix;
+    const { length } = examples;
+    console.log(`\n== ${metric.key}: ${length} cards, ${width} features, ${key}`);
+    if (!options.quick) evaluate(dataset, metric, trainingSet, trainer);
+    const model = trainer.train(trainingSet.fold());
+    writeReadableJson(path.join(PATHS.estimateModels, `${metric.key}.json`), model);
+    writeDistribution(metric, estimateModelFor(model), examples);
+    console.log(`built in ${seconds(start)}`);
+}
+
+function parseArguments(args) {
+    const options = {};
+    const keys = [];
+    for (const arg of args) {
+        const match = OPTION.exec(arg);
+        if (!match) {
+            keys.push(arg);
+            continue;
+        }
+        options[match[1]] = match[2] ?? true;
+    }
+    return { options, keys };
+}
+
+const { options, keys } = parseArguments(process.argv.slice(2));
 const allMetrics = () => ESTIMATE_METRICS.map(Metric => new Metric());
 const metrics = keys.length ? keys.map(metricFor) : allMetrics();
-for (const metric of metrics) buildModel(metric);
+const dataset = EstimateDataset.load(PATHS);
+for (const metric of metrics) buildModel(dataset, metric, options);
