@@ -1,4 +1,4 @@
-import KEYWORD_CANON from './pie/keywordCanon.json' with { type: 'json' };
+import KEYWORD_CANON from './pie/keywordCanon.js';
 
 const PRINTED_KEYWORDS = [
     'Flying', 'First strike', 'Double strike', 'Deathtouch', 'Defender', 'Haste',

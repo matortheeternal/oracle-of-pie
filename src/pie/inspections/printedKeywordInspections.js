@@ -1,6 +1,6 @@
 import keywordInspection from './keywordInspection.js';
 import ColorTiers from '../ColorTiers.js';
-import KEYWORD_CANON from '../keywordCanon.json' with { type: 'json' };
+import KEYWORD_CANON from '../keywordCanon.js';
 import { CANON_KEYWORDS } from './keywords.js';
 
 const RETURNING = 'Returning';

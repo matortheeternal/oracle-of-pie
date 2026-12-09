@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import readline from 'node:readline';
 import { PATHS } from './shared/paths.js';
-import { writeReadableJson } from './shared/files.js';
+import { writeJson } from './shared/files.js';
 import KeywordCanonBuilder from './keywordCanon/KeywordCanonBuilder.js';
 import canonCard from './keywordCanon/canonCard.js';
 
@@ -39,5 +39,5 @@ const builder = new KeywordCanonBuilder();
 for (const card of firstPrints.values()) builder.addCard(canonCard(card));
 
 const table = builder.build();
-writeReadableJson(PATHS.keywordCanon, table);
+writeJson(PATHS.keywordCanon, table);
 console.log(`${firstPrints.size} cards, ${Object.keys(table).length} keyword abilities`);

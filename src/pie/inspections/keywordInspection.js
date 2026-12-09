@@ -1,5 +1,5 @@
 import KeywordFamilyEvaluator from '../../evaluators/KeywordFamilyEvaluator.js';
-import KEYWORD_CANON from '../keywordCanon.json' with { type: 'json' };
+import KEYWORD_CANON from '../keywordCanon.js';
 
 const KEYWORDS_GROUP = 'Keywords';
 

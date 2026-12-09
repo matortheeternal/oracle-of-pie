@@ -1,4 +1,5 @@
 import { COLORS, ColorProfile, canonTiers } from '../../src/index.js';
+import { encodeKeywordCanonEntry } from '../../src/pie/keywordCanon.js';
 import { textLines, abilityTextIn } from './keywordLines.js';
 import { mostCommon, tally } from './tally.js';
 import { keywordColors } from './keywordColors.js';
@@ -78,7 +79,12 @@ export default class KeywordCanonBuilder {
             typeLine: mostCommon(usage.types),
             text: exampleText(usage.texts)
         };
-        return { canonCards: profile.support(), sets: usage.sets.size, tiers, example };
+        return encodeKeywordCanonEntry({
+            canonCards: profile.support(),
+            sets: usage.sets.size,
+            tiers,
+            example
+        });
     }
 
     build() {
