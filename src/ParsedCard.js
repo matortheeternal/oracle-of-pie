@@ -1,5 +1,8 @@
 import evaluateCard from './evaluators/evaluateCard.js';
 import evidenceOf from './evaluators/evidenceOf.js';
+import CardEstimate from './estimates/CardEstimate.js';
+import estimateFeatures from './estimates/features/index.js';
+import { ESTIMATE_MODELS } from './estimates/models/index.js';
 
 function evidenceEntry([tag, { node, context }]) {
     return [tag, evidenceOf(node, context)];
@@ -43,6 +46,21 @@ export default class ParsedCard {
     get tags() {
         this.cachedTags ??= new Map([...this.tagMatches].map(evidenceEntry));
         return this.cachedTags;
+    }
+
+    get estimateFeatures() {
+        this.cachedEstimateFeatures ??= estimateFeatures(this);
+        return this.cachedEstimateFeatures;
+    }
+
+    get speed() {
+        this.cachedSpeed ??= CardEstimate.of(this, ESTIMATE_MODELS.speed);
+        return this.cachedSpeed;
+    }
+
+    get winRate() {
+        this.cachedWinRate ??= CardEstimate.of(this, ESTIMATE_MODELS.winRate);
+        return this.cachedWinRate;
     }
 
     get unrecognized() {

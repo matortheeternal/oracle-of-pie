@@ -28,7 +28,12 @@ export const PATHS = {
     customKeywords: path.join(DATA, 'custom-keywords.json'),
     projects: path.join(REVIEWS, 'projects.json'),
     knownDisagreements: path.join(REVIEWS, 'known-disagreements.json'),
-    pieVerdictBaseline: path.join(REVIEWS, 'pie-verdict-baseline.json')
+    pieVerdictBaseline: path.join(REVIEWS, 'pie-verdict-baseline.json'),
+    estimateGames: path.join(DATA, 'estimates', 'games'),
+    estimateCards: path.join(DATA, 'estimates', 'cards.json'),
+    estimateRarities: path.join(DATA, 'estimates', 'rarities.json'),
+    estimates: path.join(DATA, 'estimates'),
+    estimateModels: path.join(ROOT, 'src', 'estimates', 'models')
 };
 
 export function queuePath(name) {
