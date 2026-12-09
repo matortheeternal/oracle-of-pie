@@ -2,7 +2,7 @@ import EstimateMetric from './EstimateMetric.js';
 
 const MIN_GAMES_IN_HAND = 500;
 const PERCENT = 100;
-const COLOR_FEATURE = 'color:';
+const EXCLUDED_FEATURES = /^(color|rarity):/;
 
 export default class WinRateMetric extends EstimateMetric {
     static get key() {
@@ -22,6 +22,6 @@ export default class WinRateMetric extends EstimateMetric {
     }
 
     usesFeature(feature) {
-        return super.usesFeature(feature) && !feature.startsWith(COLOR_FEATURE);
+        return super.usesFeature(feature) && !EXCLUDED_FEATURES.test(feature);
     }
 }

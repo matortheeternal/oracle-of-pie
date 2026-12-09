@@ -181,12 +181,12 @@ orders cards exactly as observed, 0 is unrelated.
   correlate at 0.67 with themselves, so text alone cannot explain much more than about 0.8.
   Use it as one input to archetype rules rather than as a classifier.
 - `ParsedCard.winRate` estimates power level: the card's games-in-hand win rate minus the
-  set average, in percentage points; nine in ten corpus cards fall between -3.2 and +4.1.
-  It does not use color, so it judges the design rather than the color's usual strength.
-  It scores 0.53 per card. Averaged over each color's mono-colored cards, it ranks a
-  held-out set's colors at 0.38 and names the weakest color 42% of the time, against 20%
-  by chance. It compresses differences, so compare colors by rank rather than by the size
-  of the gap.
+  set average, in percentage points; nine in ten corpus cards fall between -3.2 and +3.7.
+  It does not use color or rarity, so it judges the design rather than the color's usual
+  strength or rarity slot. It scores 0.49 per card. Averaged over each color's
+  mono-colored cards, it ranks a held-out set's colors at 0.34 and names the weakest color
+  36% of the time, against 20% by chance. It compresses differences, so compare colors by
+  rank rather than by the size of the gap.
 
 ### Canon fit
 

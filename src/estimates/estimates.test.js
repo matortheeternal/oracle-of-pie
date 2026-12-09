@@ -90,6 +90,14 @@ test('estimates win rate alongside speed', () => {
     assert.equal(typeof parsed.speed.value, 'number');
 });
 
+test('ignores rarity when estimating win rate', () => {
+    const face = { typeLine: 'Sorcery', manaCost: '{2}{B}', text: 'Draw two cards.' };
+    const common = oracle.parseFace({ ...face, rarity: 'Common' }).winRate;
+    const mythic = oracle.parseFace({ ...face, rarity: 'Mythic' }).winRate;
+    assert.equal(common.value, mythic.value);
+    assert.ok(!mythic.factors.some(factor => factor.feature.startsWith('rarity:')));
+});
+
 test('does not rate noncreature lands', () => {
     const speed = speedOf({ typeLine: 'Land', text: '{T}: Add {G}.' });
     assert.equal(speed.value, null);
