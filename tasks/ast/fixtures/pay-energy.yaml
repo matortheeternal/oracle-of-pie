@@ -14,8 +14,7 @@ expect:
             - kind: EffectSentence
               children:
                 - kind: PlayerCountersEffect
-                - kind: PayManaEffect
+                - kind: PayEnergyEffect
                   raw: pay any amount of {E}
                   isVariableAmount: true
-                  paysEnergy: true
             - kind: EffectSentence

@@ -30,6 +30,17 @@ function combatCounterpart(events = []) {
     return null;
 }
 
+function isOwnSubject(reference, phrase) {
+    if (!reference.objectType || !reference.owner) return false;
+    return reference.owner.subject === phrase;
+}
+
+function cannotRefer(reference, phrase) {
+    const candidate = phrase.resolved;
+    if (candidate.isCreatedToken || candidate === reference) return true;
+    return isOwnSubject(reference, phrase) || !reference.accepts(candidate, phrase);
+}
+
 function putsCountersOnNewToken(reference, token) {
     return reference.owner instanceof PutCountersEffect
         && token.acceptsReference(reference.reference);
@@ -120,9 +131,8 @@ export default class ReferenceScope {
     existingAntecedentFor(reference) {
         for (let i = this.candidates.length - 1; i >= 0; i--) {
             const phrase = this.candidates[i];
+            if (cannotRefer(reference, phrase)) continue;
             const candidate = phrase.resolved;
-            if (candidate.isCreatedToken || candidate === reference) continue;
-            if (!reference.accepts(candidate, phrase)) continue;
             if (candidate.refersToSelf && this.counterpart
                 && reference.reference === 'that creature')
                 return this.counterpart.resolved;

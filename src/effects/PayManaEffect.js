@@ -49,8 +49,4 @@ export default class PayManaEffect extends Effect {
         const symbols = this.cost?.symbols ?? [];
         return symbols.reduce((sum, symbol) => sum + symbol.cmcValue, 0);
     }
-
-    get paysEnergy() {
-        return (this.cost?.symbols ?? []).some(symbol => symbol.type === 'energy');
-    }
 }

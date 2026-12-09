@@ -62,6 +62,7 @@ import EntersTappedEffect from './EntersTappedEffect.js';
 import EntersUntappedEffect from './EntersUntappedEffect.js';
 import TurnFaceEffect from './TurnFaceEffect.js';
 import PayManaEffect from './PayManaEffect.js';
+import PayEnergyEffect from './PayEnergyEffect.js';
 import PayLifeEffect from './PayLifeEffect.js';
 import PlayerCountersEffect from './PlayerCountersEffect.js';
 import RevealHandEffect from './RevealHandEffect.js';
@@ -187,7 +188,8 @@ export const MODELED_EFFECT_PARSERS = [
     ChooseObjectsEffect, EntersAsCopyEffect, EntersTappedEffect,
     EntersUntappedEffect, TurnFaceEffect,
     EntersUnderOpponentControlEffect,
-    PayManaEffect, PayLifeEffect, PlayerCountersEffect, RevealHandEffect, AttachEffect,
+    PayEnergyEffect, PayManaEffect, PayLifeEffect, PlayerCountersEffect, RevealHandEffect,
+    AttachEffect,
     ExtraLandEffect, PlayCardsEffect, CopyEffect, RollDieEffect, CoinFlipEffect,
     CounterRestrictionEffect, TargetingPermissionEffect, CityBlessingEffect,
     GameResultEffect, AdditionalTriggerEffect, CombatRequirementEffect,
@@ -239,7 +241,7 @@ export {
     ChooseModesEffect, ChooseValueEffect, ChooseCounterEffect, GiveMatchingCounterEffect,
     ChooseObjectsEffect, EntersTappedEffect,
     EntersUntappedEffect, TurnFaceEffect,
-    PayManaEffect, PayLifeEffect, PlayerCountersEffect, RevealHandEffect,
+    PayEnergyEffect, PayManaEffect, PayLifeEffect, PlayerCountersEffect, RevealHandEffect,
     DigUntilEffect, AttachEffect,
     ExtraLandEffect, PlayCardsEffect, CopyEffect, RollDieEffect, CoinFlipEffect,
     GameResultEffect, AdditionalTriggerEffect, CombatRequirementEffect,

@@ -3,7 +3,9 @@ import { CREATURE_TARGETING_GROUPS } from './scopes.js';
 
 const FLYING = { requiresKeyword: 'flying' };
 const COMBATANTS = {
-    phrases: { any: [{ hasQualifier: 'attacking' }, { hasQualifier: 'blocking' }] }
+    phrases: {
+        resolved: { any: [{ hasQualifier: 'attacking' }, { hasQualifier: 'blocking' }] }
+    }
 };
 
 export const FLYING_CREATURES = new PieCondition({
@@ -23,7 +25,7 @@ export const COMBATANT_CREATURES = new PieCondition({
 export const TAPPED_CREATURES = new PieCondition({
     id: 'tapped',
     title: 'Tapped creatures',
-    match: { phrases: { hasQualifier: 'tapped' } },
+    match: { phrases: { resolved: { hasQualifier: 'tapped' } } },
     groups: CREATURE_TARGETING_GROUPS
 });
 
