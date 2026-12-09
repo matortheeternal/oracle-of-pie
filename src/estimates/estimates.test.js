@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Oracle } from '../index.js';
 import CardEstimate from './CardEstimate.js';
+import estimateModelFor from './predictors/index.js';
 
 const oracle = new Oracle();
 
@@ -9,13 +10,14 @@ function speedOf(face) {
     return oracle.parseFace(face).speed;
 }
 
-const TEST_MODEL = {
+const TEST_MODEL = estimateModelFor({
+    type: 'linear',
     intercept: 1,
     weights: {
         'tag:example': { weight: 2, mean: 0.5 },
         'stat:power': { weight: 1, mean: 2 }
     }
-};
+});
 
 test('reads mana value and printed stats from face input', () => {
     const { printed } = oracle.parseFace({

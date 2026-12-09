@@ -1,8 +1,5 @@
 import EstimateFactor from './EstimateFactor.js';
-
-function featureValue(features, feature) {
-    return features.has(feature) ? features.get(feature) : 0;
-}
+import featureValue from './predictors/featureValue.js';
 
 export default class CardEstimate {
     static rates(card) {
@@ -20,20 +17,28 @@ export default class CardEstimate {
         this.isRated = isRated;
     }
 
-    factorFor([feature, weights]) {
-        return new EstimateFactor(feature, featureValue(this.features, feature), weights);
+    get allFactors() {
+        this.cachedFactors ??= this.factorsFrom(this.contributions);
+        return this.cachedFactors;
     }
 
-    get allFactors() {
-        const entries = Object.entries(this.model.weights);
-        this.cachedFactors ??= entries.map(entry => this.factorFor(entry));
-        return this.cachedFactors;
+    get contributions() {
+        return this.model.contributionsOf(this.features);
+    }
+
+    factorsFrom(contributions) {
+        const factors = [];
+        for (const [feature, contribution] of contributions) {
+            const value = featureValue(this.features, feature);
+            factors.push(new EstimateFactor(feature, value, contribution));
+        }
+        return factors;
     }
 
     get value() {
         if (!this.isRated) return null;
-        const contributions = this.allFactors.map(factor => factor.contribution);
-        return contributions.reduce((sum, value) => sum + value, this.model.intercept);
+        this.cachedValue ??= this.model.valueOf(this.features);
+        return this.cachedValue;
     }
 
     get factors() {

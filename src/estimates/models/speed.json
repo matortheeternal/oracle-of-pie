@@ -1,4 +1,5 @@
 {
+    "type": "linear",
     "intercept": 0.000612476,
     "weights": {
         "amount:cardsDrawn": {

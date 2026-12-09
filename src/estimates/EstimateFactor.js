@@ -1,8 +1,8 @@
 export default class EstimateFactor {
-    constructor(feature, value, { weight, mean }) {
+    constructor(feature, value, contribution) {
         this.feature = feature;
         this.value = value;
-        this.contribution = value === null ? 0 : weight * (value - mean);
+        this.contribution = contribution;
     }
 
     get isPresent() {
