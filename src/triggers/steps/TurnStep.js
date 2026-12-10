@@ -20,11 +20,14 @@ export default class TurnStep extends Parser {
     constructor(scribe, match, str) {
         super(scribe, match, str);
         this.step = match.groups.step.toLowerCase();
-        const owner = match.groups.scopedOwner ?? match.groups.owner ?? UNSPECIFIED_OWNER;
-        const turnOwner = owner.toLowerCase();
+        const turnOwner = TurnStep.owner(match.groups).toLowerCase();
         this.turnOwner = turnOwner === UNSPECIFIED_OWNER ? null : turnOwner;
         this.timing = match.groups.timing?.toLowerCase() ?? null;
         this.allPhases = Boolean(match.groups.allPhases);
+    }
+
+    static owner({ scopedOwner, scopedTurnOwner, owner }) {
+        return scopedOwner ?? scopedTurnOwner ?? owner ?? UNSPECIFIED_OWNER;
     }
 
     get isUpkeep() {

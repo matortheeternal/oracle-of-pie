@@ -7,7 +7,7 @@ const STEP = '(?<step>upkeep|draw step|end step|combat)(?: phase)?';
 const OWNED_STEP = new RegExp(
     `^(?<owner>${POSSESSIVE_OWNER}|${OTHER_OWNER}) ${TIMING}${STEP}\\b`
         + '(?: of (?<scopedOwner>enchanted creature\'s controller)'
-        + '| on (?<scopedOwner>your|each (?:player|opponent)\'s) turn)?',
+        + '| on (?<scopedTurnOwner>your|each (?:player|opponent)\'s) turn)?',
     'i'
 );
 
