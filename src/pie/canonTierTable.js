@@ -110,6 +110,9 @@ export const CANON_TIERS = {
     'drain-life': {
         W: 'none', U: 'none', B: 'primary', R: 'none', G: 'none'
     },
+    'remove-abilities': {
+        W: 'secondary', U: 'primary', B: 'tertiary', R: 'tertiary', G: 'secondary'
+    },
     'cost-increaser': {
         W: 'primary', U: 'none', B: 'none', R: 'none', G: 'none'
     },

@@ -56,6 +56,18 @@ export const SUPPORT_INSPECTIONS = [
         },
         match: { kind: 'GainLifeEffect', subjectIsYou: true, context: LIFE_LOSS_SENTENCE }
     },
+    {
+        id: 'remove-abilities',
+        title: 'Removes abilities',
+        cards: 'cards that remove abilities from permanents',
+        group: 'Control',
+        scryfall: 'otag:humility',
+        example: {
+            typeLine: 'Instant',
+            text: 'Target creature loses all abilities until end of turn.'
+        },
+        match: { kind: 'LoseAbilitiesEffect', not: YOUR_OWN_PERMANENTS }
+    },
     tagInspection({
         id: 'cost-increaser',
         title: 'Taxes spells',
