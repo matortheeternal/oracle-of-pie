@@ -1,11 +1,12 @@
-const SYMBOL = /\{([^}]+)\}/g;
-const COLOR = /[WUBRG]/g;
+import { COLORS } from './ColorProfile.js';
 
-function symbolChoices(manaCost) {
+const SYMBOL = /\{([^}]+)\}/g;
+
+function symbolChoices(manaCost, known) {
     const choices = [];
     for (const [, symbol] of manaCost.matchAll(SYMBOL)) {
-        const colors = symbol.match(COLOR);
-        if (colors) choices.push(colors);
+        const colors = symbol.split('/').filter(part => known.has(part));
+        if (colors.length) choices.push(colors);
     }
     return choices;
 }
@@ -14,8 +15,9 @@ function extend(payments, colors) {
     return payments.flatMap(payment => colors.map(color => [...payment, color]));
 }
 
-export default function hybridPayments(manaCost) {
-    const payments = symbolChoices(manaCost).reduce(extend, [[]]);
+export default function hybridPayments(manaCost, knownColors = COLORS) {
+    const known = new Set(knownColors);
+    const payments = symbolChoices(manaCost, known).reduce(extend, [[]]);
     const keys = new Set();
     const unique = [];
     for (const payment of payments) {

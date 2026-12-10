@@ -24,6 +24,7 @@ function floorsOf(spec, citation) {
 
 function overriddenTiers(tiers, overrides = {}) {
     const named = Object.entries(overrides)
+        .filter(([, name]) => Object.hasOwn(TIERS_BY_NAME, name))
         .map(([color, name]) => [color, TIERS_BY_NAME[name]]);
     return tiers.withOverrides(Object.fromEntries(named), PROJECT);
 }

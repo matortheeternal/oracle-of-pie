@@ -11,6 +11,7 @@ export default class MonocolorPolicy extends ColorPolicy {
 
     static judge(cardColors, tiers) {
         const offending = tiers.flaggedColors(cardColors.colors);
-        return this.verdict(offending, tiers.worstOf(cardColors.colors));
+        if (!offending.length) return null;
+        return this.verdict(offending, tiers.worstOf(offending));
     }
 }
