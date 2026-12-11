@@ -92,3 +92,57 @@ test('does not fold objects or repetitions into multi-word action names', () => 
     const names = harvest.definitions.map(action => action.name);
     assert.equal(names.some(name => name.includes(' ')), false);
 });
+
+test('harvests inline actions after cost commas, pronouns, and To-reminders', () => {
+    const harvest = new InlineActionHarvest(new Oracle());
+    const reminder = 'To entertain, a player sacrifices a nonland permanent, '
+        + 'discards a card, or exiles four cards from their graveyard.';
+    harvest.addLine(
+        `As an additional cost to cast this spell, entertain. (${reminder})`, 'One'
+    );
+    harvest.addLine(
+        `When this creature enters, it deals 3 damage unless they entertain. `
+        + `(${reminder})`, 'Two'
+    );
+    harvest.addLine(
+        `Whenever a player entertains, create a 2/1 red Devil creature token. `
+        + `(${reminder})`, 'Three'
+    );
+    const [entertain] = harvest.definitions;
+    assert.equal(entertain.name, 'Entertain');
+    assert.equal(entertain.cards, 3);
+    assert.equal(entertain.reminder, reminder);
+});
+
+test('harvests typed numbered actions with {type} and {number} placeholders', () => {
+    const harvest = new InlineActionHarvest(new Oracle());
+    harvest.addLine(
+        'When this creature enters, hybridize Bird 1. Then put a flying counter on '
+        + 'the hybridized creature. (You may put a +1/+1 counter on a creature. '
+        + 'It\'s also a Bird. If you don\'t, create a 0/0 green and blue Bird Mutant '
+        + 'creature token with those counters on it.)', 'One'
+    );
+    harvest.addLine(
+        '{5}: Hybridize Ox 2. (You may put two +1/+1 counters on a creature. '
+        + 'It\'s also an Ox. If you don\'t, create a 0/0 green and blue Ox Mutant '
+        + 'creature token with those counters on it.)', 'Two'
+    );
+    const [hybridize] = harvest.definitions;
+    assert.equal(hybridize.name, 'Hybridize');
+    assert.equal(hybridize.cards, 2);
+    assert.ok(hybridize.reminders.some(text => text.includes('{number} +1/+1 counters')));
+    assert.ok(hybridize.reminders.some(text => text.includes('a +1/+1 counter')));
+    assert.ok(hybridize.reminders.every(text => text.includes('a {type}.')));
+});
+
+test('harvests triggered event actions with declarative reminders', () => {
+    const harvest = new InlineActionHarvest(new Oracle());
+    const surge3 = 'You spellsurge 3 as you spend your third total mana to cast '
+        + 'instant and sorcery spells during a turn.';
+    harvest.addLine(`Whenever you spellsurge 3, draw a card. (${surge3})`, 'One');
+    harvest.addLine(`Whenever you spellsurge 3, scry 1. (${surge3})`, 'Two');
+    const [spellsurge] = harvest.definitions;
+    assert.equal(spellsurge.name, 'Spellsurge 3');
+    assert.equal(spellsurge.reminder, surge3);
+    assert.equal(spellsurge.cards, 2);
+});
