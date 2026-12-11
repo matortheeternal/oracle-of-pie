@@ -61,3 +61,22 @@ test('leaves canon keyword actions to the parser', () => {
     ];
     assert.deepEqual(inferMechanics(cards).actions, []);
 });
+
+test('ignores canon exhaust abilities and collapses combined reminder variants', () => {
+    const cards = [
+        { name: 'A', faces: [{
+            rulesText: 'Exhaust — {2}{U}: Draw a card. '
+                + '(Activate each exhaust ability only once.)'
+        }] },
+        { name: 'B', faces: [{
+            rulesText: 'Exhaust — {3}{G}: Draw two cards. '
+                + '(Extra text. Activate each exhaust ability only once.)'
+        }] },
+        { name: 'C', faces: [{ rulesText: 'Glimmer (Draw a card.)' }] },
+        { name: 'D', faces: [{ rulesText: 'Glimmer (Other reminder. Draw a card.)' }] }
+    ];
+    const { keywords } = inferMechanics(cards);
+    assert.deepEqual(keywords.map(k => k.name), ['Glimmer']);
+    assert.equal(keywords[0].reminder, 'Draw a card.');
+    assert.equal(keywords[0].reminders, undefined);
+});

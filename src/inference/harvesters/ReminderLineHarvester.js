@@ -12,7 +12,9 @@ const LEADING_SEPARATOR = /^(?:\s*—\s*| )/;
 
 export default class ReminderLineHarvester {
     static match(line) {
-        return line.match(REMINDER_LINE);
+        const match = line.match(REMINDER_LINE);
+        if (!match || match[2]?.includes(':')) return null;
+        return match;
     }
 
     constructor(match) {

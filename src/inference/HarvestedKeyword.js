@@ -49,8 +49,25 @@ function mergeSelfVariants(occurrences) {
     });
 }
 
+function standaloneReminder(reminder, shorter) {
+    return shorter.find(candidate =>
+        candidate.length < reminder.length
+        && (reminder.endsWith(` ${candidate}`) || reminder.startsWith(`${candidate} `))
+    ) ?? reminder;
+}
+
+function collapseCombinedReminders(occurrences) {
+    const unique = [...new Set(occurrences.map(entry => entry.reminder))]
+        .sort((a, b) => a.length - b.length);
+    if (unique.length < 2) return occurrences;
+    return occurrences.map(entry => ({
+        ...entry,
+        reminder: standaloneReminder(entry.reminder, unique)
+    }));
+}
+
 function mergeOccurrences(occurrences) {
-    const withSelf = mergeSelfVariants(occurrences);
+    const withSelf = collapseCombinedReminders(mergeSelfVariants(occurrences));
     const byReminder = new Map();
     for (const entry of withSelf) {
         const list = byReminder.get(entry.reminder) ?? [];

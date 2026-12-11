@@ -308,4 +308,8 @@ test('provides canon reminder templates via canonRemindersFor', () => {
         canonBatchRemindersFor('historic').reminders[0],
         'Artifacts, legendaries, and Sagas are historic.'
     );
+    assert.deepEqual(
+        canonRemindersFor('exhaust').reminders,
+        ['Activate each exhaust ability only once.']
+    );
 });
